@@ -132,8 +132,8 @@ def get_footer():
             Removing barriers to immigrant and refugee success.
           </div>
           <div class="footer-contact-info">
-            <p>3829B S. Edmunds St. Box 9<br>Seattle, WA 98118</p>
-            <p>Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin)</p>
+            <p>Office: 3829B S. Edmunds St. Box 9, Seattle, WA 98118 (<a href="https://www.google.com/maps/@47.558652,-122.2842,3a,90y,212.02h,86.09t/data=!3m4!1e1!3m2!1skIs-z2bTvaxIB84r-Yk4hg!2e0!6m1!1e1" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:underline;">Google Street View</a>)<br>Mailing: PO Box 28058, Seattle, WA 98118</p>
+            <p>Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin) | <a href="mailto:Fundraising@kandelia.org" style="color:#fff;">Fundraising@kandelia.org</a> (Giving)</p>
             <p>Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
           </div>
           <div class="newsletter-social-icons" style="margin-top:14px;">
@@ -156,6 +156,8 @@ def get_footer():
             <li><a href="/about#history">50-Year Milestones</a></li>
             <li><a href="/about#team">Our Team (Staff & Board)</a></li>
             <li><a href="/about#impact-report">2026 Impact Report</a></li>
+            <li><a href="/resources">Community Resources</a></li>
+            <li><a href="/calendar">Events &amp; Calendar</a></li>
             <li><a href="/careers">Work With Us (Careers)</a></li>
           </ul>
         </div>
@@ -205,7 +207,7 @@ def get_footer():
           &copy; <span id="copyright-year">2026</span> Kandelia. Registered 501(c)(3) non-profit organization. Tax ID: 91-1122532.
         </div>
         <div class="footer-bottom-links">
-          <a href="#privacy-policy" class="open-privacy-modal">Privacy Policy</a>
+          <a href="/privacy-policy">Privacy Policy</a>
           <a href="#terms-of-use" class="open-terms-modal">Terms of Use</a>
           <a href="/about#impact-report">Financial Transparency</a>
         </div>
@@ -694,8 +696,9 @@ home_html += f'''
         </div>
       </div>
     </section>
-
-    {get_support_banner()}
+'''
+home_html += get_support_banner()
+home_html += '''
   </main>
 '''
 home_html += get_footer()
@@ -1035,8 +1038,97 @@ about_html += f'''        </div>
             </ul>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
-              <button type="button" class="btn btn-outline open-request-pdf-modal">Request PDF Copy</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMER SCHOOL 2024 & 2025 RECAPS & STATS -->
+    <section class="section-updates" id="summer-school" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(30,34,170,0.08);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Kandelia Updates</span>
+          <h2>Summer School 2024 &amp; 2025 Recaps</h2>
+          <p class="lead">Preventing summer learning loss and removing financial barriers so immigrant and refugee students can earn graduation credits.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <!-- Summer School 2025 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.28); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-blue" style="margin-bottom:12px;">July 14 – August 15, 2025</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2025 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              Students attended classes Monday–Thursday (9am–12pm) in Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading, followed by Kandelia’s after-school enrichment and Wednesday field trips. With Columbia Bank’s partnership, unbanked students could cash their $500 stipend checks.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">Summer School By the Numbers (2025)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>122 students enrolled and 97 participated</li>
+              <li>88 students passed their classes and met 80% attendance requirements to gain credit</li>
+              <li>87 students earned $500 stipends (1 student earned $250 for Pre-Calculus); 20 joined after-school programming</li>
+              <li>13 students had perfect attendance; 13 students received check cashing support</li>
+            </ul>
+          </div>
+
+          <!-- Summer School 2024 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(151,215,0,0.35); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-green" style="margin-bottom:12px;">Summer 2024 Partnership</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2024 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              In partnership with Seattle World School and Seattle Parks and Recreation, students earned 0.5 high school credit and $500 stipends while exploring Ballard Locks, Duwamish LongHouse, Museum of Flight, Northwest African American Museum, and Bainbridge Island.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">By the Numbers &amp; Survey Results (2024)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>127 registered, 100 participated, 89 attended 80%+ ($500 stipend &amp; 0.5 credit); 32 joined music &amp; open gym</li>
+              <li>13 students supported with check cashing at Umpqua Bank</li>
+              <li><strong>100%</strong> able to practice and improve English; <strong>94%</strong> built new skills; <strong>92%</strong> interested in classes</li>
+              <li><strong>96%</strong> feel safe, see staff as trusted adults, and can be themselves in programs</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SPONSORS (ROOTS & ROUTES + CELEBRATION OF CULTURES GALA) -->
+    <section class="section-sponsors" id="sponsors" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Community Backing</span>
+          <h2>Our Sponsors &amp; Institutional Supporters</h2>
+          <p class="lead">We are deeply grateful to the foundations, public agencies, and corporate partners who sponsor Roots &amp; Routes and our Celebration of Cultures Gala.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">Roots &amp; Routes Event Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0;">
+              <li>Arcora Foundation</li>
+              <li>Fred Hutch</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>Puget Sound Energy</li>
+              <li>Seattle Credit Union</li>
+            </ul>
+          </div>
+
+          <div style="background:#F0F2FA; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.18);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">A Celebration of Cultures Gala Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.75; margin:0; columns:2; column-gap:20px;">
+              <li>Seattle Education Association (SEA)</li>
+              <li>The Vida Agency</li>
+              <li>Fred Hutch</li>
+              <li>King County Metro</li>
+              <li>Southeast Seattle Education Coalition (SESEC)</li>
+              <li>United Way of King County</li>
+              <li>Arcora Foundation</li>
+              <li>Stritmatter Kessler Koehler Moore</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>NextDeavor</li>
+              <li>Harper Consulting Group</li>
+              <li>Makari Consulting</li>
+              <li>Umpqua Bank</li>
+              <li>WA State Commission on Asian Pacific American Affairs (CAPAA)</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1143,8 +1235,9 @@ about_html += f'''          <div style="text-align:center; margin-top:32px;">
         </div>
       </div>
     </section>
-
-    {get_support_banner()}
+'''
+about_html += get_support_banner()
+about_html += '''
   </main>
 '''
 about_html += get_footer()
@@ -1219,6 +1312,52 @@ help_html += f'''
                 <li>{ICON_CHECK} Healthcare navigation, tenant rights, and school system orientation</li>
               </ul>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY ENGAGEMENT, CHANGEMAKERS & PARTNERS -->
+    <section class="section-community-engagement" id="community" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w" style="max-width:1040px; margin:0 auto;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Rooted in Community</span>
+          <h2>Community Engagement &amp; Partners</h2>
+          <p class="lead">Kandelia brings neighbors, supporters, partners, and peers together to remove barriers to immigrant and refugee success.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px;">
+          <!-- Kandelia Changemakers -->
+          <div style="background:#F0FAF9; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.28);">
+            <span class="badge badge-teal" style="margin-bottom:12px;">Community Leadership</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Kandelia Changemakers Program</h3>
+            <p style="font-size:0.98rem; color:var(--text-body); line-height:1.7; margin-bottom:14px;">
+              Kandelia Changemakers are community members who are passionate about addressing systemic inequities so that immigrant and refugee families and communities can flourish. Our Changemakers draw on their unique skills and life experiences to raise funds and awareness for Kandelia’s work.
+            </p>
+            <p style="font-size:0.98rem; color:var(--text-body); line-height:1.7; margin:0;">
+              Changemakers activate and engage their networks to champion change. Reach out to our Community Engagement team at <a href="mailto:Engagement@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Engagement@kandelia.org</a> to learn more!
+            </p>
+          </div>
+
+          <!-- Community Engagement Partners -->
+          <div style="background:#F0F2FA; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.18);">
+            <span class="badge badge-blue" style="margin-bottom:12px;">Convener Network</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Community Engagement Partners</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              We are grateful to all our community partners, past and present, including:
+            </p>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.95rem; color:var(--text-body); line-height:1.75; margin:0;">
+              <li>Seattle World School</li>
+              <li>Asian Counseling and Referral Service</li>
+              <li>El Centro de la Raza</li>
+              <li>Coyote Central</li>
+              <li>Horn of Africa Services</li>
+              <li>International Community Health Services</li>
+              <li>Jack Straw Cultural Center</li>
+              <li>Refugee Women’s Alliance</li>
+              <li>Seattle Parks and Recreation</li>
+              <li>Soccer Without Borders</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -1302,7 +1441,7 @@ ways_html += f'''
               <span class="badge badge-teal" style="width:fit-content; margin-bottom:8px;">Financial & Fund Support</span>
               <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Give to Kandelia</h3>
               <p>
-                Your tax-deductible contributions directly fund high school tutoring, adult digital workshops, and emergency family relief funds. Choose from flexible one-time, monthly, or fund-designated gifts.
+                Your tax-deductible contributions directly fund high school tutoring, adult digital workshops, and emergency family relief funds. Choose from flexible one-time, monthly, or fund-designated gifts. You can also mail checks to <strong>PO Box 28058, Seattle, WA 98118</strong>, or email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> for other donation options.
               </p>
               <div style="margin-top:auto;">
                 <a href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener noreferrer" class="btn btn-coral">
@@ -1352,8 +1491,9 @@ ways_html += f'''
         </div>
       </div>
     </section>
-
-    {get_support_banner()}
+'''
+ways_html += get_support_banner()
+ways_html += '''
   </main>
 '''
 ways_html += get_footer()
@@ -1471,14 +1611,15 @@ stories_html += f'''        </div>
             </ul>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
-              <button type="button" class="btn btn-outline open-request-pdf-modal">Request PDF Copy</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    {get_support_banner()}
+'''
+stories_html += get_support_banner()
+stories_html += '''
   </main>
 '''
 stories_html += get_footer()
@@ -1743,7 +1884,7 @@ giving_html += f'''
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong>. Please note any program dedication or matching details in the memo line.
+                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>PO Box 28058, Seattle, WA 98118</strong> (or visit our Columbia City office at <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong>). For other donation options, please email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a>.
               </div>
             </div>
           </div>
@@ -2041,8 +2182,9 @@ careers_html += f'''      </div>
         </div>
       </div>
     </section>
-
-    {get_support_banner()}
+'''
+careers_html += get_support_banner()
+careers_html += '''
   </main>
 '''
 careers_html += get_footer()
@@ -2066,7 +2208,7 @@ impact_html += '''
           Our comprehensive evaluation of student graduation rates, family economic mobility, and direct emergency assistance distributed across King County.
         </p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary open-request-pdf-modal">Request PDF Copy →</button>
+          <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Request PDF Copy →</a>
           <a href="/about" class="btn btn-outline">← Back to About Kandelia</a>
         </div>
       </div>
@@ -2103,7 +2245,7 @@ impact_html += '''
           <p>Through after-school tutoring, Running Start college readiness coaching, paid youth internships, and direct emergency relief, 95% of participating seniors graduated on time—many becoming the first in their families to enter university.</p>
           <div style="margin-top:24px; padding-top:20px; border-top:1px solid #E5E7EB; display:flex; gap:14px; flex-wrap:wrap;">
             <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support Our 2026–2027 Programs →</a>
-            <button type="button" class="btn btn-outline open-request-pdf-modal">Request Full PDF Copy</button>
+            <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Full PDF Copy</a>
           </div>
         </div>
       </div>
@@ -2116,3 +2258,169 @@ with open('impact-report-2026.html', 'w', encoding='utf-8') as f:
     f.write(impact_html)
 print("impact-report-2026.html written successfully!")
 print("=== All 8 pages built successfully! ===")
+
+
+# ==============================================================================
+# 9. COMMUNITY RESOURCES PAGE (resources.html - PADLET BOARD)
+# ==============================================================================
+print("Generating resources.html...")
+resources_html = get_head("Community Resources | Kandelia", "Community Resources Available to All — curated multilingual support, housing, legal, and education links for immigrant and refugee families.")
+resources_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+      <div class="w text-center" style="max-width:860px; margin:0 auto;">
+        <span class="badge badge-teal" style="margin-bottom:14px;">Community Resources</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Community Resources Available to All</h1>
+        <p class="lead" style="margin:0 auto;">
+          Explore Kandelia’s curated Padlet resource board for immigrant and refugee families across Seattle and King County.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:1100px; margin:0 auto;">
+        <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1); border-radius:16px; box-sizing:border-box; overflow:hidden; position:relative; width:100%; background:#F4F4F4; box-shadow:0 6px 24px rgba(30,34,170,0.06);">
+          <iframe src="https://padlet.com/embed/3iq6u24i1bwjqwkn" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" title="Kandelia Community Resources Padlet" style="width:100%; height:640px; display:block; padding:0; margin:0;"></iframe>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+          <a href="https://padlet.com/embed/3iq6u24i1bwjqwkn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Resource Board in New Tab →</a>
+        </div>
+      </div>
+    </section>
+'''
+resources_html += get_support_banner()
+resources_html += '''
+  </main>
+'''
+resources_html += get_footer()
+
+with open('resources.html', 'w', encoding='utf-8') as f:
+    f.write(resources_html)
+print("resources.html written successfully!")
+
+
+# ==============================================================================
+# 10. CALENDAR & EVENTS PAGE (calendar.html - 2026 ROUTES & ROOTS SPONSORSHIP)
+# ==============================================================================
+print("Generating calendar.html...")
+calendar_html = get_head("Events & Calendar | Kandelia", "Upcoming Kandelia community events, Roots & Routes sponsorships, and seasonal gatherings.")
+calendar_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border-bottom:1px solid rgba(30,34,170,0.12);">
+      <div class="w text-center" style="max-width:860px; margin:0 auto;">
+        <span class="badge badge-blue" style="margin-bottom:14px;">Calendar &amp; Sponsorships</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Events &amp; Community Gatherings</h1>
+        <p class="lead" style="margin:0 auto;">
+          Connect with Kandelia at upcoming community celebrations, Roots &amp; Routes showcases, and volunteer events.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:960px; margin:0 auto; text-align:center;">
+        <div style="background:#F8FAFC; border:1px solid rgba(42,210,201,0.25); border-radius:24px; padding:32px; box-shadow:0 6px 24px rgba(30,34,170,0.05);">
+          <span class="badge badge-coral" style="margin-bottom:14px;">2026 Sponsorship Opportunity</span>
+          <h2 style="color:var(--navy); margin-bottom:20px;">Routes &amp; Roots Sponsorship</h2>
+          <img src="assets/2026-Sponsorship-for-Routes-and-Roots.png" alt="2026 Sponsorship for Routes and Roots" style="width:100%; max-width:820px; height:auto; border-radius:16px; margin:0 auto 24px; display:block; object-fit:contain;">
+          <p style="font-size:1rem; color:var(--text-body); line-height:1.7; max-width:680px; margin:0 auto 24px;">
+            Interested in sponsoring an upcoming Kandelia community event or Routes &amp; Roots gathering? Reach out to our team at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> or <a href="mailto:info@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">info@kandelia.org</a>.
+          </p>
+          <a href="/about#sponsors" class="btn btn-outline">View Current Event Sponsors →</a>
+        </div>
+      </div>
+    </section>
+'''
+calendar_html += get_support_banner()
+calendar_html += '''
+  </main>
+'''
+calendar_html += get_footer()
+
+with open('calendar.html', 'w', encoding='utf-8') as f:
+    f.write(calendar_html)
+print("calendar.html written successfully!")
+
+
+# ==============================================================================
+# 11. PRIVACY POLICY PAGE (privacy-policy.html)
+# ==============================================================================
+print("Generating privacy-policy.html...")
+privacy_html = get_head("Privacy Policy | Kandelia", "Kandelia's Privacy Policy regarding website visitors, personal information, donor data, email communication, and cookies.")
+privacy_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:64px 0 40px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+      <div class="w text-center" style="max-width:820px; margin:0 auto;">
+        <span class="badge badge-blue" style="margin-bottom:14px;">Legal &amp; Trust</span>
+        <h1 style="color:var(--navy); margin-bottom:12px;">Privacy Policy</h1>
+        <p class="lead" style="margin:0 auto;">
+          Your privacy is critically important to us at Kandelia.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:820px; margin:0 auto; font-size:1rem; color:var(--text-body); line-height:1.75;">
+        <p style="margin-bottom:24px;">
+          Your privacy is critically important to us at Kandelia. We don’t ask you for personal information unless we truly need it. We don’t share your personal information with anyone except to comply with the law, develop our products, or protect our rights. We don’t store personal information on our servers unless required for the ongoing operation of one of our programs.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Website Visitors</h2>
+        <p style="margin-bottom:16px;">
+          Kandelia collects non-personally-identifying information of the sort that web browsers and servers typically make available, such as the browser type, language preference, referring site, and the date and time of each visitor request. Kandelia’s purpose in collecting non-personally identifying information is to better understand how Kandelia’s visitors use its website. From time to time, Kandelia may release non-personally-identifying information in the aggregate, e.g., by publishing a report on trends in the usage of its website.
+        </p>
+        <p style="margin-bottom:24px;">
+          Kandelia also collects potentially personally-identifying information like Internet Protocol (IP) addresses for logged in users and for users leaving comments on articles published. Kandelia only discloses logged in user and commenter IP addresses under the same circumstances that it uses and discloses personally-identifying information as described below, except that blog commenter IP addresses are visible and disclosed to the administrators of the blog where the comment was left.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Personally-Identifying Information</h2>
+        <p style="margin-bottom:16px;">
+          Certain visitors to Kandelia’s websites choose to interact with Kandelia in ways that require Kandelia to gather personally-identifying information. The amount and type of information that Kandelia gathers depends on the nature of the interaction. For example, we ask visitors who sign up for our newsletter at Kandelia.org to provide a name and email address.
+        </p>
+        <p style="margin-bottom:24px;">
+          Those who donate to Kandelia are sometimes asked to provide additional information, including as necessary the personal and financial information required to process those transactions. In each case, Kandelia collects such information only insofar as is necessary or appropriate to fulfill the purpose of the visitor’s interaction with Kandelia. Kandelia does not disclose personally-identifying information other than as described below. And visitors can always refuse to supply personally-identifying information, with the caveat that it may prevent them from engaging in certain website-related activities.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Aggregated Statistics</h2>
+        <p style="margin-bottom:24px;">
+          Kandelia may collect statistics about the behavior of visitors to its website. For instance, Kandelia may monitor the most popular pages and articles on the Kandelia.org site or use spam screened by the Akismet service to help identify spammers. Kandelia may display this information publicly or provide it to others. However, Kandelia does not disclose personally-identifying information other than as described below.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Privacy Policy Changes</h2>
+        <p style="margin-bottom:24px;">
+          Although most changes are likely to be minor, Kandelia may change its Privacy Policy from time to time, and at Kandelia’s sole discretion. Kandelia encourages visitors to frequently check this page for any changes to its Privacy Policy.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Protection of Information</h2>
+        <p style="margin-bottom:12px;">
+          Kandelia discloses potentially personally-identifying, and personally-identifying information only to those of its employees, contractors and affiliated organizations that:
+        </p>
+        <ul style="list-style:disc; padding-left:24px; margin-bottom:16px;">
+          <li>(i) need to know that information in order to process it on Kandelia’s behalf or to provide professional services</li>
+          <li>(ii) that have agreed not to disclose it to others.</li>
+        </ul>
+        <p style="margin-bottom:24px;">
+          Other than to its employees, contractors, and affiliated organizations, as described above, Kandelia discloses potentially personally-identifying and personally-identifying information only in response to a subpoena, court order or other governmental request, or when Kandelia believes in good faith that disclosure is reasonably necessary to protect the property or rights of Kandelia, third parties or the public at large.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Email Communication</h2>
+        <p style="margin-bottom:24px;">
+          Kandelia sends a newsletter and occasional nonprofit updates that we believe will be useful to individuals that subscribe to our website or social media accounts. Users may remove themselves from this mailing list by following the link provided in every email. We will not sell, distribute or lease your personal information to third parties.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Cookies</h2>
+        <p style="margin-bottom:16px;">
+          A cookie is a string of information that a website stores on a visitor’s computer, and that the visitor’s browser provides to the website each time the visitor returns. Kandelia uses cookies to help Kandelia identify and track visitors, their usage of Kandelia website, and their website access preferences.
+        </p>
+        <p style="margin-bottom:0;">
+          Kandelia visitors who do not wish to have cookies placed on their computers should set their browsers to refuse cookies before using Kandelia’s websites, with the drawback that certain features of Kandelia’s websites may not function properly without the aid of cookies.
+        </p>
+      </div>
+    </section>
+  </main>
+'''
+privacy_html += get_footer()
+
+with open('privacy-policy.html', 'w', encoding='utf-8') as f:
+    f.write(privacy_html)
+print("privacy-policy.html written successfully!")
+print("=== All 11 pages built successfully! ===")
