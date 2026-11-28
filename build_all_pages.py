@@ -1090,50 +1090,6 @@ about_html += f'''        </div>
       </div>
     </section>
 
-    <!-- OUR SPONSORS (ROOTS & ROUTES + CELEBRATION OF CULTURES GALA) -->
-    <section class="section-sponsors" id="sponsors" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">Community Backing</span>
-          <h2>Our Sponsors &amp; Institutional Supporters</h2>
-          <p class="lead">We are deeply grateful to the foundations, public agencies, and corporate partners who sponsor Roots &amp; Routes and our Celebration of Cultures Gala.</p>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
-          <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
-            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">Roots &amp; Routes Event Sponsors</h3>
-            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0;">
-              <li>Arcora Foundation</li>
-              <li>Fred Hutch</li>
-              <li>Sheng-Yen Lu Foundation</li>
-              <li>Puget Sound Energy</li>
-              <li>Seattle Credit Union</li>
-            </ul>
-          </div>
-
-          <div style="background:#F0F2FA; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.18);">
-            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">A Celebration of Cultures Gala Sponsors</h3>
-            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.75; margin:0; columns:2; column-gap:20px;">
-              <li>Seattle Education Association (SEA)</li>
-              <li>The Vida Agency</li>
-              <li>Fred Hutch</li>
-              <li>King County Metro</li>
-              <li>Southeast Seattle Education Coalition (SESEC)</li>
-              <li>United Way of King County</li>
-              <li>Arcora Foundation</li>
-              <li>Stritmatter Kessler Koehler Moore</li>
-              <li>Sheng-Yen Lu Foundation</li>
-              <li>NextDeavor</li>
-              <li>Harper Consulting Group</li>
-              <li>Makari Consulting</li>
-              <li>Umpqua Bank</li>
-              <li>WA State Commission on Asian Pacific American Affairs (CAPAA)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- CAREERS & LEADERSHIP (WORK WITH US - 4 DISTINCT GROUPS AS REQUESTED) -->
     <section class="section-careers" id="careers" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
       <div class="w">
@@ -1488,6 +1444,50 @@ ways_html += f'''
 
         <div style="text-align:center; margin-top:48px;">
           <a class="btn btn-primary btn-lg" href="/giving">View Donation Tiers&nbsp;→</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SPONSORS (COMMUNITY BACKING — MOVED BELOW VIEW DONATION TIERS) -->
+    <section class="section-sponsors" id="sponsors" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Community Backing</span>
+          <h2>Our Sponsors &amp; Institutional Supporters</h2>
+          <p class="lead">We are deeply grateful to the foundations, public agencies, and corporate partners who sponsor Roots &amp; Routes and our Celebration of Cultures Gala.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">Roots &amp; Routes Event Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0;">
+              <li>Arcora Foundation</li>
+              <li>Fred Hutch</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>Puget Sound Energy</li>
+              <li>Seattle Credit Union</li>
+            </ul>
+          </div>
+
+          <div style="background:#F0F2FA; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.18);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">A Celebration of Cultures Gala Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.75; margin:0; columns:2; column-gap:20px;">
+              <li>Seattle Education Association (SEA)</li>
+              <li>The Vida Agency</li>
+              <li>Fred Hutch</li>
+              <li>King County Metro</li>
+              <li>Southeast Seattle Education Coalition (SESEC)</li>
+              <li>United Way of King County</li>
+              <li>Arcora Foundation</li>
+              <li>Stritmatter Kessler Koehler Moore</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>NextDeavor</li>
+              <li>Harper Consulting Group</li>
+              <li>Makari Consulting</li>
+              <li>Umpqua Bank</li>
+              <li>WA State Commission on Asian Pacific American Affairs (CAPAA)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -2325,7 +2325,7 @@ calendar_html += '''
           <p style="font-size:1rem; color:var(--text-body); line-height:1.7; max-width:680px; margin:0 auto 24px;">
             Interested in sponsoring an upcoming Kandelia community event or Routes &amp; Roots gathering? Reach out to our team at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> or <a href="mailto:info@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">info@kandelia.org</a>.
           </p>
-          <a href="/about#sponsors" class="btn btn-outline">View Current Event Sponsors →</a>
+          <a href="/ways-to-give#sponsors" class="btn btn-outline">View Current Event Sponsors →</a>
         </div>
       </div>
     </section>
