@@ -1150,103 +1150,15 @@ about_html += f'''        </div>
       </div>
     </section>
 
-    <!-- CAREERS & LEADERSHIP (WORK WITH US - 4 DISTINCT GROUPS AS REQUESTED) -->
-    <section class="section-careers" id="careers" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+    <!-- CAREERS & LEADERSHIP (WORK WITH US - STANDALONE PROMOTIONAL CTA) -->
+    <section class="section-careers" id="careers" style="padding:72px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">Join Our Team</span>
-          <h2>Work With Us</h2>
-          <p class="lead">Build meaningful careers advancing equity, youth belonging, and refugee solidarity across King County.</p>
-        </div>
-
-        <div style="max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:40px;">
-          <!-- Group 1: Staff -->
-          <div class="careers-group">
-            <div class="careers-group-header" style="margin-bottom:18px; padding-bottom:12px; border-bottom:3px solid var(--teal); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="badge badge-teal" style="font-weight:700; font-size:0.88rem;">Group 1</span>
-                <h3 style="font-size:1.45rem; color:var(--navy); margin:0;">Staff</h3>
-              </div>
-              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">0 Open Positions</span>
-            </div>
-            <div class="careers-empty-state" style="background:#FFFFFF; border-radius:16px; padding:22px 26px; border:1px dashed rgba(30,34,170,0.18);">
-              <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin:0;">There are currently no openings in this department. Please check back later.</p>
-            </div>
-          </div>
-
-          <!-- Group 2: Board -->
-          <div class="careers-group">
-            <div class="careers-group-header" style="margin-bottom:18px; padding-bottom:12px; border-bottom:3px solid #2A6615; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="badge badge-green" style="font-weight:700; font-size:0.88rem;">Group 2</span>
-                <h3 style="font-size:1.45rem; color:var(--navy); margin:0;">Board</h3>
-              </div>
-              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">Accepting Applications</span>
-            </div>
-            <div class="job-card" style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:18px; padding:28px 32px; border:1px solid rgba(42,102,21,0.22); box-shadow:0 4px 14px rgba(30,34,170,0.03);">
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                <span class="badge badge-sage">Board Governance</span>
-                <span class="badge">At-Large Positions</span>
-                <span class="badge badge-blue">Seattle / King County</span>
-              </div>
-              <h4 style="font-size:1.3rem; color:var(--navy); margin-bottom:12px; font-weight:700;">Open board positions:</h4>
-              <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:12px;">
-                Kandelia is seeking applicants for at-large positions on our Board of Directors. We are at a point of transition and growth and are looking for individuals who are committed to serving immigrant and refugee communities, and who are aligned with our organizational values.
-              </p>
-              <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:0;">
-                <a href="assets/2026-10-Kandelia-Board-Job-Description.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here</a> to learn more, and reach out to <a href="mailto:hr@kandelia.org" style="color:var(--navy); font-weight:600; text-decoration:underline;">hr@kandelia.org</a> with any questions.
-              </p>
-            </div>
-          </div>
-
-          <!-- Group 3: Contracted -->
-          <div class="careers-group">
-            <div class="careers-group-header" style="margin-bottom:18px; padding-bottom:12px; border-bottom:3px solid var(--navy); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="badge badge-blue" style="font-weight:700; font-size:0.88rem;">Group 3</span>
-                <h3 style="font-size:1.45rem; color:var(--navy); margin:0;">Contracted</h3>
-              </div>
-              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">0 Open Positions</span>
-            </div>
-            <div class="careers-empty-state" style="background:#FFFFFF; border-radius:16px; padding:22px 26px; border:1px dashed rgba(30,34,170,0.18);">
-              <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin:0;">There are currently no openings in this department. Please check back later.</p>
-            </div>
-          </div>
-
-          <!-- Group 4: Youth leadership -->
-          <div class="careers-group">
-            <div class="careers-group-header" style="margin-bottom:18px; padding-bottom:12px; border-bottom:3px solid var(--coral); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-              <div style="display:flex; align-items:center; gap:12px;">
-                <span class="badge badge-coral" style="font-weight:700; font-size:0.88rem;">Group 4</span>
-                <h3 style="font-size:1.45rem; color:var(--navy); margin:0;">Youth leadership</h3>
-              </div>
-              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">Now Accepting Members</span>
-            </div>
-            <div class="job-card" style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:18px; padding:28px 32px; border:1px solid rgba(254,48,68,0.22); box-shadow:0 4px 14px rgba(30,34,170,0.03);">
-              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-                <span class="badge badge-coral">Youth Leadership</span>
-                <span class="badge">$400 Stipend</span>
-                <span class="badge badge-blue">Oct 2026 – Apr 2027</span>
-              </div>
-              <h4 style="font-size:1.3rem; color:var(--navy); margin-bottom:12px; font-weight:700;">Kandelia Alumni Youth Advisory Board — Now Accepting Members</h4>
-              <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:12px;">
-                Kandelia is launching its first-ever Alumni Youth Advisory Board, a small group of young adults who attended Seattle Public Schools as Multilingual Learners after 2020.
-              </p>
-              <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:12px;">
-                Advisory Board members will meet once a month from October 2026 through April 2027 (no meeting in December) and are expected to attend six meetings. Members will receive $400 stipend for their participation.
-              </p>
-              <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
-                This is a chance to share your experience and perspective, and to help shape the programs and partnerships that support immigrant and refugee students today.
-              </p>
-              <a href="assets/Kandelia-Alumni-Youth-Advisory-Board-Posting.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; font-size:0.98rem; text-decoration:underline;">Click here to learn more!</a>
-            </div>
-          </div>
-'''
-
-about_html += f'''          <div style="text-align:center; margin-top:32px;">
-            <a href="/careers" class="btn btn-primary btn-lg">
-              Explore Careers &amp; Benefits&nbsp;→
-            </a>
+        <div class="section-header text-center" style="max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <span class="badge badge-blue" style="margin:0;">Join Our Team</span>
+          <h2 style="margin:0;">Work With Us</h2>
+          <p class="lead" style="margin:0;">Build meaningful careers advancing equity, youth belonging, and refugee solidarity across King County.</p>
+          <div style="margin-top:8px;">
+            <a href="/careers" class="btn btn-primary btn-lg">Explore the careers and benefits</a>
           </div>
         </div>
       </div>
