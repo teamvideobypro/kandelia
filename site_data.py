@@ -170,6 +170,24 @@ TESTIMONIALS = [
         "author": "Patrick T.",
         "role": "High School Graduate & Youth Leader",
         "category": "Youth Programs"
+    },
+    {
+        "quote": "I was 13 years old… English, I knew just the basics like ask somebody’s name. When I was here I had an opportunity to communicate with other people and they push me to speak in English. Now I think that I have 4 years and my English is growing everyday.",
+        "author": "Juan Carlos Vasquez",
+        "role": "Youth Program Alumnus",
+        "category": "Youth Programs"
+    },
+    {
+        "quote": "From my personal experience, it was really hard to get my job. I had to practice a lot before coming in to my interview. One thing I liked the most about this program was that we basically did this mock interview, or practice interview. It was something that helped me get more confident. I would say that it helped me a lot with getting my first job.",
+        "author": "Trung Nguyen",
+        "role": "Youth Program Participant",
+        "category": "Youth Programs"
+    },
+    {
+        "quote": "This program teaches me new skills, how to communicate with other people. The most important thing is it’s fun. Everyone here is very friendly. It’s not like a classroom but like a family. So everyone gets along and has fun together.",
+        "author": "Vinh Thong",
+        "role": "Community & Youth Program Participant",
+        "category": "Community Engagement"
     }
 ]
 

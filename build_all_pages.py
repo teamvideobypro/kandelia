@@ -133,6 +133,7 @@ def get_footer():
           </div>
           <div class="footer-contact-info">
             <p>Office: 3829B S. Edmunds St. Box 9, Seattle, WA 98118 (<a href="https://www.google.com/maps/@47.558652,-122.2842,3a,90y,212.02h,86.09t/data=!3m4!1e1!3m2!1skIs-z2bTvaxIB84r-Yk4hg!2e0!6m1!1e1" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:underline;">Google Street View</a>)<br>Mailing: PO Box 28058, Seattle, WA 98118</p>
+            <p style="font-size:0.86rem; color:rgba(255,255,255,0.82); line-height:1.55;"><strong>Directions:</strong> Our office is located in Columbia City. From I-5S or I-5N take exit 163A Columbian Way and follow it all the way down to Rainier. Turn right onto Rainier, go two blocks and turn left onto Edmunds Street. Street parking is available outside our building and in the surrounding residential neighborhood. We are one unit left of Empire Espresso.</p>
             <p>Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin) | <a href="mailto:Fundraising@kandelia.org" style="color:#fff;">Fundraising@kandelia.org</a> (Giving)</p>
             <p>Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
           </div>
@@ -768,6 +769,65 @@ about_html += f'''
             <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
               We strive to be the best we can be in all we do, applying discipline, organization, and professionalism to our daily work.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY VIDEO & HOW WE MAKE AN IMPACT (7 PILLARS) -->
+    <section class="section-our-story" id="our-story" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:780px; margin:0 auto 36px;">
+          <span class="badge badge-coral" style="margin-bottom:12px;">Our Story</span>
+          <h2>Hear Our Story</h2>
+          <p class="lead">
+            Born over 40 years ago as the Vietnamese Friendship Association (VFA), Kandelia honors our heritage while expanding support to all immigrant and refugee youth and families.
+          </p>
+        </div>
+
+        <div style="max-width:860px; margin:0 auto 64px; text-align:center;">
+          <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; box-shadow:0 8px 28px rgba(30,34,170,0.08); background:#0B0E2D;">
+            <iframe src="https://www.youtube.com/embed/Taw6qW1OS8I" title="Kandelia Story Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+          </div>
+          <p style="margin-top:14px; font-size:0.95rem; color:var(--text-muted);">
+            <a href="https://youtu.be/Taw6qW1OS8I" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here to hear our story on YouTube →</a>
+          </p>
+        </div>
+
+        <div class="section-header text-center" id="how-we-make-an-impact" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">7-Pillar Approach</span>
+          <h2>How We Make an Impact</h2>
+          <p class="lead">Addressing systemic inequity at both the individual and community level.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:22px; max-width:1120px; margin:0 auto;">
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Reducing the systemic equality gap</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Inequity needs to be confronted at both an individual and systemic level. Our direct services address the issue at an individual level; our engagement, advocacy and education bridge the divides at a systemic level.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Direct on-site services</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We meet youth and families where they are by providing in-school/on-site youth and family support programs and services that are culturally responsive and holistically enriching.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Youth success and life-readiness</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">By centering youth we are working at the most effective entry point to building long-term success for immigrant and refugee families and communities. We help them recover, stabilize, and thrive, reducing the load they carry as cultural brokers.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">A society where all are equal and valued</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Participation and contribution to culture and society significantly reduces negative bias for immigrants and refugees. We provide avenues to participation while celebrating culture, heritage and ethnicity, and take steps to support equality in society.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Convener model</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Our landscape view and partnership model enables us to engage and convene strong and stable partner experts to meet youth and family needs in the most efficient and effective way.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Community centered fundraising</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We are committed to a community centered, relationship-based fundraising model which amplifies the voices and power of the communities we serve, our supporters, and our neighbors.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">40-plus years of experience</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Rooted in our work and impact with the Vietnamese community, we now leverage our experience to build up all refugee and immigrant youth, families and communities.</p>
           </div>
         </div>
       </div>
@@ -1884,7 +1944,7 @@ giving_html += f'''
             </button>
             <div class="faq-answer">
               <div class="faq-answer-inner">
-                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>PO Box 28058, Seattle, WA 98118</strong> (or visit our Columbia City office at <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong>). For other donation options, please email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a>.
+                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>PO Box 28058, Seattle, WA 98118</strong> (or visit our Columbia City office at <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong> — from I-5S or I-5N take exit 163A Columbian Way down to Rainier, turn right onto Rainier, go two blocks and turn left onto Edmunds Street, one unit left of Empire Espresso). For other donation options, please email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a>.
               </div>
             </div>
           </div>
