@@ -618,6 +618,16 @@
       });
     });
 
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.open-updates-modal')) {
+        e.preventDefault();
+        const tpl = document.getElementById('kandelia-updates-template');
+        if (tpl) {
+          openModal("Kandelia Updates Archive", tpl.innerHTML);
+        }
+      }
+    });
+
     // Helper: Open Same-Page 2026 Impact Report Summary Modal
     function openImpactReportModal() {
       const content = `
