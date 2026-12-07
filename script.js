@@ -288,7 +288,7 @@
   function initModals() {
     const overlay = document.getElementById('global-modal-overlay');
     const modalTitle = document.getElementById('modal-title');
-    const modalContent = document.getElementById('modal-content-area');
+    const modalContent = document.getElementById('modal-content-area') || document.getElementById('modal-body');
     const closeBtn = document.getElementById('modal-close-button');
     let lastActiveElement = null;
 
@@ -850,6 +850,7 @@
   // =========================================================================
   function initCaptcha() {
     const captchaBox = document.getElementById('human-captcha-box');
+    const captchaLabel = document.getElementById('human-captcha-label');
     const feedback = document.getElementById('newsletter-feedback-msg');
     const form = document.getElementById('newsletter-signup-form');
     let isHuman = false;
@@ -876,7 +877,14 @@
       }, 300);
     };
 
-    captchaBox.addEventListener('click', verifyHuman);
+    if (captchaLabel) {
+      captchaLabel.addEventListener('click', (e) => {
+        e.preventDefault();
+        verifyHuman();
+      });
+    } else {
+      captchaBox.addEventListener('click', verifyHuman);
+    }
     captchaBox.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();

@@ -127,8 +127,7 @@ def get_footer():
             <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia — Removing barriers to immigrant and refugee success" width="240" height="66" style="width:100%; max-width:240px; height:auto; display:block;">
           </div>
           <div class="footer-contact-info" style="margin-top:12px;">
-            <p style="margin-bottom:6px;">Office: 3829B S. Edmunds St. Box 9, Seattle, WA 98118 (<a href="https://www.google.com/maps/@47.558652,-122.2842,3a,90y,212.02h,86.09t/data=!3m4!1e1!3m2!1skIs-z2bTvaxIB84r-Yk4hg!2e0!6m1!1e1" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:underline;">Google Street View</a>)<br>Mailing: PO Box 28058, Seattle, WA 98118</p>
-            <p style="margin-bottom:6px;">Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin) | <a href="mailto:Fundraising@kandelia.org" style="color:#fff;">Fundraising@kandelia.org</a> (Giving)</p>
+            <p style="margin-bottom:6px;">Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a></p>
             <p style="margin-bottom:8px;">Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
           </div>
           <div class="footer-brand-actions">
@@ -311,59 +310,42 @@ home_html += f'''
       </div>
     </section>
 
-    <!-- 50TH ANNIVERSARY CELEBRATION (MAY 2027) - CLEAN SOLID PHOTO FRAME WITHOUT DOTTED/DASHED BORDER -->
+    <!-- KANDELIA'S GOLDEN ANNIVERSARY -->
     <section class="event-banner-section" id="milestone-gala">
       <div class="w">
         <div class="event-card">
           <div class="event-2col-grid">
-            <!-- Left Column: Seattle skyline image with clean solid frame (No dotted/dashed lines) -->
+            <!-- Left Column: Existing verified community image -->
             <div class="event-image-col">
               <div class="event-layered-image-wrap" style="position:relative;">
                 <div class="event-image-frame">
                   <img src="assets/image_2.jpeg" alt="Kandelia group looking out over the Seattle skyline" loading="lazy">
                 </div>
-                <div class="floating-sticker event-gala-pill">Milestone Gala</div>
+                <div class="floating-sticker event-gala-pill">50th Anniversary</div>
               </div>
             </div>
 
             <!-- Right Column: Event Content & CTAs -->
             <div class="event-content-col">
               <span class="event-milestone-pill">
-                Milestone Celebration • 1978–2028
+                Golden Anniversary
               </span>
               <h2 class="event-title">
-                Celebrate 50 years of Kandelia with us in May 2027
+                Kandelia’s Golden Anniversary
               </h2>
               <p class="event-desc">
-                Join our landmark 50th anniversary celebration and "Sip & Celebrate" gala at the Seattle Center Pavilion. Honoring five decades of immigrant and refugee leadership, student triumphs, and community solidarity.
+                Fifty years of weaving newcomers into the fabric of our community.
               </p>
-
-              <div class="event-meta-row">
-                <span class="event-meta-pill">{ICON_CALENDAR}Friday, May 14, 2027</span>
-                <span class="event-meta-pill">{ICON_MAP_PIN}Seattle Center Pavilion</span>
-                <span class="event-meta-pill">{ICON_CLOCK}6:00 PM PST</span>
-              </div>
 
               <div class="event-cta-row">
                 <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">
                   Get Tickets →
                 </a>
-                <button type="button" class="event-sponsor-btn open-sponsor-modal">
-                  Become a Sponsor
-                </button>
               </div>
-            </div>
-          </div>
 
-          <!-- Sponsor Row -->
-          <div class="event-sponsors-section">
-            <div class="event-sponsors-label">Thank you to our community sponsors:</div>
-            <div class="event-sponsors-boxes">
-              <div class="sponsor-dashed-box">Seattle Foundation</div>
-              <div class="sponsor-dashed-box">Rainier Valley Corp</div>
-              <div class="sponsor-dashed-box">King County Best Starts</div>
-              <div class="sponsor-dashed-box">Boeing Community Fund</div>
-              <div class="sponsor-dashed-box">Bill & Melinda Gates Partner</div>
+              <p style="font-size:0.9rem; color:var(--text-muted); margin-top:16px;">
+                Event logo, sponsor PDF, and sponsor recognition details are pending client-provided assets.
+              </p>
             </div>
           </div>
         </div>
@@ -758,9 +740,9 @@ about_html += f'''        </div>
 {get_testimonial_carousel_html(
     "staff-board-carousel",
     heading="Board & Leadership Perspectives",
-    custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES],
+    custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"],
     badge="Board Voices",
-    lead="Verified perspectives from current members of Kandelia’s Board of Directors."
+    lead="Verified quote from Kandelia’s Board Chair. Additional Board and Staff quotes are pending client-provided content."
 )}
 
 '''
@@ -1133,10 +1115,10 @@ ways_html += f'''
           </div>
 
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-            <div style="display:flex; align-items:center; gap:12px; padding:10px 14px; background:#F8FAFC; border-radius:12px; border:1px solid #E2E8F0;">
+            <label id="human-captcha-label" style="display:inline-flex; align-items:center; gap:12px; padding:10px 14px; background:#F8FAFC; border-radius:12px; border:1px solid #E2E8F0; cursor:pointer; user-select:none;">
               <div id="human-captcha-box" class="captcha-checkbox-box" role="checkbox" aria-checked="false" aria-label="I'm not a robot" tabindex="0" style="width:24px; height:24px; border:2px solid var(--navy); border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:#FFFFFF; color:var(--navy); flex-shrink:0;"></div>
               <span style="font-size:0.95rem; color:var(--text-body); font-weight:600;">I'm not a robot</span>
-            </div>
+            </label>
 
             <button type="submit" class="btn btn-primary btn-lg" style="min-width:160px;">Subscribe</button>
           </div>
@@ -2302,6 +2284,7 @@ print("=== All 8 pages built successfully! ===")
 # ==============================================================================
 print("Generating resources.html...")
 resources_html = get_head("Community Resources | Kandelia", "Community Resources Available to All — curated multilingual support, housing, legal, and education links for immigrant and refugee families.")
+resources_html += get_header("resources")
 resources_html += '''
   <main id="main-content">
     <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
@@ -2341,6 +2324,7 @@ print("resources.html written successfully!")
 # ==============================================================================
 print("Generating calendar.html...")
 calendar_html = get_head("Events & Calendar | Kandelia", "Upcoming Kandelia community events, Roots & Routes sponsorships, and seasonal gatherings.")
+calendar_html += get_header("calendar")
 calendar_html += '''
   <main id="main-content">
     <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border-bottom:1px solid rgba(30,34,170,0.12);">
@@ -2383,6 +2367,7 @@ print("calendar.html written successfully!")
 # ==============================================================================
 print("Generating privacy-policy.html...")
 privacy_html = get_head("Privacy Policy | Kandelia", "Kandelia's Privacy Policy regarding website visitors, personal information, donor data, email communication, and cookies.")
+privacy_html += get_header("privacy-policy")
 privacy_html += '''
   <main id="main-content">
     <section class="hero-inner-section" style="padding:64px 0 40px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
