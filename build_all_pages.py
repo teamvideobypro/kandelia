@@ -1091,76 +1091,21 @@ stories_html += f'''
     <!-- PAGE HERO -->
     <section class="inner-hero" id="overview">
       <div class="w inner-hero-content">
-        <span class="badge badge-teal">Voices of Resilience</span>
-        <h1 class="inner-hero-title">Stories & Community Impact</h1>
+        <span class="badge badge-teal">Stories &amp; Impact</span>
+        <h1 class="inner-hero-title">Stories &amp; Community Impact</h1>
         <p class="inner-hero-lead">
-          Behind every metric is an extraordinary individual journey. Meet the students, caregivers, and community mentors flourishing through Kandelia's programs.
+          Explore Kandelia’s 2026 Impact Report, verified program outcomes, and authentic newcomer journeys across King County.
         </p>
       </div>
     </section>
 
-    <!-- AUTHENTIC IMMIGRANT STORIES (MATCHING KANDELIA.ORG ROOTS & ROUTES) -->
-    <section style="padding:80px 0; background-color:#FFFFFF;" id="stories-grid-container">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-sage" style="margin-bottom:12px;">Participant Journeys • Roots & Routes</span>
-          <h2>Roots & Routes Stories</h2>
-          <p class="lead">Click on any story card to read the full first-person narrative directly on this page.</p>
-        </div>
-
-        <div class="story-square-grid">
-'''
-
-for idx, story in enumerate(site_data.STORIES):
-    stories_html += f'''          <!-- Story: {story['title']} -->
-          <div class="story-square-card open-story-reader"
-               role="button" tabindex="0"
-               aria-label="Read full story: {story['title']}"
-               data-title="{story['title']}"
-               data-subtitle="{story['subtitle']}"
-               data-image="{story['image']}"
-               data-quote="{story['quote']}"
-               data-story-html="{html.escape(story['full_text'])}">
-            <div class="story-square-img-wrap">
-              <img src="{story['image']}" alt="{story['title']}" class="story-img-square" loading="lazy">
-            </div>
-            <div class="story-square-body">
-              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots & Routes</span>
-              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:8px;">{story['title']}</h3>
-              <p style="font-style:italic; margin-bottom:8px; color:var(--coral); font-weight:600;">"{story['quote']}"</p>
-              <p style="color:var(--text-body); line-height:1.6; font-size:0.98rem;">{story['short']}</p>
-              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid #F0F2FA;">
-                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:1rem; display:inline-flex; align-items:center; gap:6px;">
-                  Read Full Story <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </div>
-          </div>\n'''
-
-stories_html += f'''        </div>
-
-        <div style="text-align:center; margin-top:48px; background:#F0FAF9; border-radius:20px; padding:36px 24px; border:1px solid rgba(42,210,201,0.3); max-width:840px; margin-left:auto; margin-right:auto;">
-          <h3 style="font-size:1.4rem; color:var(--navy); margin-bottom:10px;">Empowering Every Journey</h3>
-          <p style="font-size:1.05rem; color:var(--text-body); max-width:640px; margin:0 auto 20px; line-height:1.6;">
-            These authentic stories reflect the resilience and determination of our participants. Partner with Kandelia to ensure every newly arrived immigrant and refugee has the tools, education, and community to flourish.
-          </p>
-          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="/giving">Donate to Support Stories →</a>
-            <a class="btn btn-outline" href="/get-help">Request Community Support</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {get_testimonial_carousel_html("testimonials-carousel")}
-
-    <!-- 2026 ANNUAL REPORT -->
-    <section class="section-report" id="metrics" style="padding:80px 0; background-color:#FFFFFF;">
+    <!-- 1. FEATURED 2026 IMPACT REPORT (PINNED TO TOP) -->
+    <section class="section-report" id="metrics" style="padding:72px 0 56px; background-color:#FFFFFF;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
-          <span class="badge badge-teal" style="margin-bottom:12px;">Measurable Impact</span>
+          <span class="badge badge-teal" style="margin-bottom:12px;">Featured Publication</span>
           <h2>2026 Community Impact Report</h2>
-          <p class="lead" style="text-align:center; margin:0 auto;">Transparent outcomes from our student graduation cohorts, emergency family fund, and adult digital literacy classes.</p>
+          <p class="lead" style="text-align:center; margin:0 auto;">Kandelia’s goal is for immigrant and refugee students to have equitable access and choice for educational and career opportunities.</p>
         </div>
 
         <div class="pinned-report-card">
@@ -1175,26 +1120,527 @@ stories_html += f'''        </div>
           </div>
 
           <div class="report-details-body">
-            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Featured Publication</span>
-            <h3>Deep Roots, Lasting Flourish</h3>
-            <p>Explore our comprehensive evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Impact Report 2026</span>
+            <h3>Serving Students, Families &amp; Communities</h3>
+            <p>Read the full 2026 Impact Report PDF for program outcomes across Youth Programs, Family Programs, and Kandelia &amp; Seattle World School Summer Academy.</p>
             <ul class="report-datapoints">
-              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>570+ Newcomers</strong> guided through academic and civic pathways</li>
-              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>95% Graduation Rate</strong> among cohort high school seniors</li>
-              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>$240,000+ Distributed</strong> in direct emergency family relief & rental aid</li>
-              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>1,200+ Hours</strong> of bilingual adult digital literacy training delivered</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>739</strong> household &amp; community members impacted this year</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>200</strong> Family Programs participants served</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>143</strong> Youth Programs high school participants served</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>26</strong> countries represented among program participants</li>
             </ul>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
-              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download 2026 Impact Report (PDF)&nbsp;→</a>
+              <a href="/impact-report-2026" class="btn btn-outline">View Report Page</a>
             </div>
           </div>
         </div>
       </div>
     </section>
-'''
-stories_html += get_support_banner()
-stories_html += '''
+
+    <!-- 2. KEY IMPACT STATISTICS (VERIFIED 2026 IMPACT REPORT PDF FIGURES) -->
+    <section class="section-our-impact" id="impact-stats" style="padding:64px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18); border-bottom:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">2026 Report Highlights</span>
+          <h2>Key Impact Statistics</h2>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="739" style="font-size:2.6rem; font-weight:700; color:var(--navy); line-height:1.15; margin-bottom:10px;">739</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">community members served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="200" style="font-size:2.6rem; font-weight:700; color:var(--teal-dark); line-height:1.15; margin-bottom:10px;">200</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">parents and caregivers served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="143" style="font-size:2.6rem; font-weight:700; color:var(--coral); line-height:1.15; margin-bottom:10px;">143</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">high school students served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="26" style="font-size:2.6rem; font-weight:700; color:#2A6615; line-height:1.15; margin-bottom:10px;">26</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented among our program participants</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LATEST STORIES (9 ROOTS & ROUTES + 2 RECENT UPDATES) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;" id="stories-grid-container">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Participant Journeys &amp; Recent Updates</span>
+          <h2>Latest Stories</h2>
+          <p class="lead">Click on any story card to read the full narrative directly on this page.</p>
+        </div>
+
+        <div class="stories-3col-grid">
+          <!-- Story: Sunflower & Tulip's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Sunflower &amp; Tulip&#x27;s Story"
+               data-title="Sunflower &amp; Tulip&#x27;s Story"
+               data-subtitle="Friendship, Cultural Identity &amp; New Beginnings in Seattle"
+               data-image="assets/story_sunflower_tulip.jpg"
+               data-quote="Moving to a new place on the other side of the world can feel next to impossible. But finding community made Seattle feel like home."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The students who shared their story for this piece chose to be anonymous, and are represented with their favorite flower as their name.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;Moving to a new place is never easy, and when that place is on the other side of the world, it can feel next to impossible to adjust. That’s exactly what &lt;strong class=&quot;story-highlight&quot;&gt;Sunflower&lt;/strong&gt; and &lt;strong class=&quot;story-highlight&quot;&gt;Tulip&lt;/strong&gt;, two teens from Central Asia, faced when they left everything familiar behind and came to &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; just over a year ago. Although they came from different countries, their stories overlap in many ways and helped them to become friends.&lt;/p&gt;
+            &lt;p&gt;Sunflower, a self-described “city girl”, spent most of her life in &lt;strong class=&quot;story-highlight&quot;&gt;Astana&lt;/strong&gt;, the capital of &lt;strong class=&quot;story-highlight&quot;&gt;Kazakhstan&lt;/strong&gt;. When she and her mom decided to move to the U.S., it was important for them to find a place that felt somewhat familiar. They did tons of research when deciding where to move, looking for a community of people from Kazakhstan and people who speak Kazakh or Russian.&lt;/p&gt;
+            &lt;p&gt;They soon ruled out Pennsylvania, New York, Chicago, and Alaska before settling on Seattle. Here, they felt they’d have a familiar climate while still getting the city feel, and be able to set down roots in a liberal-minded community. Sunflower shared that since she identifies as queer, she wanted to be in a city that felt welcoming and comfortable. “Younger people in Kazakhstan might be more accepting, but the older generation isn’t as open-minded.”&lt;/p&gt;
+            &lt;p&gt;For Tulip’s family, the decision to move was a mix of research and connection. They considered Portland first but didn’t know anyone there to help with the immigration process. Then they found a family connection in Seattle—a friend of Tulip’s mom had a sister in the city—and that made all the difference. Even though they’d read about Seattle being expensive and rainy, they decided to take the leap.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_sunflower_2.jpg&quot; alt=&quot;Sunflower and Tulip&#x27;s journey from Central Asia to Seattle&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Once they arrived, both Sunflower and Tulip realized just how different life in Seattle was from what they knew. For Sunflower, the culture shock was immediate. Homelessness was unfamiliar to her—there are no homeless people in Astana. She also noticed that Seattle at night is much darker than her hometown, where streets are lit up all the time. Public transportation in Seattle felt limited, too, compared to the efficient options back home.&lt;/p&gt;
+            &lt;p&gt;Tulip struggled with how spread out everything felt, especially in &lt;strong class=&quot;story-highlight&quot;&gt;Renton&lt;/strong&gt;, where her family first settled. In her home country, “you would go into a street, and there’s market, market, market, market!”—but in Renton she had to walk for an hour both ways to get groceries. She felt like she barely saw people out and about and wondered where everyone was. Once her family moved to a more walkable neighborhood and got a car, things started to feel better.&lt;/p&gt;
+            &lt;p&gt;Both Sunflower and Tulip find comfort in the foods they grew up eating. Tulip’s favorite is mantu, a Central Asian dumpling steamed with meat and onions, often served with yogurt or a flavorful sauce. Sunflower enjoys dishes like manti, which is similar to mantu, as well as piroshky (stuffed pastries) and samsa (savory baked pastry). Cooking these dishes helps them stay connected to their roots, though Sunflower admitted she is not a fan of cooking—she laughed while telling us she has even burnt soup before, yet still prepares food for her mom after a long day.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_sunflower_3.jpg&quot; alt=&quot;Traditional Central Asian mantu dumplings&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Feeling comfortable in a new country takes time. Tulip shares that it was a dream come true to move to Seattle with her family, but her first six months here were very hard. Being here with family has helped make Seattle feel like home to her. Last summer, her family went on a road trip to California, and returning to Seattle afterward felt comforting—like coming home.&lt;/p&gt;
+            &lt;p&gt;Sunflower moved here with her mom, and has a slightly different experience. “In the whole USA, we have no relatives. No one.” She’s grateful for all of the friends she’s made, but she would love to meet more people her own age who speak Russian or Kazakh. She also misses her friends and family back in Kazakhstan, and worries that her young nephew is starting to forget her. Still, she hopes that once she and her mom move to a more permanent apartment without a roommate, Seattle will feel more like home.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_sunflower_4.jpg&quot; alt=&quot;Sunflower and Tulip community connection in Seattle&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“It was very hard for me because I had nobody over here. I had a bad feeling like ‘Will I ever find a friend here?’ Then out of nowhere a very nice person came—a Sunflower popped up.”&lt;/blockquote&gt;
+            &lt;p&gt;For both Tulip and Sunflower, making new friends has helped with the adjustment to living in Seattle. Tulip remembers being perceived as a cold person and an introvert when she first arrived, even though she’s friendly and outgoing.&lt;/p&gt;
+            &lt;p&gt;Both laughed while sharing how they first met at school. “I think I forced her to talk with me,” Sunflower recalls. “She yapped and yapped,” Tulip remembers, “and eventually, I talked back.” They became close friends during a trip to &lt;strong class=&quot;story-highlight&quot;&gt;Camp Orkila&lt;/strong&gt;, a Pacific Northwest favorite.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_sunflower_5.jpg&quot; alt=&quot;Students building friendship during the Camp Orkila trip&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Something the two have in common is being thrust into adult responsibilities that most teenagers never experience. They became translators, navigators, and primary support for their families—managing everything from green card applications to technology challenges. “I had to grow up fast,” Tulip explains. “Dealing with debit cards, transportation passes, phone plans—things I never thought about before.” While this was challenging, Tulip also feels proud and confident she’ll be able to take care of herself if she moves to another city for college. In addition to their at-home responsibilities, both Tulip and Sunflower take classes at &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt; and are part of the Running Start program.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_sunflower_6.jpg&quot; alt=&quot;Seattle World School and Kandelia youth community&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“Starting a new life is super hard and you will struggle a lot. In time it will get better, and you will finally see that you’re doing so much better than you could have imagined.”&lt;/blockquote&gt;
+            &lt;p&gt;What advice would Sunflower and Tulip offer to someone moving to Seattle from another country? Brace yourself for challenges and believe that you can navigate them. Tulip acknowledges that starting fresh in a new environment is never easy, but she reminds others that it’s okay not to have everything figured out right away.&lt;/p&gt;
+            &lt;p&gt;With your support, Kandelia helps students like Tulip and Sunflower find community and belonging in their new Seattle home.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_sunflower_tulip.jpg" alt="Sunflower &amp; Tulip&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Sunflower &amp; Tulip&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Sunflower (from Astana, Kazakhstan) and Tulip navigated the shock of relocating across the world, bonded at Seattle World School, and found their voices through Kandelia&#x27;s welcoming community.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Patrick's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Patrick&#x27;s Story"
+               data-title="Patrick&#x27;s Story"
+               data-subtitle="From Kenya to Seattle World School: Resilience, Rain &amp; Academic Growth"
+               data-image="assets/story_patrick.jpg"
+               data-quote="Seattle is my favorite! SWS and Kandelia helped me adjust to life in America, learn English, and believe in my future."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;Now a soon-to-be graduate of the University of Washington, Patrick reflects on arriving in Seattle from Kenya at 16 and building community through Kandelia.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;We met &lt;strong class=&quot;story-highlight&quot;&gt;Patrick&lt;/strong&gt; when he was 16 years old and had just moved to &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; from &lt;strong class=&quot;story-highlight&quot;&gt;Kenya&lt;/strong&gt;. After enrolling at &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt; (SWS), he got connected with Kandelia and started building a community for himself here. Today, he shares his journey, the support that helped him along the way, and his plans to give back to the city he loves.&lt;/p&gt;
+            &lt;p&gt;Patrick’s journey to Seattle began when his mother, who had come to the U.S. as a refugee in 2008, sponsored him to join her in 2014. Adjusting to life in a new country came with its challenges and moments of discovery. For Patrick, one of the first surprises was the bathrooms. He laughed, recalling his initial reaction: “This is so sustainable! You just flush, just like that! This is so easy!”&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_patrick_2.jpg&quot; alt=&quot;Patrick working on a woodworking project during high school in Seattle&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+              &lt;figcaption class=&quot;story-interstitial-caption&quot;&gt;Hands-on learning during Patrick’s high school years in Seattle.&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Although Patrick arrived with a basic understanding of English, he noted that many people often spoke too fast. “I knew how to say ‘hi’, ‘how are you?’, but sometimes I would miss what people were saying because they were talking too fast. I would struggle with complex words.”&lt;/p&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“For me, that’s how I connected to the school when I was here—through Kandelia. Kandelia brings the community. Sometimes it’s very hard to feel that belonging, but with Kandelia you feel like there is a sense of community.”&lt;/blockquote&gt;
+            &lt;p&gt;Enrolling at Seattle World School, a public school designed for newcomers, meant Patrick was surrounded by other students who were newly arrived and learning English. It also meant he found Kandelia, where he became involved in every program he could: soccer, homework help, field trips, and Saturday school, to name a few.&lt;/p&gt;
+            &lt;p&gt;Patrick quickly grew to love Seattle. “Oh my god, Seattle is my favorite! I love the rain—people hate the rain, I love rain. I think all four seasons are beautiful,” he shared. “Seattle is just unique. It feels like home, because it’s the home I’ve known since coming to the U.S.” Now completing a degree in Community, Environment, and Planning at the &lt;strong class=&quot;story-highlight&quot;&gt;University of Washington&lt;/strong&gt;, he hopes to work with the Department of Transportation and already volunteers with Kandelia’s Food Access Program.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_patrick_3.jpg&quot; alt=&quot;Patrick volunteering with Kandelia&#x27;s Food Access Program&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+              &lt;figcaption class=&quot;story-interstitial-caption&quot;&gt;Patrick volunteering with Kandelia’s Food Access Program, packing fresh produce for local families.&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Amidst all the new experiences in the U.S., Patrick has held on to his Kenyan roots. Christmas is especially meaningful to him and his family, who cook traditional dishes like chapati and mukimo during the holiday season.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_patrick_4.jpg&quot; alt=&quot;Patrick studying at the University of Washington library&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+              &lt;figcaption class=&quot;story-interstitial-caption&quot;&gt;Patrick studying at the University of Washington as he prepares to graduate in Community, Environment, and Planning.&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Patrick’s journey from Kenya to Seattle has helped shape his passions and goals. As he looks forward to his future, he is eager to continue making a positive impact on the community that embraced him.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_patrick.jpg" alt="Patrick&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Patrick&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Arriving from Kenya at 16, Patrick adjusted to Seattle&#x27;s fast-paced English, embraced the rain, and flourished at Seattle World School with support from Kandelia&#x27;s teachers and mentors.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Ana's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Ana&#x27;s Story"
+               data-title="Ana&#x27;s Story"
+               data-subtitle="Courage, Chemistry &amp; Building a Future from Oaxaca to Seattle"
+               data-image="assets/story_ana.jpg"
+               data-quote="Even when things are hard, you have to keep moving forward. Kandelia gave me the confidence to excel in school and pursue my dreams."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;This story is about a student’s move from Oaxaca to Seattle. The name has been changed as requested by the student.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;When we first talked to &lt;strong class=&quot;story-highlight&quot;&gt;Ana&lt;/strong&gt;, a 19-year-old who has been in &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; only two months, she was a little reserved. As we asked her questions about what she liked, we got to the topic of food and that really got the conversation rolling. She easily shared her top three favorites: pozole, mole, and tamales (the mole kind)—always paired with a Mexican Coke.&lt;/p&gt;
+            &lt;p&gt;Ana is from &lt;strong class=&quot;story-highlight&quot;&gt;San Pedro el Alto&lt;/strong&gt;, a small town nestled in the Central Valley of &lt;strong class=&quot;story-highlight&quot;&gt;Oaxaca&lt;/strong&gt;, &lt;strong class=&quot;story-highlight&quot;&gt;Mexico&lt;/strong&gt;. Her move to Seattle has her navigating a world very different from where she grew up. San Pedro el Alto is a close-knit community surrounded by nature, where traditions like Día de los Muertos and celebrations of the Mexican Revolution bring people together. “Here, those traditions aren’t the same,” Ana says, noting how much she misses the vibrant culture of her hometown.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_ana_2.jpg&quot; alt=&quot;Ana reflecting on her roots in Oaxaca, Mexico&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“He was so sad and asked me why I wasn’t leaving. He said he didn’t want to go if I wasn’t going. I didn’t want him to go through that alone, so I decided I had to come.”&lt;/blockquote&gt;
+            &lt;p&gt;The decision to come to Seattle was difficult for Ana. She had an older brother already living here, and her mom and younger brother were moving to join him. Her father, however, was staying in Mexico. Ana couldn’t imagine leaving her father alone, and at first planned to stay with him—until her younger brother, whom she helped raise since she was 10, asked why she wasn’t boarding the plane.&lt;/p&gt;
+            &lt;p&gt;At first, Ana’s father was hurt by her decision to leave, and the distance has made communication challenging. Yet Ana is grateful to be with her siblings and to explore a new chapter in her life. She shared that it’s hard to live away from family, but she finds Seattle beautiful and has been struck by the city’s abundance of nature.&lt;/p&gt;
+            &lt;p&gt;Each day, Ana takes the bus to school, where she enjoys her math and chemistry classes. Though math can be tough, she admires her teacher’s charisma, and she loves the hands-on experiments in chemistry. After school, Ana participates in Kandelia’s Job Readiness Training program, which is helping her build skills for her future. In her free time, she likes to play basketball.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_ana_3.jpg&quot; alt=&quot;Ana participating in Seattle school and Kandelia programs&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Ana finds comfort in the little things that remind her of home: the sound of rain, the trees, and even the storms, which feel familiar. However, she’s not a fan of Seattle’s early sunsets and dark winter days. And while she appreciates Seattle’s beauty, the visible homelessness near her neighborhood worries her, a sentiment shared by many of her newcomer peers.&lt;/p&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“Come to Seattle instead. There is protection and support for immigrants in Seattle.”&lt;/blockquote&gt;
+            &lt;p&gt;Despite these challenges, Ana remains hopeful. She’s slowly exploring the city—from downtown Seattle to its many lakes—and discovering what it takes to build a life in a new place, one step at a time. With your support, Kandelia helps students like Ana find community and belonging in their new Seattle home.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_ana.jpg" alt="Ana&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Ana&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">A 19-year-old student from San Pedro el Alto in Oaxaca, Mexico, Ana overcame separation from her father and language barriers to master math, chemistry, and English with Kandelia&#x27;s guidance.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: A Mother's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: A Mother&#x27;s Story"
+               data-title="A Mother&#x27;s Story"
+               data-subtitle="Fleeing Violence in El Salvador to Protect Her Children &amp; Build a Life in Seattle"
+               data-image="assets/story_mother.jpg"
+               data-quote="Thanks to the good people I met at Kandelia, my son was able to study and we found safety, dignity, and real hope."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;This story comes directly from a parent who has received Kandelia’s support. She asked us to share her experience moving from El Salvador to Seattle.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;I want to share with you the story of my life in &lt;strong class=&quot;story-highlight&quot;&gt;El Salvador&lt;/strong&gt;. I am a mother of two children, with a stable job that my whole family depended on. I never imagined that one day I would have to leave my country, much less be separated from my family.&lt;/p&gt;
+            &lt;p&gt;However, I lived in an environment filled with violence, and the most painful thing was when people tried to kill my son. That was the moment that made me make the hardest decision of my life: to separate from my family and move to the United States.&lt;/p&gt;
+            &lt;p&gt;Moving to another country is not easy, especially when you risk your life and that of your child in the hope of finding a better future. My journey began by leaving El Salvador and crossing &lt;strong class=&quot;story-highlight&quot;&gt;Guatemala&lt;/strong&gt; and &lt;strong class=&quot;story-highlight&quot;&gt;Mexico&lt;/strong&gt;, where we walked for hours and hours through the desert before crossing the river into the United States. At many points we had no food or water, and the conditions in the vehicles were unbearable.&lt;/p&gt;
+            &lt;p&gt;In 2012, we arrived in &lt;strong class=&quot;story-highlight&quot;&gt;Los Angeles&lt;/strong&gt;, California. A cousin welcomed me, but a week later I was told I had to leave. I didn’t know what to do or where to go. Then, a friend of my sister’s met us in &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt;, where we started over.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_mother_2.jpg&quot; alt=&quot;Finding safety and community in Seattle through Kandelia&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“Thanks to the good people I met—whom today I call my angels—my son was able to start studying at Seattle World School. It was there that I really understood there are organizations that support immigrants and refugees.”&lt;/blockquote&gt;
+            &lt;p&gt;When we arrived here, I was told that my son could not study because he did not have documents. Finding &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt; and Kandelia changed everything for our family. I am deeply grateful to God and my angels for giving us a new opportunity. Although I am not with my whole family, I have found an adoptive family here, which makes me feel safe and at home.&lt;/p&gt;
+            &lt;p&gt;Today I can say that I am a woman, a mother, a friend, and a support for all those who, like me, had to leave their country of origin and be separated from their loved ones. Thank you, and I hope more people will join in donating to Kandelia so we can give light to more people in need.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_mother.jpg" alt="A Mother&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">A Mother&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">A courageous mother who fled life-threatening violence in El Salvador shares her journey of finding safety, school enrollment, and whole-family stability through Kandelia.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Vidia's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Vidia&#x27;s Story"
+               data-title="Vidia&#x27;s Story"
+               data-subtitle="Years of Resettlement from Iran to Running Start College Scholar"
+               data-image="assets/story_vidia.jpg"
+               data-quote="Every challenge I faced made me stronger. Kandelia gave me the resources to conquer transit, master English, and dream big."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The student who shared their story for this piece chose to be anonymous—their name has been changed here.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;Kandelia’s students and families come from all over the world. Each arrives in &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; under different circumstances and for countless reasons, but almost all share one thing: the hope for a future full of opportunities.&lt;/p&gt;
+            &lt;p&gt;&lt;strong class=&quot;story-highlight&quot;&gt;Vidia&lt;/strong&gt; didn’t know what to expect when she first arrived in Seattle. Her family had spent years in the resettlement process, moving first from her home country of &lt;strong class=&quot;story-highlight&quot;&gt;Iran&lt;/strong&gt; to &lt;strong class=&quot;story-highlight&quot;&gt;Turkey&lt;/strong&gt;. She spent six years in Turkey, but her memories there are shaped by racism and a feeling of not belonging. After six years, her family finally moved to the United States.&lt;/p&gt;
+            &lt;p&gt;Vidia was connected to Kandelia soon after arriving in Seattle. In her earliest days at &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt;, she remembers getting lost on the way home after Kandelia’s English class. The bus routes were confusing, and her phone died so she couldn’t navigate on her own. A Kandelia staff member stayed and took the bus with her to make sure she got home safely. Small moments like these reflect what community means: showing up for immigrant and refugee youth not just in classrooms, but in everyday life.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_vidia_2.jpg&quot; alt=&quot;Vidia navigating Seattle with support from Kandelia&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Once in Seattle, Vidia stayed for a short time with relatives in a small, crowded apartment. Things began to change when her family moved in with a host family who helped them adjust. “She was a really nice lady,” Vidia says of her host. “She showed us around. We went to some parks, some beaches. She really helped us, like getting our IDs and documents. It really felt like I was in the United States.”&lt;/p&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“The opportunities I have here… I can do Running Start, going to high school and also college, and have job opportunities. I just want to be a leader, you know.”&lt;/blockquote&gt;
+            &lt;p&gt;Now, a few years later, Vidia is a high school senior enrolled in Running Start, balancing college courses, high school classes, student government, and a part-time job. She hopes to attend a great university and eventually law school. Outside of school, she enjoys at-home dance breaks and “getting hot chocolate… sleeping with the sound of rain,” embracing small comforts after a life full of change.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_vidia_3.jpg&quot; alt=&quot;Vidia thriving in Running Start and student leadership&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Seattle has offered a new beginning that has started to feel like home for Vidia. Please consider supporting Kandelia so students like Vidia can continue to pursue their education, discover their passions, and shape their futures.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_vidia.jpg" alt="Vidia&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Vidia&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">After years in refugee resettlement moving from Iran through Turkey, Vidia arrived in Seattle, mastered English and transit systems, and is now thriving in Running Start college courses.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Vera's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Vera&#x27;s Story"
+               data-title="Vera&#x27;s Story"
+               data-subtitle="A Love for Animals, Island Roots &amp; Finding Belonging on Stage"
+               data-image="assets/story_vera.jpg"
+               data-quote="The community being built here is full of kindness. Kandelia is like a family that always has your back."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The student who shared their story for this piece chose to be anonymous—their name has been changed here.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;Animals have always played a central role in &lt;strong class=&quot;story-highlight&quot;&gt;Vera’s&lt;/strong&gt; life. Growing up on a relatively remote island in the &lt;strong class=&quot;story-highlight&quot;&gt;Philippines&lt;/strong&gt;, he collected animal figurines and rescued stray dogs, cats, and even turtles. “We lived in a rural area,” he shares, “so every time we would go out, we would hear meows and tiny barks, and we’d rescue them.” Perhaps the most important was &lt;strong class=&quot;story-highlight&quot;&gt;Ocho&lt;/strong&gt;, a beloved dog who was a huge part of Vera’s childhood.&lt;/p&gt;
+            &lt;p&gt;Vera’s parents first introduced the idea of moving to the United States when he was in ninth grade. It wasn’t until the move was weeks away that it all became real—leaving the Philippines, his loved ones, and Ocho, who had recently developed a brain tumor.&lt;/p&gt;
+            &lt;p&gt;The move to &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; was a huge change. “At first, I didn’t like Seattle,” he said, describing a traumatic experience being yelled at by a stranger on the street. The city felt intimidating and unfamiliar, a sharp contrast to the safe, rural environment he had known before.&lt;/p&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“I liked it because the community being built here is so amazing and diverse. It’s my first time being around people who don’t speak my language, but they also faced the same struggles I did, which gives a sense of comfort.”&lt;/blockquote&gt;
+            &lt;p&gt;Despite the challenges, he quickly found a sense of belonging at &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt; and in Kandelia’s programs—even performing as a singer at Kandelia’s Back to School Fair. “If the school cannot provide it, there’s Kandelia,” he says. Through Kandelia’s Student Success Coaching program, he receives guidance on job applications and planning toward his goal of becoming a veterinarian.&lt;/p&gt;
+            &lt;p&gt;Apart from high school and Kandelia programs, Vera also takes part in Running Start, taking college courses alongside his high school studies, and enjoys gaming, K-dramas, and anime. During Vera’s first months in Seattle, Ocho had to be put to sleep back home—a heartbreaking loss that only strengthened Vera’s commitment to becoming a veterinarian.&lt;/p&gt;
+            &lt;p&gt;Like many newcomers, Vera’s first year in the U.S. was marked by loss, but also new connections and possibilities. Thank you for supporting Kandelia and students like Vera.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_vera.jpg" alt="Vera&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Vera&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Growing up on a remote island rescuing animals, Vera faced early hardships in Seattle before finding a vibrant multicultural community at Seattle World School and performing at Kandelia&#x27;s fair.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Silvia's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Silvia&#x27;s Story"
+               data-title="Silvia&#x27;s Story"
+               data-subtitle="A Venezuelan Mother&#x27;s Courage: Overcoming Hardship with Faith and Gratitude"
+               data-image="assets/story_silvia.jpg"
+               data-quote="No importan las dificultades, siempre hay un nuevo comienzo. Gracias a Kandelia por abrirnos las puertas con tanto amor."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The mother who shared her story for this piece chose to be anonymous—her name has been changed here. Presented in both Spanish and English.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;Hoy quiero compartir una parte de mi historia. No lo hago solo por mí, sino por todas las personas que, como yo, algún día tuvieron que dejar su tierra para buscar un futuro mejor. / Today I want to share a part of my story—not only for me, but for all the people who, like me, had to leave their home to find a better future.&lt;/p&gt;
+            &lt;p&gt;En el año 2018 salí de mi país &lt;strong class=&quot;story-highlight&quot;&gt;Venezuela&lt;/strong&gt;, junto a mi hijo menor. La situación que vivíamos era muy dura: la escasez de alimentos, los constantes cortes de luz, la falta de agua, la inseguridad… Recuerdo que estuvimos tres días buscando carne o pollo y no encontramos nada. Solo queso. / In 2018, I left Venezuela with my younger son due to severe shortages of food, electricity, and water—forcing us to start new in an unfamiliar place.&lt;/p&gt;
+            &lt;p&gt;Primero llegamos a &lt;strong class=&quot;story-highlight&quot;&gt;Perú&lt;/strong&gt;. Luego, en 2022, tuvimos la oportunidad de reunirnos con mi hija en &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt;. Salimos con lo poco que cabía en dos maletas, pero con el corazón lleno de emoción: mis hijos volverían a estar juntos y yo conocería a mi primera nieta. / First we arrived in Peru, and later in 2022 we reunited with my daughter in Seattle, carrying two suitcases and hearts full of hope.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_silvia_2.jpg&quot; alt=&quot;Silvia reuniting with family in Seattle&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Gracias a mi hijo, conocí &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt; y después la organización Kandelia. En Kandelia pude estudiar computación y obtener mi primer certificado en Estados Unidos. También estudié inglés, y ahora puedo defenderme y avanzar. / Through my son, I found Kandelia, where I earned my first computing certificate in the United States and studied English so I can advocate for myself.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_silvia_3.jpg&quot; alt=&quot;Silvia celebrating her computing and English milestones at Kandelia&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“Nunca subestimen la fuerza que nace cuando se ama a la familia y cuando se sueña con un futuro diferente. Cada paso, incluso los más difíciles, nos acercan a una nueva oportunidad.”&lt;/blockquote&gt;
+            &lt;p&gt;Por eso quiero agradecer a todo el personal que hace posible esta organización. Si algo he aprendido como madre soltera, como latina y como inmigrante, es que sí podemos salir adelante con fe, trabajo y esperanza. / Thank you to everyone who believes in immigrants and supports Latino families. With faith, work, love, and hope, each difficult step moves us closer to a new opportunity. Muchas gracias.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_silvia.jpg" alt="Silvia&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Silvia&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Leaving Venezuela in 2018 through Peru, Silvia reunited with her daughter in Seattle, learning English, volunteering, and finding compassionate support from Kandelia&#x27;s family team.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Leslie's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Leslie&#x27;s Story"
+               data-title="Leslie&#x27;s Story"
+               data-subtitle="One Week to Decide: From Shaking with Fear to Speaking with Confidence"
+               data-image="assets/story_leslie.jpg"
+               data-quote="When I arrived I was shaking with fear. Now I know I can speak up, make friends, and succeed anywhere."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The student who shared their story for this piece chose to be anonymous—their name has been changed here.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;&lt;strong class=&quot;story-highlight&quot;&gt;Leslie&lt;/strong&gt; had one week to decide whether to come to the United States. Her aunt and uncle, already living in &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt;, offered to support her if she wanted to help accompany her two younger cousins. In the end, her goal of learning English was the deciding factor. “Here I’m going to learn English faster,” she says. Still, she was nervous about being judged for not speaking English yet.&lt;/p&gt;
+            &lt;p&gt;Leslie says that when she first arrived in Seattle she was afraid. “I’m not going to lie, I was kind of shaking.” She didn’t have many expectations, and everything felt unfamiliar. “I’m also from a city, but not like this. When I got here I just saw buildings, buildings, buildings.”&lt;/p&gt;
+            &lt;p&gt;Making friends made the biggest difference in adjusting to life in Seattle. “Everything was in English, and I was like, ‘What about me, stuck in the corner?’” she recalls. “But then I started to get to know other people from other countries. We talked and I said to myself, ‘I can adapt over time. Let’s give it a chance.’”&lt;/p&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“No matter what level of English someone has at the beginning, they get encouragement that it’s ok and that they can learn.”&lt;/blockquote&gt;
+            &lt;p&gt;Even though she’s still fairly new to Seattle, Leslie found her comfort zone at &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt;, where speaking English doesn’t feel scary. Through Kandelia’s Beginner English and English Conversation classes, she receives support without judgment and stays focused on her goals.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_leslie_2.jpg&quot; alt=&quot;Leslie building confidence in English at Seattle World School&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Looking ahead, Leslie is interested in studying law or psychology—particularly supporting teenagers. “I understand how they think,” she says. “I want to support them in those moments when they don’t have anyone else, so they don’t have to keep things to themselves.”&lt;/p&gt;
+            &lt;p&gt;If Leslie could give advice to someone new coming to Seattle, she’d keep it simple: “More than anything, don’t be afraid to come to a place you don’t know. Once you’ve arrived you’ll look back and realize you’ve learned more than you ever expected.” Thank you for supporting Kandelia’s work with students finding their footing in a new place.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_leslie.jpg" alt="Leslie&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Leslie&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">With just one week to make a life-changing decision to move to the US, Leslie overcame language anxiety at Seattle World School and built confidence in Kandelia&#x27;s English conversation circles.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Story: Merida's Story -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: Merida&#x27;s Story"
+               data-title="Merida&#x27;s Story"
+               data-subtitle="From &#x27;I&#x27;m in a Freezer!&#x27; to College Running Start Excellence"
+               data-image="assets/story_merida.jpg"
+               data-quote="People here are so kind and helpful. At Kandelia, they never let you feel like you are alone."
+               data-story-html="
+          &lt;div class=&quot;story-editorial-article&quot;&gt;
+            &lt;p class=&quot;story-lead-in&quot;&gt;The student who shared their story for this piece chose to be anonymous—their name has been changed here.&lt;/p&gt;
+            &lt;p class=&quot;story-dropcap-para&quot;&gt;&lt;strong class=&quot;story-highlight&quot;&gt;Merida&lt;/strong&gt; knew almost nothing about &lt;strong class=&quot;story-highlight&quot;&gt;Seattle&lt;/strong&gt; when faced with the choice of whether to move here—not even how to spell it. Her dad was already living here, and he told her that it rained a lot, that it was cold, and that people were very kind. He also shared that Seattle is welcoming and has opportunities for immigrants, so Merida decided to join him.&lt;/p&gt;
+            &lt;p&gt;Merida’s first thought when she arrived? “I’m in a freezer!” Even wearing a jacket, gloves, and a hat off the airplane, she was shaking from the shock of leaving a warm climate. She also found her dad was right about the people: “I feel like every time they have the opportunity, they smile at you! Sometimes I’m waiting for my bus and people tell me to have a nice day, and in my head I’m like ‘What? I don’t even know you.’”&lt;/p&gt;
+            &lt;p&gt;At &lt;strong class=&quot;story-highlight&quot;&gt;Seattle World School&lt;/strong&gt;, Merida is enrolled in Running Start, taking college courses alongside high school. Pre-calculus, she admits, is “almost a nightmare,” and at first her college professor’s slang was hard to follow. Over time she got used to his way of speaking—and even laughed learning how scientists taught a rat to play basketball.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_merida_2.jpg&quot; alt=&quot;Merida adjusting to Seattle weather and friendly neighbors&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_merida_3.jpg&quot; alt=&quot;Merida studying in Running Start and Seattle World School&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;blockquote class=&quot;story-pull-quote&quot;&gt;“I especially valued learning from teachers who have lived the experiences they teach about. A history class about Africa, led by a teacher from the continent, gave her insights she hadn’t had before.”&lt;/blockquote&gt;
+            &lt;p&gt;Outside the classroom, Merida loves to draw while listening to Queen (“ninety-five percent of the songs in my playlist”) and watches Adam Sandler comedies with her family. Every year since enrolling, she has participated in Kandelia’s summer program, where warm, welcoming staff helped her earn graduation credits and build confidence.&lt;/p&gt;
+            &lt;figure class=&quot;story-interstitial-figure&quot;&gt;
+              &lt;img src=&quot;assets/story_merida_4.jpg&quot; alt=&quot;Merida participating in Kandelia&#x27;s summer program&quot; class=&quot;story-interstitial-img&quot; loading=&quot;lazy&quot;&gt;
+            &lt;/figure&gt;
+            &lt;p&gt;Merida has come a long way since arriving in the “freezer” we Seattleites call home. Her advice to newcomers in Seattle? “Always have an umbrella or something waterproof.” With your support, Kandelia continues providing the classes, mentorship, and encouragement immigrant students need to thrive.&lt;/p&gt;
+          &lt;/div&gt;
+        ">
+            <div class="story-square-img-wrap">
+              <img src="assets/story_merida.jpg" alt="Merida&#x27;s Story" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots &amp; Routes</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Merida&#x27;s Story</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Arriving bundled up in winter, Merida quickly warmed to Seattle&#x27;s kind people, conquering college-level courses through Running Start with academic encouragement from Kandelia.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Update: Summer School 2025 Recap -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read update: Summer School 2025 Recap"
+               data-title="Summer School 2025 Recap"
+               data-subtitle="July 14 – August 15, 2025 • Credit Recovery &amp; Enrichment"
+               data-image="assets/updates/IMG_8931-300x225.jpg"
+               data-quote="88 students passed their classes and met attendance requirements to gain credit towards graduation."
+               data-story-html="&lt;div class=&quot;story-editorial-article&quot;&gt;&lt;p style=&quot;margin-bottom:1.25rem; line-height:1.7;&quot;&gt;Kandelia’s 2025 summer school program ran from July 14th to August 15th. Students attended classes Monday through Thursdays 9am to 12pm, followed by Kandelia’s after-school enrichment activities. Weekly field trips took place on Wednesday afternoons. This year’s classes included Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading.&lt;/p&gt;&lt;p style=&quot;margin-bottom:1.25rem; line-height:1.7;&quot;&gt;This is a valuable program for the many immigrant and refugee students who need to catch up on content and credit towards graduation. Our students often come to Seattle with disrupted education or credits that won’t transfer to U.S. schools. Needing to work to help support themselves and their family is the most common barrier to student participation in this program. For the past three years Kandelia has offered a $500 stipend for students who pass both classes and meet the program’s 80% attendance requirements (4 absences or less), helping to offset the opportunity cost of participating in this program. This has resulted in consistently high program enrollment and completion. Students who are unbanked are able to cash their checks thanks to Kandelia’s partnership with Columbia Bank.&lt;/p&gt;&lt;h3 style=&quot;font-size:1.15rem; color:var(--navy); margin:18px 0 10px;&quot;&gt;Summer School By the Numbers&lt;/h3&gt;&lt;ul style=&quot;list-style:disc; padding-left:22px; margin-bottom:1.25rem; line-height:1.7;&quot;&gt;&lt;li&gt;122 students enrolled and 97 participated&lt;/li&gt;&lt;li&gt;88 students passed their classes and met attendance requirements to gain credit towards graduation&lt;/li&gt;&lt;li&gt;87 students earned $500 stipends, and one student who only needed to pass a Pre-Calculus class earned a $250 stipend 20 students participated in Kandelia’s after-school programming&lt;/li&gt;&lt;li&gt;13 students had perfect attendance&lt;/li&gt;&lt;li&gt;13 students received check cashing support&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;">
+            <div class="story-square-img-wrap">
+              <img src="assets/updates/IMG_8931-300x225.jpg" alt="Summer School 2025 Recap" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-teal" style="width:fit-content; margin-bottom:6px;">Program Update • Summer 2025</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Summer School 2025 Recap</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Kandelia&#x27;s 2025 summer school program (July 14 – August 15) supported 97 participating students with core classes, field trips, and $500 stipends.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Update: Roots & Routes: Our Stories, Our Futures -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read update: Roots &amp; Routes: Our Stories, Our Futures"
+               data-title="Roots &amp; Routes: Our Stories, Our Futures"
+               data-subtitle="Alumni Storytelling &amp; Community Gathering"
+               data-image="assets/updates/PXL_20250411_001000983-300x225.jpg"
+               data-quote="Don’t be afraid to dream big, you don’t know what you can do until you start doing it."
+               data-story-html="&lt;div class=&quot;story-editorial-article&quot;&gt;&lt;p style=&quot;margin-bottom:1.25rem; line-height:1.7;&quot;&gt;This April, we held a small event called Roots &amp;amp; Routes: Our Stories, Our Futures, where Kandelia alumni shared their experiences, joys, challenges, and the kinds of support that made the biggest impact in their transition to life in the US. Guests had the opportunity to learn more about what it’s like to be a newcomer, and the things we can all do to provide the environment newly arrived immigrants and refugees need.&lt;/p&gt;&lt;p style=&quot;margin-bottom:1.25rem; line-height:1.7;&quot;&gt;We heard a lot from our speakers about the hardships faced in their transition to the US, but we also heard pieces of hope and guidance that give us direction as we continue our work. One of our speakers, who recently graduated from the UW Foster School of Business and now works in DEI, shared a valuable and timely reminder: that this work matters “because of people like me – those who may start out with less but have so much to offer when given the chance.” She shared how isolating it can feel to be an immigrant in a place where you don’t speak the language, but how she found strength in connection. Through support at Seattle World School, she learned that “with clear direction students could make decisions with more confidence and hope.”&lt;/p&gt;&lt;p style=&quot;margin-bottom:1.25rem; line-height:1.7;&quot;&gt;Another of our speakers finished her story by offering the advice, “Don’t be afraid to dream big, you don’t know what you can do until you start doing it.” We are honored to have played a role in the lives of these newcomers, and hope stories like theirs can continue to be reminders of the power of community in supporting our immigrant and refugee neighbors.&lt;/p&gt;&lt;h3 style=&quot;font-size:1.15rem; color:var(--navy); margin:18px 0 10px;&quot;&gt;A huge thank you to the following organizations who sponsored this event!&lt;/h3&gt;&lt;/div&gt;">
+            <div class="story-square-img-wrap">
+              <img src="assets/updates/PXL_20250411_001000983-300x225.jpg" alt="Roots &amp; Routes: Our Stories, Our Futures" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-teal" style="width:fit-content; margin-bottom:6px;">Community Event • April</span>
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Roots &amp; Routes: Our Stories, Our Futures</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">Kandelia alumni shared their experiences, challenges, and words of hope at our Roots &amp; Routes storytelling gathering.</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:0.98rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAST UPDATES & ARCHIVE (EXPANDABLE / SECONDARY) -->
+    <section class="section-archive" id="archive" style="padding:64px 0 80px; background-color:#F8FAFC; border-top:1px solid rgba(30,34,170,0.08);">
+      <div class="w" style="max-width:920px; margin:0 auto;">
+        <div class="section-header text-center" style="max-width:700px; margin:0 auto 32px;">
+          <span class="badge badge-blue" style="margin-bottom:10px;">Historical Newsletter Archive</span>
+          <h2 style="font-size:1.75rem;">Past Updates &amp; Archive</h2>
+          <p class="lead" style="font-size:0.98rem;">Previous seasonal program recaps preserved with their original dates and historical context.</p>
+        </div>
+
+        <div class="faq-list" style="display:flex; flex-direction:column; gap:16px;">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Summer School 2024 Recap (Archived • Summer 2024)</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner" style="padding-top:8px;">
+                <img src="assets/updates/IMG_1606-300x169.jpg" alt="Summer School 2024 students and field trip" style="width:100%; max-width:480px; height:auto; border-radius:12px; margin-bottom:16px; display:block;" loading="lazy">
+                <div class="story-editorial-article"><p style="margin-bottom:1.25rem; line-height:1.7;">This summer Kandelia ran another successful Summer School program in partnership with Seattle World School and Seattle Parks and Recreation. This program prevents summer learning loss, provides opportunities to practice English, and helps students catch up in core classes. Students also had hands-on learning opportunities while exploring the Seattle region thanks to weekly field trips planned in collaboration with Seattle Parks and Recreation. Field trip destinations included the Ballard Locks, the Duwamish LongHouse, the Museum of Flight, the Northwest African American Museum, and Bainbridge Island. Students who attended 80% or more of classes earned .5 credit towards graduation, as well as a $500 stipend. Stipends help offset the opportunity cost of attending school instead of getting a summer job, and makes a huge difference in student engagement.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Summer School by the Numbers</h3><ul style="list-style:disc; padding-left:22px; margin-bottom:1.25rem; line-height:1.7;"><li>127 students registered, 100 participated, 89 attended at least 80% of programs, receiving $500 and 0.5 elective credit for HS</li><li>32 students participated in after summer school programs (music and open gym)</li><li>Kandelia supported 13 students to get their checks cashed at Umpqua bank</li><li>Survey Results: Kandelia classes help me build new skills –  94% Offers classes I’m interested in –  92% I feel safe –  96% I am able to practice and improve my English – 100% I see staff members as trusted adults – 96% I can be myself in programs – 96%</li><li>Kandelia classes help me build new skills –  94%</li><li>Offers classes I’m interested in –  92%</li><li>I feel safe –  96%</li><li>I am able to practice and improve my English – 100%</li><li>I see staff members as trusted adults – 96%</li><li>I can be myself in programs – 96%</li></ul></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Fall Programs Update (Archived • October / Fall Seasonal Update)</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner" style="padding-top:8px;">
+                <img src="assets/updates/DSC00283-300x200.jpg" alt="Kandelia Fall Programs community gathering" style="width:100%; max-width:480px; height:auto; border-radius:12px; margin-bottom:16px; display:block;" loading="lazy">
+                <div class="story-editorial-article"><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Strategic Planning and Kandelia’s Three Core Pillars</h3><p style="margin-bottom:1.25rem; line-height:1.7;">Over the past year, we’ve been working on strategic planning to ensure we’re using Kandelia’s resources to best meet immigrant and refugee community needs. Through many focus groups and listening sessions, we identified three areas of need that align with Kandelia’s strengths. Based on these findings, we are realigning our programs around three core pillars:</p><p style="margin-bottom:1.25rem; line-height:1.7;">Language equity , including English language acquisition, home language support, and advocacy and capacity building to help schools and other systems better support English language learners.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Educational systems navigation , focused on supporting students and families to navigate school from middle and high school through the transition to post-secondary education.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Employment and career navigation , including job readiness training, career exploration, and systems navigation.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Youth Programs</h3><p style="margin-bottom:1.25rem; line-height:1.7;">On October 11th, Kandelia hosted a Back to School Fair where students and families could learn about local resources including our own youth programs, eat some free food, meet new and old friends, and get excited for the school year. We even had a photo booth! We’re so grateful to our community partners Bethany Presbyterian Church and Community Health Plan of Washington who made this event possible with their sponsorships! It was a great day to connect with students and build excitement around a new school year.</p><p style="margin-bottom:1.25rem; line-height:1.7;">This fall we are launching a mentorship program for students at Seattle World School. Kandelia has always excelled at providing a safe place for students to build connections with trusted adults. This mentorship program builds upon and formalizes this skillset to provide consistent support to students in need of extra intervention and support. Each Friday, students have the opportunity to drop in to spend time with members of our Youth Program staff, talk through any struggles they’re experiencing, and get support, advice, and connections to any resources they might need.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia is launching a Job Readiness Training series that is specifically tailored to newcomers, and to the needs of our current students. The JRT program includes 3-4 week long series covering different topics, during which students meet once a week. Our first series is called “Get Hired” and is focused on how to build a resume, how to find jobs, how to apply, and all the other hard skills needed to find employment. Our second series is called “Follow your Dreams” and will introduce students to potential career paths through classes, field trips, and guest speakers. This JRT program is built in collaboration with SWS to ensure we’re not duplicating the school’s work in this area.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia’s English classes continue to be an important resource for students hoping to increase their English skills. We will be holding weekly Beginner’s English classes where students can build on their school day English learning. Additionally, we’re offering a Conversation Club, where students can practice English in fun, real world settings – like a trip to the grocery store to practice vocabulary about food and money.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Family Programs</h3><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia’s Family Programs run on the calendar year, which means we’ll begin enrolling new families into the program in the next few months. These classes continue to be well attended and are an important resource for the families and guardians of Seattle World School Students. Current classes include digital literacy, English for beginners, English conversation, social classes, as well as workshops and engagement events throughout the year to support self-sufficiency and foster community building.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Food Access</h3><p style="margin-bottom:1.25rem; line-height:1.7;">This October we resumed our weekly food bag program where we provide fresh fruits, vegetables, meats, pantry staples, and culturally relevant foods for our students and families, available to be picked up from SWS each Thursday. Ahead of school breaks, we also provide supplemental groceries, basic necessities, and gift cards to grocery stores. Additionally, our Community Resource Coordinator will work closely with families throughout the year to assess needs and connect them with community resources. Starting next summer, we plan to connect each family with a local food bank and other community resources they can access more conveniently within their own neighborhoods, many of which are outside the SWS area of Seattle.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 '''
 stories_html += get_footer()

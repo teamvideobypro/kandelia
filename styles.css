@@ -7449,3 +7449,21 @@ button, a, [role="button"] {
 .modal-dialog {
   overscroll-behavior: contain;
 }
+
+/* Stories 3-Column Responsive Grid (2026 Outline) */
+.stories-3col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 32px;
+}
+@media (max-width: 980px) {
+  .stories-3col-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .stories-3col-grid {
+    grid-template-columns: 1fr;
+  }
+}

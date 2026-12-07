@@ -1,0 +1,114 @@
+<!-- BACKUP OF REMOVED STORIES.HTML SECTIONS (2026 Website Outline Alignment) -->
+
+<!-- 1. Voices of Trust & Gratitude Carousel (called via get_testimonial_carousel_html("testimonials-carousel")) -->
+<!-- 2. Support Our Work Banner (called via get_support_banner()) -->
+<!-- Full original stories.html body block preserved below: -->
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="overview">
+      <div class="w inner-hero-content">
+        <span class="badge badge-teal">Voices of Resilience</span>
+        <h1 class="inner-hero-title">Stories & Community Impact</h1>
+        <p class="inner-hero-lead">
+          Behind every metric is an extraordinary individual journey. Meet the students, caregivers, and community mentors flourishing through Kandelia's programs.
+        </p>
+      </div>
+    </section>
+
+    <!-- AUTHENTIC IMMIGRANT STORIES (MATCHING KANDELIA.ORG ROOTS & ROUTES) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;" id="stories-grid-container">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Participant Journeys • Roots & Routes</span>
+          <h2>Roots & Routes Stories</h2>
+          <p class="lead">Click on any story card to read the full first-person narrative directly on this page.</p>
+        </div>
+
+        <div class="story-square-grid">
+'''
+
+for idx, story in enumerate(site_data.STORIES):
+    stories_html += f'''          <!-- Story: {story['title']} -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: {story['title']}"
+               data-title="{story['title']}"
+               data-subtitle="{story['subtitle']}"
+               data-image="{story['image']}"
+               data-quote="{story['quote']}"
+               data-story-html="{html.escape(story['full_text'])}">
+            <div class="story-square-img-wrap">
+              <img src="{story['image']}" alt="{story['title']}" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots & Routes</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:8px;">{story['title']}</h3>
+              <p style="font-style:italic; margin-bottom:8px; color:var(--coral); font-weight:600;">"{story['quote']}"</p>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.98rem;">{story['short']}</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:1rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Full Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>\n'''
+
+stories_html += f'''        </div>
+
+        <div style="text-align:center; margin-top:48px; background:#F0FAF9; border-radius:20px; padding:36px 24px; border:1px solid rgba(42,210,201,0.3); max-width:840px; margin-left:auto; margin-right:auto;">
+          <h3 style="font-size:1.4rem; color:var(--navy); margin-bottom:10px;">Empowering Every Journey</h3>
+          <p style="font-size:1.05rem; color:var(--text-body); max-width:640px; margin:0 auto 20px; line-height:1.6;">
+            These authentic stories reflect the resilience and determination of our participants. Partner with Kandelia to ensure every newly arrived immigrant and refugee has the tools, education, and community to flourish.
+          </p>
+          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/giving">Donate to Support Stories →</a>
+            <a class="btn btn-outline" href="/get-help">Request Community Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {get_testimonial_carousel_html("testimonials-carousel")}
+
+    <!-- 2026 ANNUAL REPORT -->
+    <section class="section-report" id="metrics" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Measurable Impact</span>
+          <h2>2026 Community Impact Report</h2>
+          <p class="lead" style="text-align:center; margin:0 auto;">Transparent outcomes from our student graduation cohorts, emergency family fund, and adult digital literacy classes.</p>
+        </div>
+
+        <div class="pinned-report-card">
+          <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
+            <div>
+              <span class="badge" style="margin-bottom:12px; border:none; background:rgba(255,255,255,0.2); color:#FFFFFF; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; display:inline-block;">Annual Report</span>
+              <div style="font-size:1.6rem; font-weight:700; line-height:1.2; color:#FFFFFF; margin-top:8px;">2026 Impact Report</div>
+            </div>
+            <div>
+              <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia Logo" style="height:32px; width:auto; opacity:0.95; display:block;">
+            </div>
+          </div>
+
+          <div class="report-details-body">
+            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Featured Publication</span>
+            <h3>Deep Roots, Lasting Flourish</h3>
+            <p>Explore our comprehensive evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+            <ul class="report-datapoints">
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>570+ Newcomers</strong> guided through academic and civic pathways</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>95% Graduation Rate</strong> among cohort high school seniors</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>$240,000+ Distributed</strong> in direct emergency family relief & rental aid</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>1,200+ Hours</strong> of bilingual adult digital literacy training delivered</li>
+            </ul>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+stories_html += get_support_banner()
+stories_html += '''
+  </main>
+'''
