@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Kandelia | 50 Years of Immigrant & Refugee Belonging</title>
+  <meta name="description" content="Learn about Kandelia's 50-year history, mission platform, staff leadership, board of directors, and career opportunities in Seattle.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/kandelia_icon_mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <!-- Global Header -->
+  <header class="site-header" role="banner">
+    <div class="w header-container">
+      <a href="/" class="brand-link" aria-label="Kandelia Home">
+        <img src="assets/kandelia_logo_horizontal_no_tag_rgb.png" alt="Kandelia" class="brand-logo" width="220" height="60" style="height:52px; width:auto; display:block;">
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="/about" class="nav-link active">About</a>
+        </div>
+        <div class="nav-item">
+          <a href="/get-help" class="nav-link ">Get Help</a>
+        </div>
+        <div class="nav-item">
+          <a href="/ways-to-give" class="nav-link ">Ways to Give</a>
+        </div>
+        <div class="nav-item">
+          <a href="/stories" class="nav-link ">Stories & Impact</a>
+        </div>
+        <div class="nav-item">
+          <a href="/giving" class="nav-link ">Giving</a>
+        </div>
+      </nav>
+
+      <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+
+      <button class="mobile-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-navigation-drawer">
+        Menu <svg class="icon menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer" id="mobile-navigation-drawer" aria-label="Mobile Navigation">
+      <a href="/about" class="active">About</a>
+      <a href="/get-help" class="">Get Help</a>
+      <a href="/ways-to-give" class="">Ways to Give</a>
+      <a href="/stories" class="">Stories & Impact</a>
+      <a href="/giving" class="">Giving & Impact Tiers</a>
+      <a class="btn btn-coral btn-donate" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+    </nav>
+  </header>
+  <main id="main-content">
+      <svg width="0" height="0" style="position:absolute;visibility:hidden;">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5, 0.95 C 0.45, 0.90, 0.05, 0.65, 0.02, 0.38 C -0.02, 0.18, 0.12, 0.02, 0.30, 0.02 C 0.40, 0.02, 0.46, 0.08, 0.5, 0.16 C 0.54, 0.08, 0.60, 0.02, 0.70, 0.02 C 0.88, 0.02, 1.02, 0.18, 0.98, 0.38 C 0.95, 0.65, 0.55, 0.90, 0.5, 0.95 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="mission">
+      <div class="w inner-hero-content">
+        <span class="badge badge-sage">Our History & Leadership</span>
+        <h1 class="inner-hero-title">About Kandelia</h1>
+        <p class="inner-hero-lead">
+          "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
+        </p>
+      </div>
+    </section>
+
+    <!-- BRAND VALUES PLATFORM (5 VALUES IN BALANCED 3+2 LAYOUT) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Guiding Principles</span>
+          <h2>Our Core Values</h2>
+          <p class="lead">These values drive our daily culture, hiring practices, community advocacy, and strategic decisions.</p>
+        </div>
+
+        <div class="values-even-flex">
+          <div class="value-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Inclusion</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We embrace diversity and believe all people have value and the right to belong. We commit to active listening and questioning assumptions.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#FEECEE; border:1px solid rgba(244,54,76,0.22);">
+            <h3 style="font-size:1.25rem; color:var(--coral); margin-bottom:10px;">Heart</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We measure our success by the real difference we make in people's lives. We act with care, empathy, kindness, and fun along the way.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#F4FBE8; border:1px solid rgba(151,215,0,0.25);">
+            <h3 style="font-size:1.25rem; color:#2A6615; margin-bottom:10px;">Equity</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We believe in just and fair inclusion, identifying inequities and taking proactive responsibility for addressing them.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#ECEEFF; border:1px solid rgba(30,34,170,0.20);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Relationships</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We build strong connections with each other, partners, and the communities we serve in the spirit of genuine collaboration.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.25rem; color:#14857F; margin-bottom:10px;">Excellence</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We strive to be the best we can be in all we do, applying discipline, organization, and professionalism to our daily work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY VIDEO & HOW WE MAKE AN IMPACT (7 PILLARS) -->
+    <section class="section-our-story" id="our-story" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:780px; margin:0 auto 36px;">
+          <span class="badge badge-coral" style="margin-bottom:12px;">Our Story</span>
+          <h2>Hear Our Story</h2>
+          <p class="lead">
+            Born over 40 years ago as the Vietnamese Friendship Association (VFA), Kandelia honors our heritage while expanding support to all immigrant and refugee youth and families.
+          </p>
+        </div>
+
+        <div style="max-width:860px; margin:0 auto 64px; text-align:center;">
+          <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; box-shadow:0 8px 28px rgba(30,34,170,0.08); background:#0B0E2D;">
+            <iframe src="https://www.youtube.com/embed/Taw6qW1OS8I" title="Kandelia Story Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+          </div>
+          <p style="margin-top:14px; font-size:0.95rem; color:var(--text-muted);">
+            <a href="https://youtu.be/Taw6qW1OS8I" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here to hear our story on YouTube →</a>
+          </p>
+        </div>
+
+        <div class="section-header text-center" id="how-we-make-an-impact" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">7-Pillar Approach</span>
+          <h2>How We Make an Impact</h2>
+          <p class="lead">Addressing systemic inequity at both the individual and community level.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:22px; max-width:1120px; margin:0 auto;">
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Reducing the systemic equality gap</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Inequity needs to be confronted at both an individual and systemic level. Our direct services address the issue at an individual level; our engagement, advocacy and education bridge the divides at a systemic level.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Direct on-site services</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We meet youth and families where they are by providing in-school/on-site youth and family support programs and services that are culturally responsive and holistically enriching.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Youth success and life-readiness</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">By centering youth we are working at the most effective entry point to building long-term success for immigrant and refugee families and communities. We help them recover, stabilize, and thrive, reducing the load they carry as cultural brokers.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">A society where all are equal and valued</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Participation and contribution to culture and society significantly reduces negative bias for immigrants and refugees. We provide avenues to participation while celebrating culture, heritage and ethnicity, and take steps to support equality in society.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Convener model</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Our landscape view and partnership model enables us to engage and convene strong and stable partner experts to meet youth and family needs in the most efficient and effective way.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Community centered fundraising</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We are committed to a community centered, relationship-based fundraising model which amplifies the voices and power of the communities we serve, our supporters, and our neighbors.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">40-plus years of experience</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Rooted in our work and impact with the Vietnamese community, we now leverage our experience to build up all refugee and immigrant youth, families and communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50-YEAR MILESTONES (EXACTLY 4 EVENLY SPACED MILESTONES) -->
+    <section class="section-timeline" id="history" style="padding:80px 0; background-color:#F0F2FA;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Five Decades</span>
+          <h2>Milestones of Belonging (1978–2028)</h2>
+          <p class="lead">Fifty years of immigrant and refugee leadership in South Seattle and across King County.</p>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">1978</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Founded in Mutual Aid</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Established as the Southeast Asian Refugee Support network to provide direct translation, emergency relief, and community orientation for arriving families.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">1995</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Public Schools Partnership</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Formed formal after-school tutoring partnerships inside high schools, ensuring bilingual homework help and credit recovery for newly arrived ELL students.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">2020</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Direct Relief & Digital Access</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Rapidly mobilized over $240,000 in direct emergency assistance, distributed hundreds of cellular-connected laptops, and established virtual support circles.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean" style="border-color:var(--teal); box-shadow:0 6px 18px rgba(42,210,201,0.15);">
+            <span class="milestone-year-pill" style="color:var(--coral);">May 2027</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">50th Anniversary Gala</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Gathering five decades of alumni, families, educators, and community champions at the Seattle Center Pavilion for our landmark celebration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF PHOTO SECTION (LARGE GROUP PHOTO WITH "Kandelia staff" CAPTION DIRECTLY BELOW) -->
+    <section class="section-staff" id="team" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Our Team</span>
+          <h2>Kandelia Staff & Leadership</h2>
+          <p class="lead">Experienced educators, youth advocates, and community organizers with deep roots in King County.</p>
+        </div>
+
+        <!-- Large Staff Group Photograph with Caption -->
+        <div style="max-width:960px; margin:0 auto 48px;">
+          <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
+            <img src="assets/image_9.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
+          </div>
+          <p style="font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:14px; text-align:center;">Kandelia dedicated staff & leadership team</p>
+        </div>
+
+        <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+          <h3 style="font-size:1.5rem; color:var(--navy);">Executive Leadership</h3>
+        </div>
+
+        <div class="leadership-2grid">
+          <!-- Leader 1: Kristina (Co-Executive Director) -->
+          <div class="leader-card-featured open-leader-bio"
+               role="button"
+               tabindex="0"
+               data-name="Kristina"
+               data-role="Co-Executive Director"
+               data-photo="assets/tram_lam_headshot_studio.jpg"
+               data-languages="Co-Executive Leadership"
+               data-bio="&lt;p&gt;As &lt;strong class=&quot;bio-highlight&quot;&gt;Co-Executive Director&lt;/strong&gt; of Kandelia, Kristina co-leads the organization’s strategic direction, programmatic growth, and community-centered partnerships across &lt;strong class=&quot;bio-highlight&quot;&gt;King County&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;She works closely with Kandelia’s multilingual program managers, educators at &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle World School&lt;/strong&gt;, and institutional partners to ensure newcomer youth and families receive holistic, culturally affirming academic and stabilization support.&lt;/p&gt;&lt;p&gt;Grounded in Kandelia’s five-decade legacy of mutual aid, Kristina champions equity-driven systems change so immigrant and refugee communities can flourish without compromising their heritage.&lt;/p&gt;"
+               data-quote="Our work is about tending to deep roots—providing a nurturing ecosystem where immigrant and refugee youth and families can flourish without barriers.">
+            <div class="leader-photo-wrap">
+              <img src="assets/tram_lam_headshot_studio.jpg" alt="Kristina - Co-Executive Director">
+            </div>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:4px;">Kristina</h3>
+            <div style="font-size:0.96rem; font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Co-Executive Director</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">Executive Leadership • Seattle, WA</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+              Co-leads Kandelia’s strategic vision, school partnerships, and holistic academic and family support programs across King County.
+            </p>
+            <div style="margin-top:auto; width:100%;">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                View Bio &amp; Credentials →
+              </button>
+            </div>
+          </div>
+
+          <!-- Leader 2: Tamthy (Co-Executive Director) -->
+          <div class="leader-card-featured open-leader-bio"
+               role="button"
+               tabindex="0"
+               data-name="Tamthy"
+               data-role="Co-Executive Director"
+               data-photo="assets/image_9.jpeg"
+               data-languages="Co-Executive Leadership"
+               data-bio="&lt;p&gt;As &lt;strong class=&quot;bio-highlight&quot;&gt;Co-Executive Director&lt;/strong&gt; of Kandelia, Tamthy co-leads organizational operations, staff mentorship, and community engagement across &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle&lt;/strong&gt; and &lt;strong class=&quot;bio-highlight&quot;&gt;King County&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Working alongside Kandelia’s multilingual coordinators and &lt;strong class=&quot;bio-highlight&quot;&gt;Board of Directors&lt;/strong&gt;, Tamthy oversees sustainable resource stewardship, family digital literacy programs, and direct community relief initiatives.&lt;/p&gt;&lt;p&gt;Tamthy is dedicated to building welcoming, barrier-free pathways where newly arrived families are met with shared language, dignity, and lasting community support.&lt;/p&gt;"
+               data-quote="When a newcomer family walks through our doors, they are met with shared language, empathy, and unconditional dignity.">
+            <div class="leader-photo-wrap">
+              <img src="assets/image_9.jpeg" alt="Tamthy - Co-Executive Director">
+            </div>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:4px;">Tamthy</h3>
+            <div style="font-size:0.96rem; font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Co-Executive Director</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">Executive Leadership • Seattle, WA</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+              Co-leads organizational operations, multilingual staff mentorship, and community engagement initiatives across Seattle and King County.
+            </p>
+            <div style="margin-top:auto; width:100%;">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                View Bio &amp; Credentials →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Staff Team & Program Coordinators (Direct from kandelia.org) -->
+        <div style="max-width:960px; margin:40px auto 0;">
+          <div style="background:#FFFFFF; border-radius:18px; padding:28px 32px; border:1px solid rgba(30,34,170,0.12); box-shadow:0 4px 14px rgba(30,34,170,0.04);">
+            <div style="text-align:center; margin-bottom:20px;">
+              <span class="badge badge-teal" style="margin-bottom:8px;">Program Staff & Coordinators</span>
+              <h4 style="font-size:1.3rem; color:var(--navy); font-weight:700; margin:0;">
+                Our Dedicated Staff Team
+              </h4>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">
+                Our multilingual team coordinates high school tutoring, adult education, and community assistance across King County.
+              </p>
+            </div>
+            <div class="staff-directory-grid">
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Carolina</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Administrative Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gaugdy</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gustavo</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kelebet</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kristina</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Sieng</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Community Engagement Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Tamthy</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Thu</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Xochilt</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Development Coordinator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
+    <section class="section-board" id="board" style="padding:80px 0; background-color:#F0F2FA;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Governance & Stewardship</span>
+          <h2>Our Board of Directors</h2>
+          <p class="lead">Passionate educators, legal advocates, finance executives, and alumni providing strategic fiduciary governance.</p>
+        </div>
+
+        <div class="board-grid-enhanced">
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Anne Gerry"
+               data-role="Chair"
+               data-tenure="She/Her | Languages: English, French, Japanese"
+               data-bio="&lt;p&gt;I was born in &lt;strong class=&quot;bio-highlight&quot;&gt;New York&lt;/strong&gt; to immigrants from &lt;strong class=&quot;bio-highlight&quot;&gt;South Korea&lt;/strong&gt;. I have a degree in Classics from &lt;strong class=&quot;bio-highlight&quot;&gt;Yale University&lt;/strong&gt; and a J.D. from &lt;strong class=&quot;bio-highlight&quot;&gt;Yale Law School&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;In my previous life, I was a &lt;strong class=&quot;bio-highlight&quot;&gt;corporate attorney&lt;/strong&gt;, and more recently I have had the privilege of being a stay-at-home parent to two wonderful children. During our time living on both coasts of the U.S. and abroad in &lt;strong class=&quot;bio-highlight&quot;&gt;Japan&lt;/strong&gt;, I have supported our surrounding communities through deep involvement in local schools, teams, and other organizations, and have also engaged in pro bono legal work and philanthropic activities.&lt;/p&gt;&lt;p&gt;I also have faith in the unique power of education to transform lives. I am inspired by the work that Kandelia does to honor the many cultures of the communities that it serves, while providing young students with the tools to succeed through its programs at the &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle World School&lt;/strong&gt;. I am honored to assist with Kandelia’s mission.&lt;/p&gt;"
+               data-quote="I passionately believe that exposure to other cultures broadens our perspectives, increases our humility and respect for others, and helps us live in community with each other."
+               data-photo="assets/board_1.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_1.jpg" alt="Anne Gerry" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Anne Gerry</h3>
+            <div class="board-member-role">Chair</div>
+            <div class="board-member-meta">She/Her | Languages: English, French, Japanese</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Allison Arena"
+               data-role="Vice Chair"
+               data-tenure="She/Her | Languages: English, Spanish"
+               data-bio="&lt;p&gt;Allison grew up in &lt;strong class=&quot;bio-highlight&quot;&gt;Chicago&lt;/strong&gt; and brings a strong foundation in community engagement, economic development, and strategic planning to Kandelia’s Board of Directors. While studying at &lt;strong class=&quot;bio-highlight&quot;&gt;Indiana University&lt;/strong&gt;, she partnered with local nonprofits to support underserved communities, sparking a lifelong commitment to equity and impact.&lt;/p&gt;&lt;p&gt;After graduation, she joined the &lt;strong class=&quot;bio-highlight&quot;&gt;Chicago Mayor’s Office&lt;/strong&gt;, focusing on small business support during COVID in South and West-side neighborhoods, before moving into &lt;strong class=&quot;bio-highlight&quot;&gt;strategy consulting&lt;/strong&gt; to help organizations solve complex challenges across sectors.&lt;/p&gt;&lt;p&gt;Today, she serves in a strategic role at the &lt;strong class=&quot;bio-highlight&quot;&gt;Gates Foundation&lt;/strong&gt;, continuing her focus on driving systemic change and advancing opportunities for immigrant and refugee communities.&lt;/p&gt;"
+               data-quote="Passionate about creating opportunities for immigrant and refugee communities to thrive, Allison is excited to support Kandelia’s mission."
+               data-photo="assets/board_2.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_2.jpg" alt="Allison Arena" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Allison Arena</h3>
+            <div class="board-member-role">Vice Chair</div>
+            <div class="board-member-meta">She/Her | Languages: English, Spanish</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Chris Nguyen"
+               data-role="Treasurer"
+               data-tenure="He/Him | Languages: English, Vietnamese, Spanish"
+               data-bio="&lt;p&gt;Chris’ parents were refugees who found a home in the farming community of &lt;strong class=&quot;bio-highlight&quot;&gt;Salinas, California&lt;/strong&gt;, where he was born and raised. Learning English as a second language and Spanish as a third, he grew up navigating systemic challenges that shaped his commitment to socially responsible organizations.&lt;/p&gt;&lt;p&gt;He earned his B.A. from &lt;strong class=&quot;bio-highlight&quot;&gt;California State University–Los Angeles&lt;/strong&gt; and his MBA in Human Resources and Finance from &lt;strong class=&quot;bio-highlight&quot;&gt;City University Seattle&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Chris has held executive leadership roles at &lt;strong class=&quot;bio-highlight&quot;&gt;Robert Half&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;Randstad&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;Tatum&lt;/strong&gt;, and &lt;strong class=&quot;bio-highlight&quot;&gt;Adecco Group&lt;/strong&gt;, and is currently part-owner and Managing Partner of &lt;strong class=&quot;bio-highlight&quot;&gt;NextDeavor&lt;/strong&gt;, a certified minority-owned recruitment firm.&lt;/p&gt;"
+               data-quote="Growing up with systemic challenges strengthened my passion for socially responsible organizations early in life."
+               data-photo="assets/board_3.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_3.jpg" alt="Chris Nguyen" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Chris Nguyen</h3>
+            <div class="board-member-role">Treasurer</div>
+            <div class="board-member-meta">He/Him | Languages: English, Vietnamese, Spanish</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Sherene Thomas"
+               data-role="Secretary"
+               data-tenure="She/Her | Languages: English"
+               data-bio="&lt;p&gt;Sherene Thomas is the proud daughter of &lt;strong class=&quot;bio-highlight&quot;&gt;Jamaican immigrants&lt;/strong&gt; and a nonprofit leader with experience advancing social justice through cross-sector partnerships. She holds a J.D. from &lt;strong class=&quot;bio-highlight&quot;&gt;Barry University School of Law&lt;/strong&gt;, an MPA from &lt;strong class=&quot;bio-highlight&quot;&gt;Florida State University&lt;/strong&gt;, and dual B.S. degrees in Psychology and Criminology.&lt;/p&gt;&lt;p&gt;She began her career as an &lt;strong class=&quot;bio-highlight&quot;&gt;Administrative Law Judge&lt;/strong&gt; for the State of Florida and later served as Outreach Director for a senior member of &lt;strong class=&quot;bio-highlight&quot;&gt;Congress&lt;/strong&gt;. Her previous roles also include managing a national legal fellowship program at &lt;strong class=&quot;bio-highlight&quot;&gt;Equal Justice Works&lt;/strong&gt; and leading development at &lt;strong class=&quot;bio-highlight&quot;&gt;DC Affordable Law Firm&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;She currently serves as Corporate &amp;amp; Foundation Relations Manager at &lt;strong class=&quot;bio-highlight&quot;&gt;Mercy Housing&lt;/strong&gt;, cultivating strategic relationships to support affordable housing and community-based services, and has served on the boards of the ACLU of Florida, Ms. JD, and the National Congress of Black Women.&lt;/p&gt;"
+               data-quote="Sherene brings a deep commitment to immigrant justice and equity-driven systems change."
+               data-photo="assets/board_4.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_4.jpg" alt="Sherene Thomas" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Sherene Thomas</h3>
+            <div class="board-member-role">Secretary</div>
+            <div class="board-member-meta">She/Her | Languages: English</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Nausheen Rajan-Jinnah"
+               data-role="Member at Large"
+               data-tenure="She/Her | Languages: English, Urdu, Hindi"
+               data-bio="&lt;p&gt;Nausheen is the daughter of immigrants from &lt;strong class=&quot;bio-highlight&quot;&gt;Karachi, Pakistan&lt;/strong&gt;. She currently serves as &lt;strong class=&quot;bio-highlight&quot;&gt;Chief of Staff&lt;/strong&gt; at the &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle City Council&lt;/strong&gt;, bringing deep experience in municipal policy and civic leadership.&lt;/p&gt;&lt;p&gt;Prior to this role, she served as a Policy Advisor for the &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle Mayor’s Office&lt;/strong&gt; covering transportation, parks, and climate action, and worked at &lt;strong class=&quot;bio-highlight&quot;&gt;Kinetic West&lt;/strong&gt; on workforce and community stakeholder development for public-sector partners.&lt;/p&gt;&lt;p&gt;Earlier in her career, she was on the Economic Development Team at &lt;strong class=&quot;bio-highlight&quot;&gt;Bloomberg Associates&lt;/strong&gt;, advising cities including Phoenix, Tampa, London, Newark, and New York on improving economic mobility outcomes.&lt;/p&gt;"
+               data-quote="In 2020, Nausheen co-founded an initiative to increase generational voter participation and civic engagement in her Muslim community."
+               data-photo="assets/board_5.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_5.jpg" alt="Nausheen Rajan-Jinnah" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Nausheen Rajan-Jinnah</h3>
+            <div class="board-member-role">Member at Large</div>
+            <div class="board-member-meta">She/Her | Languages: English, Urdu, Hindi</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Ruel Olanday Jr"
+               data-role="Member at Large"
+               data-tenure="He/Him | Languages: English, Tagalog"
+               data-bio="&lt;p&gt;Since 2004, Ruel Olanday Jr has held various public-sector roles supporting youth—including &lt;strong class=&quot;bio-highlight&quot;&gt;community organizer&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;educator&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;social worker&lt;/strong&gt;, philanthropic advisor, and executive director.&lt;/p&gt;&lt;p&gt;He currently serves as Public Policy and Community Development Director at &lt;strong class=&quot;bio-highlight&quot;&gt;Open Doors for Multicultural Families&lt;/strong&gt;, and is a sought-after expert in community-led racial justice, youth development, and policy navigation.&lt;/p&gt;&lt;p&gt;Leveraging both his professional background and lived experience as a &lt;strong class=&quot;bio-highlight&quot;&gt;first-generation Filipino American&lt;/strong&gt;, he builds bridges across community organizations, philanthropy, and public education from local city initiatives to nationwide efforts.&lt;/p&gt;"
+               data-quote="Recognized for being an innovative, purpose-driven leader with a steadfast commitment to the empowerment of youth and communities impacted by racial inequity."
+               data-photo="assets/board_6.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_6.jpg" alt="Ruel Olanday Jr" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Ruel Olanday Jr</h3>
+            <div class="board-member-role">Member at Large</div>
+            <div class="board-member-meta">He/Him | Languages: English, Tagalog</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Chanin Kelly-Rae"
+               data-role="Member at Large"
+               data-tenure="She/Her"
+               data-bio="&lt;p&gt;Chanin Kelly-Rae is a nationally respected expert in &lt;strong class=&quot;bio-highlight&quot;&gt;Diversity, Equity, Inclusion, and Belonging (DEIB)&lt;/strong&gt; and the Founder &amp;amp; CEO of &lt;strong class=&quot;bio-highlight&quot;&gt;Chanin Kelly-Rae Consulting&lt;/strong&gt;. Originally from &lt;strong class=&quot;bio-highlight&quot;&gt;Milwaukee&lt;/strong&gt;, she began her career as a public-school educator and coach dedicated to equitable access.&lt;/p&gt;&lt;p&gt;She partners with leaders across government, philanthropy, nonprofit, and corporate sectors to align intent with measurable outcomes and build accountable systems—blending strategic insight, data, and authentic storytelling to translate complex challenges into people-centered solutions.&lt;/p&gt;&lt;p&gt;Now living in &lt;strong class=&quot;bio-highlight&quot;&gt;Washington State&lt;/strong&gt; with her husband, their dog Max, and as the proud mom of two college students, she continues to serve communities through mentorship, philanthropy, and pro bono advisory work.&lt;/p&gt;"
+               data-quote="Her approach blends strategic insight, data, and authentic storytelling to move teams from intention to action—guided by the principle, &#x27;Build nothing for them, without them.&#x27;"
+               data-photo="assets/board_7.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_7.jpg" alt="Chanin Kelly-Rae" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Chanin Kelly-Rae</h3>
+            <div class="board-member-role">Member at Large</div>
+            <div class="board-member-meta">She/Her</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Jordan Wong"
+               data-role="Member at Large"
+               data-tenure="He/Him | Languages: English, Cantonese"
+               data-bio="&lt;p&gt;Jordan is the son of &lt;strong class=&quot;bio-highlight&quot;&gt;Chinese immigrants&lt;/strong&gt;, born in &lt;strong class=&quot;bio-highlight&quot;&gt;New Orleans&lt;/strong&gt; and raised in Bay St. Louis, Mississippi and San Diego, California. He holds a B.A. in International Development Studies from &lt;strong class=&quot;bio-highlight&quot;&gt;UCLA&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;He currently serves as a Strategy Officer at the &lt;strong class=&quot;bio-highlight&quot;&gt;Gates Foundation&lt;/strong&gt;, where he supports global development and social impact initiatives.&lt;/p&gt;&lt;p&gt;Prior to joining the foundation, Jordan held strategy roles at &lt;strong class=&quot;bio-highlight&quot;&gt;Humana&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;CVS Health&lt;/strong&gt;, and &lt;strong class=&quot;bio-highlight&quot;&gt;Accenture&lt;/strong&gt;, and began his career in public health at the &lt;strong class=&quot;bio-highlight&quot;&gt;Centers for Disease Control and Prevention (CDC)&lt;/strong&gt; expanding access to care and advancing health equity.&lt;/p&gt;"
+               data-quote="Jordan brings a deep commitment to building inclusive systems that reflect the communities they serve."
+               data-photo="assets/board_8.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_8.jpg" alt="Jordan Wong" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Jordan Wong</h3>
+            <div class="board-member-role">Member at Large</div>
+            <div class="board-member-meta">He/Him | Languages: English, Cantonese</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Marcela Diaz"
+               data-role="Member at Large"
+               data-tenure="She/Her | Languages: Spanish, English"
+               data-bio="&lt;p&gt;Marcela was born in &lt;strong class=&quot;bio-highlight&quot;&gt;Mexico&lt;/strong&gt; and raised there until age 8 before migrating with her family to &lt;strong class=&quot;bio-highlight&quot;&gt;Kirkland, Washington&lt;/strong&gt;. Entering fourth grade without speaking English, her early experience navigating culture shock shaped her lifelong commitment to immigrant advocacy.&lt;/p&gt;&lt;p&gt;For over 20 years—often known in the community as Mara—she has championed immigrant rights and cultural preservation alongside community-based organizations, and serves as a &lt;strong class=&quot;bio-highlight&quot;&gt;circle keeper&lt;/strong&gt; bringing healing methodologies to systems and teams.&lt;/p&gt;&lt;p&gt;She is currently &lt;strong class=&quot;bio-highlight&quot;&gt;Director of Equity and Social Justice&lt;/strong&gt; for a local communications firm and is honored to bring her skills and lived experience to support &lt;strong class=&quot;bio-highlight&quot;&gt;Kandelia&lt;/strong&gt;.&lt;/p&gt;"
+               data-quote="For over 20 years she has been an advocate for immigrant rights and preserving cultures with various community-based organizations."
+               data-photo="assets/board_9.jpg">
+            <div class="board-member-photo-frame">
+              <img src="assets/board_9.jpg" alt="Marcela Diaz" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Marcela Diaz</h3>
+            <div class="board-member-role">Member at Large</div>
+            <div class="board-member-meta">She/Her | Languages: Spanish, English</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="Mary Emile-Wagler"
+               data-role="Former Chair"
+               data-tenure="She/Her | Languages: English, French, Arabic"
+               data-bio="&lt;p&gt;Mary was born in &lt;strong class=&quot;bio-highlight&quot;&gt;Egypt&lt;/strong&gt; and spent the first 10 years of her life in &lt;strong class=&quot;bio-highlight&quot;&gt;Syria&lt;/strong&gt; before moving to rural &lt;strong class=&quot;bio-highlight&quot;&gt;Kansas&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Seeing her childhood home become the site of the largest ongoing refugee crisis instilled in Mary a deep passion for working alongside refugee and immigrant communities.&lt;/p&gt;&lt;p&gt;As &lt;strong class=&quot;bio-highlight&quot;&gt;Former Chair&lt;/strong&gt;, Mary brings extensive experience in &lt;strong class=&quot;bio-highlight&quot;&gt;education&lt;/strong&gt;, &lt;strong class=&quot;bio-highlight&quot;&gt;strategy&lt;/strong&gt;, and &lt;strong class=&quot;bio-highlight&quot;&gt;philanthropy&lt;/strong&gt; to support &lt;strong class=&quot;bio-highlight&quot;&gt;Kandelia&lt;/strong&gt; in achieving its mission.&lt;/p&gt;"
+               data-quote="Seeing my childhood home become the site of the ongoing refugee crisis instilled in me a deep passion for working with refugee and immigrant communities."
+               data-photo="assets/mary_emile_wagler.jpeg">
+            <div class="board-member-photo-frame">
+              <img src="assets/mary_emile_wagler.jpeg" alt="Mary Emile-Wagler" loading="lazy">
+            </div>
+            <h3 class="board-member-name">Mary Emile-Wagler</h3>
+            <div class="board-member-role">Former Chair</div>
+            <div class="board-member-meta">She/Her | Languages: English, French, Arabic</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026 ANNUAL REPORT -->
+    <section class="section-report" id="impact-report" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Accountability & Impact</span>
+          <h2>2026 Community Impact Report</h2>
+          <p class="lead" style="text-align:center; margin:0 auto;">Our annual evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+        </div>
+
+        <div class="pinned-report-card">
+          <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
+            <div>
+              <span class="badge" style="margin-bottom:12px; border:none; background:rgba(255,255,255,0.2); color:#FFFFFF; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; display:inline-block;">Annual Report</span>
+              <div style="font-size:1.6rem; font-weight:700; line-height:1.2; color:#FFFFFF; margin-top:8px;">2026 Impact Report</div>
+            </div>
+            <div>
+              <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia Logo" style="height:32px; width:auto; opacity:0.95; display:block;">
+            </div>
+          </div>
+
+          <div class="report-details-body">
+            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Featured Publication</span>
+            <h3>Deep Roots, Lasting Flourish</h3>
+            <p>Explore our comprehensive evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+            <ul class="report-datapoints">
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>570+ Newcomers</strong> guided through academic and civic pathways</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>95% Graduation Rate</strong> among cohort high school seniors</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>$240,000+ Distributed</strong> in direct emergency family relief & rental aid</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>1,200+ Hours</strong> of bilingual adult digital literacy training delivered</li>
+            </ul>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMER SCHOOL 2024 & 2025 RECAPS & STATS -->
+    <section class="section-updates" id="summer-school" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(30,34,170,0.08);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Kandelia Updates</span>
+          <h2>Summer School 2024 &amp; 2025 Recaps</h2>
+          <p class="lead">Preventing summer learning loss and removing financial barriers so immigrant and refugee students can earn graduation credits.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <!-- Summer School 2025 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.28); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-blue" style="margin-bottom:12px;">July 14 – August 15, 2025</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2025 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              Students attended classes Monday–Thursday (9am–12pm) in Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading, followed by Kandelia’s after-school enrichment and Wednesday field trips. With Columbia Bank’s partnership, unbanked students could cash their $500 stipend checks.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">Summer School By the Numbers (2025)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>122 students enrolled and 97 participated</li>
+              <li>88 students passed their classes and met 80% attendance requirements to gain credit</li>
+              <li>87 students earned $500 stipends (1 student earned $250 for Pre-Calculus); 20 joined after-school programming</li>
+              <li>13 students had perfect attendance; 13 students received check cashing support</li>
+            </ul>
+          </div>
+
+          <!-- Summer School 2024 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(151,215,0,0.35); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-green" style="margin-bottom:12px;">Summer 2024 Partnership</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2024 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              In partnership with Seattle World School and Seattle Parks and Recreation, students earned 0.5 high school credit and $500 stipends while exploring Ballard Locks, Duwamish LongHouse, Museum of Flight, Northwest African American Museum, and Bainbridge Island.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">By the Numbers &amp; Survey Results (2024)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>127 registered, 100 participated, 89 attended 80%+ ($500 stipend &amp; 0.5 credit); 32 joined music &amp; open gym</li>
+              <li>13 students supported with check cashing at Umpqua Bank</li>
+              <li><strong>100%</strong> able to practice and improve English; <strong>94%</strong> built new skills; <strong>92%</strong> interested in classes</li>
+              <li><strong>96%</strong> feel safe, see staff as trusted adults, and can be themselves in programs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+          <button type="button" class="btn btn-primary btn-lg open-updates-modal">Explore all the Kandelia Updates</button>
+        </div>
+
+        <template id="kandelia-updates-template">
+<div class="story-editorial-article">
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Summer School 2025 Recap</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s 2025 summer school program ran from July 14th to August 15th. Students attended classes Monday through Thursdays 9am to 12pm, followed by Kandelia’s after-school enrichment activities. Weekly field trips took place on Wednesday afternoons. This year’s classes included Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This is a valuable program for the many immigrant and refugee students who need to catch up on content and credit towards graduation. Our students often come to Seattle with disrupted education or credits that won’t transfer to U.S. schools. Needing to work to help support themselves and their family is the most common barrier to student participation in this program. For the past three years Kandelia has offered a $500 stipend for students who pass both classes and meet the program’s 80% attendance requirements (4 absences or less), helping to offset the opportunity cost of participating in this program. This has resulted in consistently high program enrollment and completion. Students who are unbanked are able to cash their checks thanks to Kandelia’s partnership with Columbia Bank.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Summer School By the Numbers</h3>
+<ul style="list-style:disc; padding-left:22px; margin-bottom:1.5rem; line-height:1.7; color:var(--text-body);">
+  <li>122 students enrolled and 97 participated</li>
+  <li>88 students passed their classes and met attendance requirements to gain credit towards graduation</li>
+  <li>87 students earned $500 stipends, and one student who only needed to pass a Pre-Calculus class earned a $250 stipend 20 students participated in Kandelia’s after-school programming</li>
+  <li>13 students had perfect attendance</li>
+  <li>13 students received check cashing support</li>
+</ul>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Roots &amp; Routes: Our Stories, Our Futures</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This April, we held a small event called Roots &amp; Routes: Our Stories, Our Futures, where Kandelia alumni shared their experiences, joys, challenges, and the kinds of support that made the biggest impact in their transition to life in the US. Guests had the opportunity to learn more about what it’s like to be a newcomer, and the things we can all do to provide the environment newly arrived immigrants and refugees need.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">We heard a lot from our speakers about the hardships faced in their transition to the US, but we also heard pieces of hope and guidance that give us direction as we continue our work. One of our speakers, who recently graduated from the UW Foster School of Business and now works in DEI, shared a valuable and timely reminder: that this work matters “because of people like me – those who may start out with less but have so much to offer when given the chance.” She shared how isolating it can feel to be an immigrant in a place where you don’t speak the language, but how she found strength in connection. Through support at Seattle World School, she learned that “with clear direction students could make decisions with more confidence and hope.”</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Another of our speakers finished her story by offering the advice, “Don’t be afraid to dream big, you don’t know what you can do until you start doing it.” We are honored to have played a role in the lives of these newcomers, and hope stories like theirs can continue to be reminders of the power of community in supporting our immigrant and refugee neighbors.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">A huge thank you to the following organizations who sponsored this event!</h3>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Summer School 2024 Recap</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This summer Kandelia ran another successful Summer School program in partnership with Seattle World School and Seattle Parks and Recreation. This program prevents summer learning loss, provides opportunities to practice English, and helps students catch up in core classes. Students also had hands-on learning opportunities while exploring the Seattle region thanks to weekly field trips planned in collaboration with Seattle Parks and Recreation. Field trip destinations included the Ballard Locks, the Duwamish LongHouse, the Museum of Flight, the Northwest African American Museum, and Bainbridge Island. Students who attended 80% or more of classes earned .5 credit towards graduation, as well as a $500 stipend. Stipends help offset the opportunity cost of attending school instead of getting a summer job, and makes a huge difference in student engagement.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Summer School by the Numbers</h3>
+<ul style="list-style:disc; padding-left:22px; margin-bottom:1.5rem; line-height:1.7; color:var(--text-body);">
+  <li>127 students registered, 100 participated, 89 attended at least 80% of programs, receiving $500 and 0.5 elective credit for HS</li>
+  <li>32 students participated in after summer school programs (music and open gym)</li>
+  <li>Kandelia supported 13 students to get their checks cashed at Umpqua bank</li>
+  <li>Survey Results: Kandelia classes help me build new skills –  94% Offers classes I’m interested in –  92% I feel safe –  96% I am able to practice and improve my English – 100% I see staff members as trusted adults – 96% I can be myself in programs – 96%</li>
+  <li>Kandelia classes help me build new skills –  94%</li>
+  <li>Offers classes I’m interested in –  92%</li>
+  <li>I feel safe –  96%</li>
+  <li>I am able to practice and improve my English – 100%</li>
+  <li>I see staff members as trusted adults – 96%</li>
+  <li>I can be myself in programs – 96%</li>
+</ul>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Fall Programs</h2>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Strategic Planning and Kandelia’s Three Core Pillars</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Over the past year, we’ve been working on strategic planning to ensure we’re using Kandelia’s resources to best meet immigrant and refugee community needs. Through many focus groups and listening sessions, we identified three areas of need that align with Kandelia’s strengths. Based on these findings, we are realigning our programs around three core pillars:</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Language equity , including English language acquisition, home language support, and advocacy and capacity building to help schools and other systems better support English language learners.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Educational systems navigation , focused on supporting students and families to navigate school from middle and high school through the transition to post-secondary education.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Employment and career navigation , including job readiness training, career exploration, and systems navigation.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Youth Programs</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">On October 11th, Kandelia hosted a Back to School Fair where students and families could learn about local resources including our own youth programs, eat some free food, meet new and old friends, and get excited for the school year. We even had a photo booth! We’re so grateful to our community partners Bethany Presbyterian Church and Community Health Plan of Washington who made this event possible with their sponsorships! It was a great day to connect with students and build excitement around a new school year.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This fall we are launching a mentorship program for students at Seattle World School. Kandelia has always excelled at providing a safe place for students to build connections with trusted adults. This mentorship program builds upon and formalizes this skillset to provide consistent support to students in need of extra intervention and support. Each Friday, students have the opportunity to drop in to spend time with members of our Youth Program staff, talk through any struggles they’re experiencing, and get support, advice, and connections to any resources they might need.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia is launching a Job Readiness Training series that is specifically tailored to newcomers, and to the needs of our current students. The JRT program includes 3-4 week long series covering different topics, during which students meet once a week. Our first series is called “Get Hired” and is focused on how to build a resume, how to find jobs, how to apply, and all the other hard skills needed to find employment. Our second series is called “Follow your Dreams” and will introduce students to potential career paths through classes, field trips, and guest speakers. This JRT program is built in collaboration with SWS to ensure we’re not duplicating the school’s work in this area.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s English classes continue to be an important resource for students hoping to increase their English skills. We will be holding weekly Beginner’s English classes where students can build on their school day English learning. Additionally, we’re offering a Conversation Club, where students can practice English in fun, real world settings – like a trip to the grocery store to practice vocabulary about food and money.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Family Programs</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s Family Programs run on the calendar year, which means we’ll begin enrolling new families into the program in the next few months. These classes continue to be well attended and are an important resource for the families and guardians of Seattle World School Students. Current classes include digital literacy, English for beginners, English conversation, social classes, as well as workshops and engagement events throughout the year to support self-sufficiency and foster community building.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Food Access</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This October we resumed our weekly food bag program where we provide fresh fruits, vegetables, meats, pantry staples, and culturally relevant foods for our students and families, available to be picked up from SWS each Thursday. Ahead of school breaks, we also provide supplemental groceries, basic necessities, and gift cards to grocery stores. Additionally, our Community Resource Coordinator will work closely with families throughout the year to assess needs and connect them with community resources. Starting next summer, we plan to connect each family with a local food bank and other community resources they can access more conveniently within their own neighborhoods, many of which are outside the SWS area of Seattle.</p>
+<h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 12px;">Community &amp; Program Photos</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:12px;">
+  <img src="assets/updates/IMG_8931-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_4368-2-225x300.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_1606-300x169.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/PXL_20250411_001000983-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_0051-1-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_4067.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00283-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00761-1-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00817-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_7521-2-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+</div>
+</div>
+        </template>
+      </div>
+    </section>
+
+    <!-- CAREERS & LEADERSHIP (WORK WITH US - STANDALONE PROMOTIONAL CTA) -->
+    <section class="section-careers" id="careers" style="padding:72px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <span class="badge badge-blue" style="margin:0;">Join Our Team</span>
+          <h2 style="margin:0;">Work With Us</h2>
+          <p class="lead" style="margin:0;">Build meaningful careers advancing equity, youth belonging, and refugee solidarity across King County.</p>
+          <div style="margin-top:8px;">
+            <a href="/careers" class="btn btn-primary btn-lg">Explore the careers and benefits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Support Our Work CTA Banner (Restored Community Photo with rounded-2xl) -->
+    <section class="section-support-banner" id="support-banner">
+      <div class="w">
+        <div class="support-banner-card">
+          <!-- Left Side Visual: Community Photograph with soft rounded corners (rounded-2xl) -->
+          <div class="support-banner-photo-col">
+            <div class="support-banner-photo-frame">
+              <img src="assets/image_1.jpeg" alt="Warm Kandelia community and refugee families" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Right Content Block -->
+          <div class="support-banner-content-col">
+            <div class="support-heading-badge-wrap">
+              <h3 style="color:#FFFFFF !important;">Support Our Work</h3>
+            </div>
+            <p class="support-banner-lead" style="color:rgba(255,255,255,0.92) !important;">
+              Together, we can ensure every immigrant and refugee family has the resources, voice, and community to flourish.
+            </p>
+            <div class="support-banner-action">
+              <a class="btn btn-coral btn-lg support-donate-pill-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support &amp; Donate Today&nbsp;→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Global Footer -->
+  <footer class="site-footer" id="contact" role="contentinfo">
+    <div class="w">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <!-- Plain white logo as shared by Xochilt (Google Drive: 1rX6tPUveHnbeSscp83D18zBBQDMcJrO2), unconstrained horizontal layout, transparent background -->
+          <div class="footer-logo-wrap-clean">
+            <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia — Removing barriers to immigrant and refugee success" width="240" height="66" style="width:100%; max-width:240px; height:auto; display:block;">
+          </div>
+          <div class="footer-tagline">
+            Removing barriers to immigrant and refugee success.
+          </div>
+          <div class="footer-contact-info">
+            <p>Office: 3829B S. Edmunds St. Box 9, Seattle, WA 98118 (<a href="https://www.google.com/maps/@47.558652,-122.2842,3a,90y,212.02h,86.09t/data=!3m4!1e1!3m2!1skIs-z2bTvaxIB84r-Yk4hg!2e0!6m1!1e1" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:underline;">Google Street View</a>)<br>Mailing: PO Box 28058, Seattle, WA 98118</p>
+            <p>Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin) | <a href="mailto:Fundraising@kandelia.org" style="color:#fff;">Fundraising@kandelia.org</a> (Giving)</p>
+            <p>Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
+          </div>
+          <div class="newsletter-social-icons" style="margin-top:14px;">
+            <a href="https://linkedin.com/company/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;flex-shrink:0;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://facebook.com/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Facebook">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;flex-shrink:0;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://instagram.com/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Instagram">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/about">About Kandelia</a></li>
+            <li><a href="/about#history">50-Year Milestones</a></li>
+            <li><a href="/about#team">Our Team (Staff & Board)</a></li>
+            <li><a href="/about#impact-report">2026 Impact Report</a></li>
+            <li><a href="/resources">Community Resources</a></li>
+            <li><a href="/calendar">Events &amp; Calendar</a></li>
+            <li><a href="/careers">Work With Us (Careers)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Help</h4>
+          <ul>
+            <li><a href="/get-help#high-school">High School Pathways</a></li>
+            <li><a href="/get-help#family">Family & Adult Workshops</a></li>
+            <li><a href="/get-help#community">Emergency Relief & Circles</a></li>
+            <li><a href="/get-help#eligibility">Check Eligibility</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ways to Give</h4>
+          <ul>
+            <li><a href="/giving">Giving & Impact Tiers</a></li>
+            <li><a href="/ways-to-give#give">Give to Kandelia</a></li>
+            <li><a href="/ways-to-give#volunteer">Volunteer With Us</a></li>
+            <li><a href="/ways-to-give#partner">Partner With Us</a></li>
+            <li><a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer">Vehicle Donation (CARS)</a></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a class="btn btn-coral btn-sm" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stay in the Loop Newsletter Signup (Integrated at bottom of footer across all pages) -->
+      <div class="footer-stay-in-loop">
+        <div style="max-width:720px; margin:0 auto; text-align:center;">
+          <h4 style="font-size:1.35rem; color:#FFFFFF; margin-bottom:8px; font-weight:700;">Stay in the Loop with Kandelia</h4>
+          <p style="font-size:0.95rem; color:rgba(255,255,255,0.85); margin-bottom:18px; line-height:1.5;">Receive community updates, student stories, and event invitations a few times a year. No spam, ever.</p>
+          <form class="footer-stay-in-loop-form" onsubmit="event.preventDefault(); handleFooterNewsletter(this);">
+            <input type="text" name="first_name" class="footer-stay-in-loop-input" placeholder="First Name" required>
+            <input type="text" name="last_name" class="footer-stay-in-loop-input" placeholder="Last Name" required>
+            <input type="email" name="email" class="footer-stay-in-loop-input" placeholder="Email Address" required>
+            <button type="submit" class="btn btn-coral" style="border-radius:30px; padding:12px 28px; font-weight:700; cursor:pointer;">Subscribe</button>
+            <div class="footer-newsletter-feedback" role="alert" style="width:100%; text-align:center; margin-top:10px; font-size:0.92rem; min-height:22px;"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="copyright-year">2026</span> Kandelia. Registered 501(c)(3) non-profit organization. Tax ID: 91-1122532.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="#terms-of-use" class="open-terms-modal">Terms of Use</a>
+          <a href="/about#impact-report">Financial Transparency</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Modal Overlay (Accessible pop-ups for bios, stories, and videos) -->
+  <div class="modal-overlay" id="global-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close-btn" id="modal-close-button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content-area" style="padding: 28px 36px 36px;"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
