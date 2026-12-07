@@ -3322,8 +3322,9 @@ p {
   text-decoration: underline;
 }
 
-.footer-bottom-bar {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+.footer-bottom-bar,
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
   padding-top: 28px;
   display: flex;
   justify-content: space-between;
@@ -3331,7 +3332,33 @@ p {
   flex-wrap: wrap;
   gap: 16px;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-bottom-links a {
+  color: rgba(255, 255, 255, 0.92);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-fast);
+}
+
+.footer-bottom-links a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-bottom-links a:focus-visible {
+  color: #FFFFFF;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ==========================================================================
@@ -7090,10 +7117,15 @@ select {
     flex: none !important;
   }
 
-  .footer-bottom-bar {
+  .footer-bottom-bar,
+  .footer-bottom {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 12px !important;
+  }
+
+  .footer-bottom-links {
+    gap: 14px 18px;
   }
 
   /* In-Page Modal Responsive Behavior (max 12px outer & inner left/right spacing) */
@@ -7466,4 +7498,67 @@ button, a, [role="button"] {
   .stories-3col-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Careers 4-Card Responsive Grid (2026 Outline) */
+.careers-4grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+@media (max-width: 768px) {
+  .careers-4grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tightened Global Footer Spacing (2026 Outline) */
+.site-footer {
+  padding: 48px 0 28px !important;
+}
+.site-footer .footer-grid {
+  gap: 28px !important;
+  margin-bottom: 24px !important;
+}
+.site-footer .footer-stay-in-loop {
+  padding: 24px 0 !important;
+  margin-top: 12px !important;
+}
+.site-footer .footer-bottom {
+  padding-top: 18px !important;
+  margin-top: 18px !important;
+}
+
+.site-footer .footer-brand-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin-top: 10px;
+}
+
+.site-footer .footer-brand-actions .btn-sm {
+  padding: 8px 12px !important;
+  font-size: 0.84rem !important;
+  min-height: 38px !important;
+  white-space: nowrap;
+}
+
+.site-footer .footer-brand-actions .social-circle-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .site-footer .footer-brand-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.careers-group .badge {
+  white-space: nowrap;
+  flex-shrink: 0;
 }

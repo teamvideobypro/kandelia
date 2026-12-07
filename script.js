@@ -856,15 +856,15 @@
 
     if (!captchaBox) return;
 
-    captchaBox.addEventListener('click', () => {
+    const verifyHuman = () => {
       if (isHuman) return;
-
       captchaBox.classList.add('verifying');
       setTimeout(() => {
         captchaBox.classList.remove('verifying');
         captchaBox.classList.add('verified');
+        captchaBox.setAttribute('aria-checked', 'true');
         captchaBox.innerHTML = `
-          <svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3.5;" viewBox="0 0 24 24">
+          <svg style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:3.5;" viewBox="0 0 24 24" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         `;
@@ -873,14 +873,34 @@
           feedback.className = 'newsletter-feedback';
           feedback.textContent = '';
         }
-      }, 500);
+      }, 300);
+    };
+
+    captchaBox.addEventListener('click', verifyHuman);
+    captchaBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        verifyHuman();
+      }
     });
 
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
+        const firstInput = document.getElementById('newsletter-first-name');
+        const lastInput = document.getElementById('newsletter-last-name');
         const emailInput = document.getElementById('newsletter-email-input');
+        const firstName = firstInput ? firstInput.value.trim() : '';
+        const lastName = lastInput ? lastInput.value.trim() : '';
         const email = emailInput ? emailInput.value.trim() : '';
+
+        if ((firstInput && !firstName) || (lastInput && !lastName)) {
+          if (feedback) {
+            feedback.className = 'newsletter-feedback error';
+            feedback.textContent = 'Please enter your first and last name.';
+          }
+          return;
+        }
 
         if (!email || !email.includes('@')) {
           if (feedback) {
@@ -898,12 +918,10 @@
           return;
         }
 
-        // Success!
         if (feedback) {
           feedback.className = 'newsletter-feedback success';
-          feedback.textContent = '🎉 Thank you for subscribing to Kandelia news! Check your inbox soon.';
+          feedback.textContent = 'Human verification passed. Newsletter endpoint integration is pending—please email info@kandelia.org if you would like to be added manually.';
         }
-        if (emailInput) emailInput.value = '';
       });
     }
   }
@@ -1060,16 +1078,78 @@
   }
 
   // =========================================================================
+  // Global Footer Newsletter & Captcha (Frontend-Only Validation)
+  // =========================================================================
+  window.handleFooterNewsletter = function(form) {
+    if (!form) return;
+    const first = (form.querySelector('input[name="first_name"]')?.value || '').trim();
+    const last = (form.querySelector('input[name="last_name"]')?.value || '').trim();
+    const email = (form.querySelector('input[name="email"]')?.value || '').trim();
+    const captcha = form.querySelector('.footer-captcha-box');
+    const feedback = form.querySelector('.footer-newsletter-feedback');
+    const isHuman = captcha && captcha.getAttribute('aria-checked') === 'true';
+
+    if (!first || !last) {
+      if (feedback) {
+        feedback.style.color = '#FFD1D6';
+        feedback.textContent = 'Please enter your first and last name.';
+      }
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      if (feedback) {
+        feedback.style.color = '#FFD1D6';
+        feedback.textContent = 'Please enter a valid email address.';
+      }
+      return;
+    }
+    if (!isHuman) {
+      if (feedback) {
+        feedback.style.color = '#FFD1D6';
+        feedback.textContent = "Please check the \"I'm not a robot\" box before submitting.";
+      }
+      return;
+    }
+    if (feedback) {
+      feedback.style.color = '#D9F99D';
+      feedback.textContent = 'Human verification passed. Newsletter endpoint integration is pending—please email info@kandelia.org if you would like to be added manually.';
+    }
+  };
+
+  function initFooterCaptcha() {
+    document.querySelectorAll('.footer-captcha-box').forEach(box => {
+      const toggle = () => {
+        const checked = box.getAttribute('aria-checked') === 'true';
+        if (checked) return;
+        box.setAttribute('aria-checked', 'true');
+        box.style.background = '#14857F';
+        box.style.borderColor = '#2AD2C9';
+        box.innerHTML = '<svg style="width:16px;height:16px;stroke:#FFFFFF;fill:none;stroke-width:3.5;" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        const fb = box.closest('form')?.querySelector('.footer-newsletter-feedback');
+        if (fb) fb.textContent = '';
+      };
+      box.addEventListener('click', toggle);
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
+  // =========================================================================
   // Initialize Everything on DOMContentLoaded
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     document.querySelectorAll('.carousel-container').forEach(el => {
-      initCarousel(el, el.id === 'staff-board-carousel' ? 6500 : 5500);
+      initCarousel(el, (el.id === 'staff-board-carousel' || el.id === 'careers-quotes-carousel') ? 6500 : 5500);
     });
     initImpactCounters();
     initModals();
     initCaptcha();
+    initFooterCaptcha();
     initTabs();
     initFaqAccordions();
     console.log("Kandelia Redesign 2026 initialized successfully!");
