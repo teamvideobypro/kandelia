@@ -2218,19 +2218,20 @@ print("careers.html written successfully!")
 # 8. IMPACT REPORT 2026 PAGE (impact-report-2026.html)
 # ==============================================================================
 print("Generating impact-report-2026.html...")
-impact_html = get_header("impact")
+impact_html = get_head("2026 Kandelia Impact Report | Kandelia", "Verified 2026 Impact Report outcomes across Kandelia's Youth Programs and Family Programs in Seattle and King County.")
+impact_html += get_header("impact")
 impact_html += '''
   <main id="main-content">
     <section class="hero-inner-section" style="padding:72px 0 56px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
       <div class="w text-center" style="max-width:860px; margin:0 auto;">
         <span class="badge badge-green" style="margin-bottom:14px;">Annual Publication • 2026 Impact Report</span>
-        <h1 style="color:var(--navy); margin-bottom:16px;">Deep Roots, Lasting Flourish</h1>
+        <h1 style="color:var(--navy); margin-bottom:16px;">2026 Kandelia Impact Report</h1>
         <p class="lead" style="margin:0 auto 28px;">
-          Our comprehensive evaluation of student graduation rates, family economic mobility, and direct emergency assistance distributed across King County.
+          Kandelia’s goal is for immigrant and refugee students to have equitable access and choice for educational and career opportunities across our Youth and Family Programs.
         </p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
-          <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Request PDF Copy →</a>
-          <a href="/about" class="btn btn-outline">← Back to About Kandelia</a>
+          <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download 2026 Impact Report (PDF) →</a>
+          <a href="/stories#metrics" class="btn btn-outline">← Back to Stories &amp; Impact</a>
         </div>
       </div>
     </section>
@@ -2239,34 +2240,34 @@ impact_html += '''
       <div class="w" style="max-width:1040px; margin:0 auto;">
         <div class="milestones-4grid" style="margin-bottom:48px;">
           <div class="milestone-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.3); border-radius:20px; padding:28px 22px; text-align:center;">
-            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">570+</div>
-            <div style="font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Newcomers Served</div>
-            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Guided through academic, language, and civic pathways.</p>
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">739</div>
+            <div style="font-weight:700; color:var(--teal-dark); margin-bottom:6px;">community members served</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Household members impacted across all Kandelia programs this year.</p>
           </div>
           <div class="milestone-card-item" style="background:#F4FBE8; border:1px solid rgba(151,215,0,0.35); border-radius:20px; padding:28px 22px; text-align:center;">
-            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">95%</div>
-            <div style="font-weight:700; color:#2A6615; margin-bottom:6px;">Graduation Rate</div>
-            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Among cohort high school seniors at Seattle World School.</p>
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">200</div>
+            <div style="font-weight:700; color:#2A6615; margin-bottom:6px;">parents and caregivers served</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Total Family Programs participants served through classes and support.</p>
           </div>
           <div class="milestone-card-item" style="background:#FEECEE; border:1px solid rgba(244,54,76,0.25); border-radius:20px; padding:28px 22px; text-align:center;">
-            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">$240K+</div>
-            <div style="font-weight:700; color:var(--coral); margin-bottom:6px;">Direct Family Relief</div>
-            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Distributed in emergency rental, food, and utility aid.</p>
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">143</div>
+            <div style="font-weight:700; color:var(--coral); margin-bottom:6px;">high school students served</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Total Youth Programs participants served at Seattle World School.</p>
           </div>
           <div class="milestone-card-item" style="background:#F0F2FA; border:1px solid rgba(30,34,170,0.2); border-radius:20px; padding:28px 22px; text-align:center;">
-            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">1,200+</div>
-            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Digital Literacy Hours</div>
-            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Delivered in bilingual workshops for parents &amp; caregivers.</p>
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">26</div>
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">countries represented among program participants</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Countries represented across Americas, Asia, Europe, and Africa.</p>
           </div>
         </div>
 
         <div class="story-editorial-article" style="background:#FFFFFF; border:1px solid rgba(42,210,201,0.25); border-radius:24px; padding:36px 32px; box-shadow:0 6px 24px rgba(30,34,170,0.04);">
           <h2 style="color:var(--navy); margin-bottom:16px;">Executive Summary</h2>
-          <p>Over the past year, Kandelia deepened its commitment to holistic, culturally responsive support for newly arrived immigrant and refugee families across King County. Working hand-in-hand with educators at Seattle World School, multilingual family advocates, and community partners, we removed systemic barriers so students and parents could thrive together.</p>
-          <p>Through after-school tutoring, Running Start college readiness coaching, paid youth internships, and direct emergency relief, 95% of participating seniors graduated on time—many becoming the first in their families to enter university.</p>
+          <p><strong>Youth Programs:</strong> Kandelia’s Youth Program operates out of Seattle World School, serving 143 high school participants with English classes, summer school, career exploration opportunities, job readiness training, mentorship, and barrier removal funding. Through the Kandelia &amp; Seattle World School Summer Academy, 97 students participated and 87 completed the program with at least 80% attendance, earning graduation credit and a $500 stipend.</p>
+          <p><strong>Family Programs:</strong> Kandelia’s Family Program served 200 parents and caregivers through English and digital literacy classes, self-sufficiency and Know Your Rights workshops, resource navigation support, immigration safety planning, and emergency financial assistance—helping families meet basic needs and build confidence navigating systems on their own.</p>
           <div style="margin-top:24px; padding-top:20px; border-top:1px solid #E5E7EB; display:flex; gap:14px; flex-wrap:wrap;">
-            <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support Our 2026–2027 Programs →</a>
-            <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Full PDF Copy</a>
+            <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support Our Programs →</a>
+            <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Full 2026 Impact Report PDF</a>
           </div>
         </div>
       </div>
