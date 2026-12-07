@@ -1,0 +1,2235 @@
+import os
+import html
+import site_data
+
+print("=== Starting build_all_pages.py ===")
+
+# --- SVG ICONS (Clean, minimal, 24x24 viewBox, stroke-width 2, no emojis) ---
+ICON_CALENDAR = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>'''
+ICON_MAP_PIN = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>'''
+ICON_CLOCK = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:18px;height:18px;margin-right:6px;vertical-align:-3px;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>'''
+ICON_CHECK = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;"><polyline points="20 6 9 17 4 12"></polyline></svg>'''
+ICON_CHEVRON = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;"><polyline points="9 18 15 12 9 6"></polyline></svg>'''
+ICON_CAR = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:32px;height:32px;"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.5 2.8C2.1 10.7 2 11.2 2 11.7V16c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>'''
+ICON_HEART = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:28px;height:28px;"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>'''
+ICON_GIFT = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:28px;height:28px;"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>'''
+ICON_BANK = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:28px;height:28px;"><line x1="3" y1="21" x2="21" y2="21"></line><line x1="3" y1="10" x2="21" y2="10"></line><polyline points="5 6 12 3 19 6"></polyline><line x1="4" y1="10" x2="4" y2="21"></line><line x1="20" y1="10" x2="20" y2="21"></line><line x1="8" y1="14" x2="8" y2="17"></line><line x1="12" y1="14" x2="12" y2="17"></line><line x1="16" y1="14" x2="16" y2="17"></line></svg>'''
+ICON_TRENDING = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:28px;height:28px;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>'''
+ICON_GRAD = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:26px;height:26px;"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 4 3 6 3s6-1 6-3v-5"></path></svg>'''
+ICON_USERS = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:26px;height:26px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>'''
+ICON_SHIELD = '''<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:26px;height:26px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>'''
+
+SVG_HEART_CLIP = '''  <svg width="0" height="0" style="position:absolute;visibility:hidden;">
+    <defs>
+      <clipPath id="heart-clip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.5, 0.95 C 0.45, 0.90, 0.05, 0.65, 0.02, 0.38 C -0.02, 0.18, 0.12, 0.02, 0.30, 0.02 C 0.40, 0.02, 0.46, 0.08, 0.5, 0.16 C 0.54, 0.08, 0.60, 0.02, 0.70, 0.02 C 0.88, 0.02, 1.02, 0.18, 0.98, 0.38 C 0.95, 0.65, 0.55, 0.90, 0.5, 0.95 Z" />
+      </clipPath>
+    </defs>
+  </svg>'''
+
+def get_head(title, description):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/kandelia_icon_mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+'''
+
+def get_header(active="home"):
+    return f'''  <!-- Global Header -->
+  <header class="site-header" role="banner">
+    <div class="w header-container">
+      <a href="/" class="brand-link" aria-label="Kandelia Home">
+        <img src="assets/kandelia_logo_horizontal_no_tag_rgb.png" alt="Kandelia" class="brand-logo" width="220" height="60" style="height:52px; width:auto; display:block;">
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <div class="nav-item">
+          <a href="/about" class="nav-link {'active' if active=='about' else ''}">About</a>
+        </div>
+        <div class="nav-item">
+          <a href="/get-help" class="nav-link {'active' if active=='get-help' else ''}">Get Help</a>
+        </div>
+        <div class="nav-item">
+          <a href="/ways-to-give" class="nav-link {'active' if active=='ways-to-give' else ''}">Ways to Give</a>
+        </div>
+        <div class="nav-item">
+          <a href="/stories" class="nav-link {'active' if active=='stories' else ''}">Stories & Impact</a>
+        </div>
+        <div class="nav-item">
+          <a href="/giving" class="nav-link {'active' if active=='giving' else ''}">Giving</a>
+        </div>
+      </nav>
+
+      <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+
+      <button class="mobile-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-navigation-drawer">
+        Menu <svg class="icon menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer" id="mobile-navigation-drawer" aria-label="Mobile Navigation">
+      <a href="/" class="{'active' if active=='home' else ''}">Home</a>
+      <a href="/about" class="{'active' if active=='about' else ''}">About</a>
+      <a href="/get-help" class="{'active' if active=='get-help' else ''}">Get Help</a>
+      <a href="/ways-to-give" class="{'active' if active=='ways-to-give' else ''}">Ways to Give</a>
+      <a href="/stories" class="{'active' if active=='stories' else ''}">Stories & Impact</a>
+      <a href="/giving" class="{'active' if active=='giving' else ''}">Giving & Impact Tiers</a>
+      <a class="btn btn-coral btn-donate" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+    </nav>
+  </header>'''
+
+def get_support_banner():
+    return '''    <!-- Support Our Work CTA Banner (Restored Community Photo with rounded-2xl) -->
+    <section class="section-support-banner" id="support-banner">
+      <div class="w">
+        <div class="support-banner-card">
+          <!-- Left Side Visual: Community Photograph with soft rounded corners (rounded-2xl) -->
+          <div class="support-banner-photo-col">
+            <div class="support-banner-photo-frame">
+              <img src="assets/image_1.jpeg" alt="Warm Kandelia community and refugee families" loading="lazy">
+            </div>
+          </div>
+
+          <!-- Right Content Block -->
+          <div class="support-banner-content-col">
+            <div class="support-heading-badge-wrap">
+              <h3 style="color:#FFFFFF !important;">Support Our Work</h3>
+            </div>
+            <p class="support-banner-lead" style="color:rgba(255,255,255,0.92) !important;">
+              Together, we can ensure every immigrant and refugee family has the resources, voice, and community to flourish.
+            </p>
+            <div class="support-banner-action">
+              <a class="btn btn-coral btn-lg support-donate-pill-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support &amp; Donate Today&nbsp;→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>'''
+
+def get_footer():
+    return '''  <!-- Global Footer -->
+  <footer class="site-footer" id="contact" role="contentinfo">
+    <div class="w">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <!-- Plain white logo as shared by Xochilt (Google Drive: 1rX6tPUveHnbeSscp83D18zBBQDMcJrO2), unconstrained horizontal layout, transparent background -->
+          <div class="footer-logo-wrap-clean">
+            <img src="assets/kandelia_logo_horizontal_no_tag_reverse.png" alt="Kandelia" width="240" height="66" style="width:100%; max-width:240px; height:auto; display:block;">
+          </div>
+          <div class="footer-tagline">
+            Removing barriers to immigrant and refugee success.
+          </div>
+          <div class="footer-contact-info">
+            <p>Office: 3829B S. Edmunds St. Box 9, Seattle, WA 98118 (<a href="https://www.google.com/maps/@47.558652,-122.2842,3a,90y,212.02h,86.09t/data=!3m4!1e1!3m2!1skIs-z2bTvaxIB84r-Yk4hg!2e0!6m1!1e1" target="_blank" rel="noopener noreferrer" style="color:#fff; text-decoration:underline;">Google Street View</a>)<br>Mailing: PO Box 28058, Seattle, WA 98118</p>
+            <p>Phone: 206-760-1573<br>Email: <a href="mailto:help@kandelia.org" style="color:#fff;">help@kandelia.org</a> (Programs) | <a href="mailto:info@kandelia.org" style="color:#fff;">info@kandelia.org</a> (Admin) | <a href="mailto:Fundraising@kandelia.org" style="color:#fff;">Fundraising@kandelia.org</a> (Giving)</p>
+            <p>Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
+          </div>
+          <div class="newsletter-social-icons" style="margin-top:14px;">
+            <a href="https://linkedin.com/company/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="LinkedIn">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;flex-shrink:0;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="https://facebook.com/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Facebook">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px;flex-shrink:0;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://instagram.com/kandelia" target="_blank" rel="noopener" class="social-circle-btn" aria-label="Instagram">
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/about">About Kandelia</a></li>
+            <li><a href="/about#history">50-Year Milestones</a></li>
+            <li><a href="/about#team">Our Team (Staff & Board)</a></li>
+            <li><a href="/about#impact-report">2026 Impact Report</a></li>
+            <li><a href="/resources">Community Resources</a></li>
+            <li><a href="/calendar">Events &amp; Calendar</a></li>
+            <li><a href="/careers">Work With Us (Careers)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Help</h4>
+          <ul>
+            <li><a href="/get-help#high-school">High School Pathways</a></li>
+            <li><a href="/get-help#family">Family & Adult Workshops</a></li>
+            <li><a href="/get-help#community">Emergency Relief & Circles</a></li>
+            <li><a href="/get-help#eligibility">Check Eligibility</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ways to Give</h4>
+          <ul>
+            <li><a href="/giving">Giving & Impact Tiers</a></li>
+            <li><a href="/ways-to-give#give">Give to Kandelia</a></li>
+            <li><a href="/ways-to-give#volunteer">Volunteer With Us</a></li>
+            <li><a href="/ways-to-give#partner">Partner With Us</a></li>
+            <li><a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer">Vehicle Donation (CARS)</a></li>
+          </ul>
+          <div style="margin-top:20px;">
+            <a class="btn btn-coral btn-sm" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stay in the Loop Newsletter Signup (Integrated at bottom of footer across all pages) -->
+      <div class="footer-stay-in-loop">
+        <div style="max-width:720px; margin:0 auto; text-align:center;">
+          <h4 style="font-size:1.35rem; color:#FFFFFF; margin-bottom:8px; font-weight:700;">Stay in the Loop with Kandelia</h4>
+          <p style="font-size:0.95rem; color:rgba(255,255,255,0.85); margin-bottom:18px; line-height:1.5;">Receive community updates, student stories, and event invitations a few times a year. No spam, ever.</p>
+          <form class="footer-stay-in-loop-form" onsubmit="event.preventDefault(); handleFooterNewsletter(this);">
+            <input type="text" name="first_name" class="footer-stay-in-loop-input" placeholder="First Name" required>
+            <input type="text" name="last_name" class="footer-stay-in-loop-input" placeholder="Last Name" required>
+            <input type="email" name="email" class="footer-stay-in-loop-input" placeholder="Email Address" required>
+            <button type="submit" class="btn btn-coral" style="border-radius:30px; padding:12px 28px; font-weight:700; cursor:pointer;">Subscribe</button>
+            <div class="footer-newsletter-feedback" role="alert" style="width:100%; text-align:center; margin-top:10px; font-size:0.92rem; min-height:22px;"></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; <span id="copyright-year">2026</span> Kandelia. Registered 501(c)(3) non-profit organization. Tax ID: 91-1122532.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="#terms-of-use" class="open-terms-modal">Terms of Use</a>
+          <a href="/about#impact-report">Financial Transparency</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Modal Overlay (Accessible pop-ups for bios, stories, and videos) -->
+  <div class="modal-overlay" id="global-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close-btn" id="modal-close-button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-content-area" style="padding: 28px 36px 36px;"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>'''
+
+def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude"):
+    out = f'''    <!-- MOVING TESTIMONIALS CAROUSEL (Image 4 Design: Green bar, Avatar MC, Nav dots & arrows) -->
+    <section class="section-testimonials" id="{carousel_id}-section" style="padding:80px 0; background-color:#F4FBE8;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-green" style="margin-bottom:12px;">Community Perspectives</span>
+          <h2>{heading}</h2>
+          <p class="lead">What students, parents, school counselors, and community leaders say about Kandelia.</p>
+        </div>
+
+        <div class="carousel-container" id="{carousel_id}" aria-label="Community Testimonials Carousel">
+          <div class="carousel-track-wrapper">
+'''
+    for idx, test in enumerate(site_data.TESTIMONIALS):
+        initials = "".join([part[0] for part in test['author'].split() if part[0].isalpha()])[:2]
+        out += f'''            <div class="carousel-slide {'active' if idx==0 else ''}" role="group" aria-roledescription="slide" aria-label="Testimonial {idx+1} of {len(site_data.TESTIMONIALS)}">
+              <blockquote class="testimonial-quote">
+                "{test['quote']}"
+              </blockquote>
+              <div class="testimonial-author-block">
+                <div class="author-avatar">{initials}</div>
+                <div class="author-info">
+                  <b>{test['author']}</b>
+                  <span>{test['role']} • {test['category']}</span>
+                </div>
+              </div>
+            </div>\n'''
+
+    out += f'''          </div>
+
+          <!-- Carousel Navigation Controls with arrows and elongated center dots pill -->
+          <div class="carousel-controls">
+            <button class="carousel-btn carousel-btn-prev" aria-label="Previous testimonial">&#8592;</button>
+            <div class="carousel-dots">
+'''
+    for idx in range(len(site_data.TESTIMONIALS)):
+        out += f'''              <button class="carousel-dot {'active' if idx==0 else ''}" data-index="{idx}" aria-label="Go to testimonial {idx+1}"></button>\n'''
+
+    out += f'''            </div>
+            <button class="carousel-btn carousel-btn-next" aria-label="Next testimonial">&#8594;</button>
+          </div>
+        </div>
+      </div>
+    </section>'''
+    return out
+
+
+# ==============================================================================
+# 1. GENERATE index.html (HOME PAGE - CLEAN HERO WITH ZERO FLOATING BADGES/STATS/DOTS)
+# ==============================================================================
+print("Generating index.html...")
+home_html = get_head("Kandelia | Immigrant & Refugee Belonging in Seattle", "Kandelia removes barriers to immigrant and refugee success through holistic education, family navigation, and community equity in Seattle.")
+home_html += get_header("home")
+home_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- HERO SECTION (CLEAN: No top badge line, No stats 2x2 row, No moving dotted ring, No floating badges on photo) -->
+    <section class="section-hero" id="hero">
+      <div class="w hero-grid">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            Removing Barriers to Immigrant and Refugee Success
+          </h1>
+          <p class="hero-lead">
+            For five decades, Kandelia has partnered with newly arrived youth and families across King County to provide holistic education, systemic navigation, and culturally responsive community pathways.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/get-help">Get Help →</a>
+            <a class="btn btn-outline btn-lg" href="/giving">Support Our Work</a>
+          </div>
+        </div>
+
+        <div class="hero-media-wrapper">
+          <div class="hero-organic-composition">
+            <!-- Main Image Frame with Organic Curve (Clean photo with no floating stats or badges) -->
+            <div class="hero-image-frame-enhanced">
+              <img src="assets/image_1.jpeg" alt="Smiling Kandelia students outside their school in Seattle" class="hero-main-img">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50TH ANNIVERSARY CELEBRATION (MAY 2027) - CLEAN SOLID PHOTO FRAME WITHOUT DOTTED/DASHED BORDER -->
+    <section class="event-banner-section" id="milestone-gala">
+      <div class="w">
+        <div class="event-card">
+          <div class="event-2col-grid">
+            <!-- Left Column: Seattle skyline image with clean solid frame (No dotted/dashed lines) -->
+            <div class="event-image-col">
+              <div class="event-layered-image-wrap" style="position:relative;">
+                <div class="event-image-frame">
+                  <img src="assets/image_2.jpeg" alt="Kandelia group looking out over the Seattle skyline" loading="lazy">
+                </div>
+                <div class="floating-sticker event-gala-pill">Milestone Gala</div>
+              </div>
+            </div>
+
+            <!-- Right Column: Event Content & CTAs -->
+            <div class="event-content-col">
+              <span class="event-milestone-pill">
+                Milestone Celebration • 1978–2028
+              </span>
+              <h2 class="event-title">
+                Celebrate 50 years of Kandelia with us in May 2027
+              </h2>
+              <p class="event-desc">
+                Join our landmark 50th anniversary celebration and "Sip & Celebrate" gala at the Seattle Center Pavilion. Honoring five decades of immigrant and refugee leadership, student triumphs, and community solidarity.
+              </p>
+
+              <div class="event-meta-row">
+                <span class="event-meta-pill">{ICON_CALENDAR}Friday, May 14, 2027</span>
+                <span class="event-meta-pill">{ICON_MAP_PIN}Seattle Center Pavilion</span>
+                <span class="event-meta-pill">{ICON_CLOCK}6:00 PM PST</span>
+              </div>
+
+              <div class="event-cta-row">
+                <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">
+                  Get Tickets →
+                </a>
+                <button type="button" class="event-sponsor-btn open-sponsor-modal">
+                  Become a Sponsor
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sponsor Row -->
+          <div class="event-sponsors-section">
+            <div class="event-sponsors-label">Thank you to our community sponsors:</div>
+            <div class="event-sponsors-boxes">
+              <div class="sponsor-dashed-box">Seattle Foundation</div>
+              <div class="sponsor-dashed-box">Rainier Valley Corp</div>
+              <div class="sponsor-dashed-box">King County Best Starts</div>
+              <div class="sponsor-dashed-box">Boeing Community Fund</div>
+              <div class="sponsor-dashed-box">Bill & Melinda Gates Partner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WE HELP SECTION (EQUAL-HEIGHT BALANCED CARDS) -->
+    <section class="section-who-we-help" id="who-we-help" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Holistic Pathways</span>
+          <h2>How We Help</h2>
+          <p class="lead">From recently arrived high school newcomers to multi-generational immigrant households, we meet community members with dignity, cultural responsiveness, and barrier-free resources.</p>
+        </div>
+
+        <div class="who-we-help-grid">
+          <!-- Card 1: Youth Program -->
+          <div class="who-card-equal">
+            <div class="card-icon-wrap" style="background:#F0FAF9; color:#14857F;">
+              {ICON_GRAD}
+            </div>
+            <h3>Youth Program</h3>
+            <p class="card-desc">
+              Academic tutoring, credit recovery, bilingual homework clubs, and post-secondary guidance tailored for immigrant and refugee high school students navigating American schools.
+            </p>
+            <div class="card-action">
+              <a href="/get-help#high-school" class="card-link-btn">
+                Explore Youth Program {ICON_CHEVRON}
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2: Family Program -->
+          <div class="who-card-equal">
+            <div class="card-icon-wrap" style="background:#F4FBE8; color:#2A6615;">
+              {ICON_USERS}
+            </div>
+            <h3>Family Program</h3>
+            <p class="card-desc">
+              Bilingual computer labs, internet safety, school district portal orientation, and direct housing & utility navigation empowering adult family members and caregivers.
+            </p>
+            <div class="card-action">
+              <a href="/get-help#family" class="card-link-btn">
+                Explore Family Program {ICON_CHEVRON}
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3: Community Partnerships -->
+          <div class="who-card-equal">
+            <div class="card-icon-wrap" style="background:#ECEEFF; color:#1F22AA;">
+              {ICON_SHIELD}
+            </div>
+            <h3>Community Partnerships</h3>
+            <p class="card-desc">
+              Kandelia brings neighbors, supporters, partners, and peers together to remove barriers to immigrant and refugee success through a network of community partner organizations.
+            </p>
+            <div class="card-action">
+              <a href="/get-help#community" class="card-link-btn">
+                Explore Community Partnerships {ICON_CHEVRON}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR IMPACT SECTION (4 ANIMATED COUNT-UP STATISTICS) -->
+    <section class="section-our-impact" id="our-impact" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact</span>
+          <h2>Our Impact</h2>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="739" style="font-size:2.6rem; font-weight:700; color:var(--navy); line-height:1.15; margin-bottom:10px;">739</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">community members served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="200" style="font-size:2.6rem; font-weight:700; color:var(--teal-dark); line-height:1.15; margin-bottom:10px;">200</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">parents and caregivers served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="143" style="font-size:2.6rem; font-weight:700; color:var(--coral); line-height:1.15; margin-bottom:10px;">143</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">high school students served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="26" style="font-size:2.6rem; font-weight:700; color:#2A6615; line-height:1.15; margin-bottom:10px;">26</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{get_testimonial_carousel_html("home-testimonials-carousel", heading="In Their Words")}
+
+'''
+home_html += get_support_banner()
+home_html += '''
+  </main>
+'''
+home_html += get_footer()
+
+with open('index.html', 'w', encoding='utf-8') as f:
+    f.write(home_html)
+print("index.html written successfully!")
+
+
+# ==============================================================================
+# 2. GENERATE about.html (ABOUT US, VALUES, 4 MILESTONES, STAFF PHOTO, 2 LEADERS, 9 BOARD PHOTOS, CAREERS)
+# ==============================================================================
+print("Generating about.html...")
+about_html = get_head("About Kandelia | 50 Years of Immigrant & Refugee Belonging", "Learn about Kandelia's 50-year history, mission platform, staff leadership, board of directors, and career opportunities in Seattle.")
+about_html += get_header("about")
+about_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="mission">
+      <div class="w inner-hero-content">
+        <span class="badge badge-sage">Our History & Leadership</span>
+        <h1 class="inner-hero-title">About Kandelia</h1>
+        <p class="inner-hero-lead">
+          "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
+        </p>
+      </div>
+    </section>
+
+    <!-- BRAND VALUES PLATFORM (5 VALUES IN BALANCED 3+2 LAYOUT) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Guiding Principles</span>
+          <h2>Our Core Values</h2>
+          <p class="lead">These values drive our daily culture, hiring practices, community advocacy, and strategic decisions.</p>
+        </div>
+
+        <div class="values-even-flex">
+          <div class="value-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Inclusion</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We embrace diversity and believe all people have value and the right to belong. We commit to active listening and questioning assumptions.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#FEECEE; border:1px solid rgba(244,54,76,0.22);">
+            <h3 style="font-size:1.25rem; color:var(--coral); margin-bottom:10px;">Heart</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We measure our success by the real difference we make in people's lives. We act with care, empathy, kindness, and fun along the way.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#F4FBE8; border:1px solid rgba(151,215,0,0.25);">
+            <h3 style="font-size:1.25rem; color:#2A6615; margin-bottom:10px;">Equity</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We believe in just and fair inclusion, identifying inequities and taking proactive responsibility for addressing them.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#ECEEFF; border:1px solid rgba(30,34,170,0.20);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Relationships</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We build strong connections with each other, partners, and the communities we serve in the spirit of genuine collaboration.
+            </p>
+          </div>
+          <div class="value-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.25rem; color:#14857F; margin-bottom:10px;">Excellence</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              We strive to be the best we can be in all we do, applying discipline, organization, and professionalism to our daily work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY VIDEO & HOW WE MAKE AN IMPACT (7 PILLARS) -->
+    <section class="section-our-story" id="our-story" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:780px; margin:0 auto 36px;">
+          <span class="badge badge-coral" style="margin-bottom:12px;">Our Story</span>
+          <h2>Hear Our Story</h2>
+          <p class="lead">
+            Born over 40 years ago as the Vietnamese Friendship Association (VFA), Kandelia honors our heritage while expanding support to all immigrant and refugee youth and families.
+          </p>
+        </div>
+
+        <div style="max-width:860px; margin:0 auto 64px; text-align:center;">
+          <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; box-shadow:0 8px 28px rgba(30,34,170,0.08); background:#0B0E2D;">
+            <iframe src="https://www.youtube.com/embed/Taw6qW1OS8I" title="Kandelia Story Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
+          </div>
+          <p style="margin-top:14px; font-size:0.95rem; color:var(--text-muted);">
+            <a href="https://youtu.be/Taw6qW1OS8I" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here to hear our story on YouTube →</a>
+          </p>
+        </div>
+
+        <div class="section-header text-center" id="how-we-make-an-impact" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">7-Pillar Approach</span>
+          <h2>How We Make an Impact</h2>
+          <p class="lead">Addressing systemic inequity at both the individual and community level.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:22px; max-width:1120px; margin:0 auto;">
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Reducing the systemic equality gap</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Inequity needs to be confronted at both an individual and systemic level. Our direct services address the issue at an individual level; our engagement, advocacy and education bridge the divides at a systemic level.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Direct on-site services</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We meet youth and families where they are by providing in-school/on-site youth and family support programs and services that are culturally responsive and holistically enriching.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Youth success and life-readiness</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">By centering youth we are working at the most effective entry point to building long-term success for immigrant and refugee families and communities. We help them recover, stabilize, and thrive, reducing the load they carry as cultural brokers.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">A society where all are equal and valued</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Participation and contribution to culture and society significantly reduces negative bias for immigrants and refugees. We provide avenues to participation while celebrating culture, heritage and ethnicity, and take steps to support equality in society.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Convener model</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Our landscape view and partnership model enables us to engage and convene strong and stable partner experts to meet youth and family needs in the most efficient and effective way.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(30,34,170,0.22);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">Community centered fundraising</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">We are committed to a community centered, relationship-based fundraising model which amplifies the voices and power of the communities we serve, our supporters, and our neighbors.</p>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; padding:26px; border:1px solid rgba(42,210,201,0.25);">
+            <h3 style="font-size:1.18rem; color:var(--navy); margin-bottom:10px;">40-plus years of experience</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin:0;">Rooted in our work and impact with the Vietnamese community, we now leverage our experience to build up all refugee and immigrant youth, families and communities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 50-YEAR MILESTONES (EXACTLY 4 EVENLY SPACED MILESTONES) -->
+    <section class="section-timeline" id="history" style="padding:80px 0; background-color:#F0F2FA;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Five Decades</span>
+          <h2>Milestones of Belonging (1978–2028)</h2>
+          <p class="lead">Fifty years of immigrant and refugee leadership in South Seattle and across King County.</p>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">1978</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Founded in Mutual Aid</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Established as the Southeast Asian Refugee Support network to provide direct translation, emergency relief, and community orientation for arriving families.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">1995</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Public Schools Partnership</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Formed formal after-school tutoring partnerships inside high schools, ensuring bilingual homework help and credit recovery for newly arrived ELL students.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean">
+            <span class="milestone-year-pill">2020</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Direct Relief & Digital Access</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Rapidly mobilized over $240,000 in direct emergency assistance, distributed hundreds of cellular-connected laptops, and established virtual support circles.
+            </p>
+          </div>
+
+          <div class="milestone-card-clean" style="border-color:var(--teal); box-shadow:0 6px 18px rgba(42,210,201,0.15);">
+            <span class="milestone-year-pill" style="color:var(--coral);">May 2027</span>
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">50th Anniversary Gala</h3>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Gathering five decades of alumni, families, educators, and community champions at the Seattle Center Pavilion for our landmark celebration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAFF PHOTO SECTION (LARGE GROUP PHOTO WITH "Kandelia staff" CAPTION DIRECTLY BELOW) -->
+    <section class="section-staff" id="team" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Our Team</span>
+          <h2>Kandelia Staff & Leadership</h2>
+          <p class="lead">Experienced educators, youth advocates, and community organizers with deep roots in King County.</p>
+        </div>
+
+        <!-- Large Staff Group Photograph with Caption -->
+        <div style="max-width:960px; margin:0 auto 48px;">
+          <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
+            <img src="assets/image_9.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
+          </div>
+          <p style="font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:14px; text-align:center;">Kandelia dedicated staff & leadership team</p>
+        </div>
+
+        <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+          <h3 style="font-size:1.5rem; color:var(--navy);">Executive Leadership</h3>
+        </div>
+
+        <div class="leadership-2grid">
+          <!-- Leader 1: Kristina (Co-Executive Director) -->
+          <div class="leader-card-featured open-leader-bio"
+               role="button"
+               tabindex="0"
+               data-name="Kristina"
+               data-role="Co-Executive Director"
+               data-photo="assets/tram_lam_headshot_studio.jpg"
+               data-languages="Co-Executive Leadership"
+               data-bio="&lt;p&gt;As &lt;strong class=&quot;bio-highlight&quot;&gt;Co-Executive Director&lt;/strong&gt; of Kandelia, Kristina co-leads the organization’s strategic direction, programmatic growth, and community-centered partnerships across &lt;strong class=&quot;bio-highlight&quot;&gt;King County&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;She works closely with Kandelia’s multilingual program managers, educators at &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle World School&lt;/strong&gt;, and institutional partners to ensure newcomer youth and families receive holistic, culturally affirming academic and stabilization support.&lt;/p&gt;&lt;p&gt;Grounded in Kandelia’s five-decade legacy of mutual aid, Kristina champions equity-driven systems change so immigrant and refugee communities can flourish without compromising their heritage.&lt;/p&gt;"
+               data-quote="Our work is about tending to deep roots—providing a nurturing ecosystem where immigrant and refugee youth and families can flourish without barriers.">
+            <div class="leader-photo-wrap">
+              <img src="assets/tram_lam_headshot_studio.jpg" alt="Kristina - Co-Executive Director">
+            </div>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:4px;">Kristina</h3>
+            <div style="font-size:0.96rem; font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Co-Executive Director</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">Executive Leadership • Seattle, WA</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+              Co-leads Kandelia’s strategic vision, school partnerships, and holistic academic and family support programs across King County.
+            </p>
+            <div style="margin-top:auto; width:100%;">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                View Bio &amp; Credentials →
+              </button>
+            </div>
+          </div>
+
+          <!-- Leader 2: Tamthy (Co-Executive Director) -->
+          <div class="leader-card-featured open-leader-bio"
+               role="button"
+               tabindex="0"
+               data-name="Tamthy"
+               data-role="Co-Executive Director"
+               data-photo="assets/image_9.jpeg"
+               data-languages="Co-Executive Leadership"
+               data-bio="&lt;p&gt;As &lt;strong class=&quot;bio-highlight&quot;&gt;Co-Executive Director&lt;/strong&gt; of Kandelia, Tamthy co-leads organizational operations, staff mentorship, and community engagement across &lt;strong class=&quot;bio-highlight&quot;&gt;Seattle&lt;/strong&gt; and &lt;strong class=&quot;bio-highlight&quot;&gt;King County&lt;/strong&gt;.&lt;/p&gt;&lt;p&gt;Working alongside Kandelia’s multilingual coordinators and &lt;strong class=&quot;bio-highlight&quot;&gt;Board of Directors&lt;/strong&gt;, Tamthy oversees sustainable resource stewardship, family digital literacy programs, and direct community relief initiatives.&lt;/p&gt;&lt;p&gt;Tamthy is dedicated to building welcoming, barrier-free pathways where newly arrived families are met with shared language, dignity, and lasting community support.&lt;/p&gt;"
+               data-quote="When a newcomer family walks through our doors, they are met with shared language, empathy, and unconditional dignity.">
+            <div class="leader-photo-wrap">
+              <img src="assets/image_9.jpeg" alt="Tamthy - Co-Executive Director">
+            </div>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:4px;">Tamthy</h3>
+            <div style="font-size:0.96rem; font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Co-Executive Director</div>
+            <div style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;">Executive Leadership • Seattle, WA</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin-bottom:18px;">
+              Co-leads organizational operations, multilingual staff mentorship, and community engagement initiatives across Seattle and King County.
+            </p>
+            <div style="margin-top:auto; width:100%;">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                View Bio &amp; Credentials →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Staff Team & Program Coordinators (Direct from kandelia.org) -->
+        <div style="max-width:960px; margin:40px auto 0;">
+          <div style="background:#FFFFFF; border-radius:18px; padding:28px 32px; border:1px solid rgba(30,34,170,0.12); box-shadow:0 4px 14px rgba(30,34,170,0.04);">
+            <div style="text-align:center; margin-bottom:20px;">
+              <span class="badge badge-teal" style="margin-bottom:8px;">Program Staff & Coordinators</span>
+              <h4 style="font-size:1.3rem; color:var(--navy); font-weight:700; margin:0;">
+                Our Dedicated Staff Team
+              </h4>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">
+                Our multilingual team coordinates high school tutoring, adult education, and community assistance across King County.
+              </p>
+            </div>
+            <div class="staff-directory-grid">
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Carolina</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Administrative Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gaugdy</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gustavo</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Coordinator</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kelebet</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kristina</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Sieng</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Community Engagement Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Tamthy</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Thu</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Manager</div>
+              </div>
+              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
+                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Xochilt</div>
+                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Development Coordinator</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
+    <section class="section-board" id="board" style="padding:80px 0; background-color:#F0F2FA;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Governance & Stewardship</span>
+          <h2>Our Board of Directors</h2>
+          <p class="lead">Passionate educators, legal advocates, finance executives, and alumni providing strategic fiduciary governance.</p>
+        </div>
+
+        <div class="board-grid-enhanced">
+'''
+
+board_photos = [f"assets/board_{i}.jpg" for i in range(1, 10)]
+
+for idx, board in enumerate(site_data.BOARD_MEMBERS):
+    photo_src = board.get('photo', board_photos[idx] if idx < len(board_photos) else "assets/board_1.jpg")
+    subline = board.get('languages') or board.get('tenure', '')
+    escaped_name = html.escape(board['name'])
+    escaped_role = html.escape(board['role'])
+    escaped_subline = html.escape(subline)
+    escaped_bio = html.escape(board['bio'])
+    escaped_quote = html.escape(board.get('quote', ''))
+    about_html += f'''          <div class="board-card-enhanced open-board-bio"
+               role="button"
+               tabindex="0"
+               data-name="{escaped_name}"
+               data-role="{escaped_role}"
+               data-tenure="{escaped_subline}"
+               data-bio="{escaped_bio}"
+               data-quote="{escaped_quote}"
+               data-photo="{photo_src}">
+            <div class="board-member-photo-frame">
+              <img src="{photo_src}" alt="{escaped_name}" loading="lazy">
+            </div>
+            <h3 class="board-member-name">{escaped_name}</h3>
+            <div class="board-member-role">{escaped_role}</div>
+            <div class="board-member-meta">{escaped_subline}</div>
+            <div class="board-member-actions">
+              <button class="btn btn-outline btn-sm"
+                      type="button"
+                      style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;"
+                      tabindex="-1">
+                Read Bio →
+              </button>
+            </div>
+          </div>\n'''
+
+about_html += f'''        </div>
+      </div>
+    </section>
+
+    <!-- 2026 ANNUAL REPORT -->
+    <section class="section-report" id="impact-report" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Accountability & Impact</span>
+          <h2>2026 Community Impact Report</h2>
+          <p class="lead" style="text-align:center; margin:0 auto;">Our annual evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+        </div>
+
+        <div class="pinned-report-card">
+          <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
+            <div>
+              <span class="badge" style="margin-bottom:12px; border:none; background:rgba(255,255,255,0.2); color:#FFFFFF; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; display:inline-block;">Annual Report</span>
+              <div style="font-size:1.6rem; font-weight:700; line-height:1.2; color:#FFFFFF; margin-top:8px;">2026 Impact Report</div>
+            </div>
+            <div>
+              <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia Logo" style="height:32px; width:auto; opacity:0.95; display:block;">
+            </div>
+          </div>
+
+          <div class="report-details-body">
+            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Featured Publication</span>
+            <h3>Deep Roots, Lasting Flourish</h3>
+            <p>Explore our comprehensive evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+            <ul class="report-datapoints">
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>570+ Newcomers</strong> guided through academic and civic pathways</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>95% Graduation Rate</strong> among cohort high school seniors</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>$240,000+ Distributed</strong> in direct emergency family relief & rental aid</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>1,200+ Hours</strong> of bilingual adult digital literacy training delivered</li>
+            </ul>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMMER SCHOOL 2024 & 2025 RECAPS & STATS -->
+    <section class="section-updates" id="summer-school" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(30,34,170,0.08);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Kandelia Updates</span>
+          <h2>Summer School 2024 &amp; 2025 Recaps</h2>
+          <p class="lead">Preventing summer learning loss and removing financial barriers so immigrant and refugee students can earn graduation credits.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <!-- Summer School 2025 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.28); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-blue" style="margin-bottom:12px;">July 14 – August 15, 2025</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2025 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              Students attended classes Monday–Thursday (9am–12pm) in Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading, followed by Kandelia’s after-school enrichment and Wednesday field trips. With Columbia Bank’s partnership, unbanked students could cash their $500 stipend checks.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">Summer School By the Numbers (2025)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>122 students enrolled and 97 participated</li>
+              <li>88 students passed their classes and met 80% attendance requirements to gain credit</li>
+              <li>87 students earned $500 stipends (1 student earned $250 for Pre-Calculus); 20 joined after-school programming</li>
+              <li>13 students had perfect attendance; 13 students received check cashing support</li>
+            </ul>
+          </div>
+
+          <!-- Summer School 2024 -->
+          <div style="background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(151,215,0,0.35); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <span class="badge badge-green" style="margin-bottom:12px;">Summer 2024 Partnership</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Summer School 2024 Recap</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              In partnership with Seattle World School and Seattle Parks and Recreation, students earned 0.5 high school credit and $500 stipends while exploring Ballard Locks, Duwamish LongHouse, Museum of Flight, Northwest African American Museum, and Bainbridge Island.
+            </p>
+            <h4 style="font-size:1rem; color:var(--navy); margin-bottom:8px;">By the Numbers &amp; Survey Results (2024)</h4>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.94rem; color:var(--text-body); line-height:1.65; margin:0;">
+              <li>127 registered, 100 participated, 89 attended 80%+ ($500 stipend &amp; 0.5 credit); 32 joined music &amp; open gym</li>
+              <li>13 students supported with check cashing at Umpqua Bank</li>
+              <li><strong>100%</strong> able to practice and improve English; <strong>94%</strong> built new skills; <strong>92%</strong> interested in classes</li>
+              <li><strong>96%</strong> feel safe, see staff as trusted adults, and can be themselves in programs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:40px;">
+          <button type="button" class="btn btn-primary btn-lg open-updates-modal">Explore all the Kandelia Updates</button>
+        </div>
+
+        <template id="kandelia-updates-template">
+<div class="story-editorial-article">
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Summer School 2025 Recap</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s 2025 summer school program ran from July 14th to August 15th. Students attended classes Monday through Thursdays 9am to 12pm, followed by Kandelia’s after-school enrichment activities. Weekly field trips took place on Wednesday afternoons. This year’s classes included Biology, Physics, Language Arts, Algebra, Geometry, World History, Pre-Calculus, and Reading.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This is a valuable program for the many immigrant and refugee students who need to catch up on content and credit towards graduation. Our students often come to Seattle with disrupted education or credits that won’t transfer to U.S. schools. Needing to work to help support themselves and their family is the most common barrier to student participation in this program. For the past three years Kandelia has offered a $500 stipend for students who pass both classes and meet the program’s 80% attendance requirements (4 absences or less), helping to offset the opportunity cost of participating in this program. This has resulted in consistently high program enrollment and completion. Students who are unbanked are able to cash their checks thanks to Kandelia’s partnership with Columbia Bank.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Summer School By the Numbers</h3>
+<ul style="list-style:disc; padding-left:22px; margin-bottom:1.5rem; line-height:1.7; color:var(--text-body);">
+  <li>122 students enrolled and 97 participated</li>
+  <li>88 students passed their classes and met attendance requirements to gain credit towards graduation</li>
+  <li>87 students earned $500 stipends, and one student who only needed to pass a Pre-Calculus class earned a $250 stipend 20 students participated in Kandelia’s after-school programming</li>
+  <li>13 students had perfect attendance</li>
+  <li>13 students received check cashing support</li>
+</ul>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Roots &amp; Routes: Our Stories, Our Futures</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This April, we held a small event called Roots &amp; Routes: Our Stories, Our Futures, where Kandelia alumni shared their experiences, joys, challenges, and the kinds of support that made the biggest impact in their transition to life in the US. Guests had the opportunity to learn more about what it’s like to be a newcomer, and the things we can all do to provide the environment newly arrived immigrants and refugees need.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">We heard a lot from our speakers about the hardships faced in their transition to the US, but we also heard pieces of hope and guidance that give us direction as we continue our work. One of our speakers, who recently graduated from the UW Foster School of Business and now works in DEI, shared a valuable and timely reminder: that this work matters “because of people like me – those who may start out with less but have so much to offer when given the chance.” She shared how isolating it can feel to be an immigrant in a place where you don’t speak the language, but how she found strength in connection. Through support at Seattle World School, she learned that “with clear direction students could make decisions with more confidence and hope.”</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Another of our speakers finished her story by offering the advice, “Don’t be afraid to dream big, you don’t know what you can do until you start doing it.” We are honored to have played a role in the lives of these newcomers, and hope stories like theirs can continue to be reminders of the power of community in supporting our immigrant and refugee neighbors.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">A huge thank you to the following organizations who sponsored this event!</h3>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Summer School 2024 Recap</h2>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This summer Kandelia ran another successful Summer School program in partnership with Seattle World School and Seattle Parks and Recreation. This program prevents summer learning loss, provides opportunities to practice English, and helps students catch up in core classes. Students also had hands-on learning opportunities while exploring the Seattle region thanks to weekly field trips planned in collaboration with Seattle Parks and Recreation. Field trip destinations included the Ballard Locks, the Duwamish LongHouse, the Museum of Flight, the Northwest African American Museum, and Bainbridge Island. Students who attended 80% or more of classes earned .5 credit towards graduation, as well as a $500 stipend. Stipends help offset the opportunity cost of attending school instead of getting a summer job, and makes a huge difference in student engagement.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Summer School by the Numbers</h3>
+<ul style="list-style:disc; padding-left:22px; margin-bottom:1.5rem; line-height:1.7; color:var(--text-body);">
+  <li>127 students registered, 100 participated, 89 attended at least 80% of programs, receiving $500 and 0.5 elective credit for HS</li>
+  <li>32 students participated in after summer school programs (music and open gym)</li>
+  <li>Kandelia supported 13 students to get their checks cashed at Umpqua bank</li>
+  <li>Survey Results: Kandelia classes help me build new skills –  94% Offers classes I’m interested in –  92% I feel safe –  96% I am able to practice and improve my English – 100% I see staff members as trusted adults – 96% I can be myself in programs – 96%</li>
+  <li>Kandelia classes help me build new skills –  94%</li>
+  <li>Offers classes I’m interested in –  92%</li>
+  <li>I feel safe –  96%</li>
+  <li>I am able to practice and improve my English – 100%</li>
+  <li>I see staff members as trusted adults – 96%</li>
+  <li>I can be myself in programs – 96%</li>
+</ul>
+<h2 style="font-size:1.45rem; color:var(--navy); margin:28px 0 12px;">Fall Programs</h2>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Strategic Planning and Kandelia’s Three Core Pillars</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Over the past year, we’ve been working on strategic planning to ensure we’re using Kandelia’s resources to best meet immigrant and refugee community needs. Through many focus groups and listening sessions, we identified three areas of need that align with Kandelia’s strengths. Based on these findings, we are realigning our programs around three core pillars:</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Language equity , including English language acquisition, home language support, and advocacy and capacity building to help schools and other systems better support English language learners.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Educational systems navigation , focused on supporting students and families to navigate school from middle and high school through the transition to post-secondary education.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Employment and career navigation , including job readiness training, career exploration, and systems navigation.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Youth Programs</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">On October 11th, Kandelia hosted a Back to School Fair where students and families could learn about local resources including our own youth programs, eat some free food, meet new and old friends, and get excited for the school year. We even had a photo booth! We’re so grateful to our community partners Bethany Presbyterian Church and Community Health Plan of Washington who made this event possible with their sponsorships! It was a great day to connect with students and build excitement around a new school year.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This fall we are launching a mentorship program for students at Seattle World School. Kandelia has always excelled at providing a safe place for students to build connections with trusted adults. This mentorship program builds upon and formalizes this skillset to provide consistent support to students in need of extra intervention and support. Each Friday, students have the opportunity to drop in to spend time with members of our Youth Program staff, talk through any struggles they’re experiencing, and get support, advice, and connections to any resources they might need.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia is launching a Job Readiness Training series that is specifically tailored to newcomers, and to the needs of our current students. The JRT program includes 3-4 week long series covering different topics, during which students meet once a week. Our first series is called “Get Hired” and is focused on how to build a resume, how to find jobs, how to apply, and all the other hard skills needed to find employment. Our second series is called “Follow your Dreams” and will introduce students to potential career paths through classes, field trips, and guest speakers. This JRT program is built in collaboration with SWS to ensure we’re not duplicating the school’s work in this area.</p>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s English classes continue to be an important resource for students hoping to increase their English skills. We will be holding weekly Beginner’s English classes where students can build on their school day English learning. Additionally, we’re offering a Conversation Club, where students can practice English in fun, real world settings – like a trip to the grocery store to practice vocabulary about food and money.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Family Programs</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">Kandelia’s Family Programs run on the calendar year, which means we’ll begin enrolling new families into the program in the next few months. These classes continue to be well attended and are an important resource for the families and guardians of Seattle World School Students. Current classes include digital literacy, English for beginners, English conversation, social classes, as well as workshops and engagement events throughout the year to support self-sufficiency and foster community building.</p>
+<h3 style="font-size:1.15rem; color:var(--teal-dark); margin:20px 0 10px;">Food Access</h3>
+<p style="font-size:1rem; color:var(--text-body); line-height:1.75; margin-bottom:1.5rem;">This October we resumed our weekly food bag program where we provide fresh fruits, vegetables, meats, pantry staples, and culturally relevant foods for our students and families, available to be picked up from SWS each Thursday. Ahead of school breaks, we also provide supplemental groceries, basic necessities, and gift cards to grocery stores. Additionally, our Community Resource Coordinator will work closely with families throughout the year to assess needs and connect them with community resources. Starting next summer, we plan to connect each family with a local food bank and other community resources they can access more conveniently within their own neighborhoods, many of which are outside the SWS area of Seattle.</p>
+<h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 12px;">Community &amp; Program Photos</h2>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:12px;">
+  <img src="assets/updates/IMG_8931-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_4368-2-225x300.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_1606-300x169.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/PXL_20250411_001000983-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_0051-1-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_4067.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00283-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00761-1-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/DSC00817-300x200.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+  <img src="assets/updates/IMG_7521-2-300x225.jpg" alt="Kandelia community and program update photo" style="width:100%; height:auto; object-fit:cover; border-radius:12px; margin:8px 0; display:block;" loading="lazy">
+</div>
+</div>
+        </template>
+      </div>
+    </section>
+
+    <!-- CAREERS & LEADERSHIP (WORK WITH US - STANDALONE PROMOTIONAL CTA) -->
+    <section class="section-careers" id="careers" style="padding:72px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:720px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:16px;">
+          <span class="badge badge-blue" style="margin:0;">Join Our Team</span>
+          <h2 style="margin:0;">Work With Us</h2>
+          <p class="lead" style="margin:0;">Build meaningful careers advancing equity, youth belonging, and refugee solidarity across King County.</p>
+          <div style="margin-top:8px;">
+            <a href="/careers" class="btn btn-primary btn-lg">Explore the careers and benefits</a>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+about_html += get_support_banner()
+about_html += '''
+  </main>
+'''
+about_html += get_footer()
+
+with open('about.html', 'w', encoding='utf-8') as f:
+    f.write(about_html)
+print("about.html written successfully!")
+
+
+# ==============================================================================
+# 3. GENERATE get-help.html (TWO PILLARS: YOUTH & FAMILY, NO BUTTONS ON PILLARS, MAIN BUTTON ON ELIGIBILITY, NO SUPPORT BANNER)
+# ==============================================================================
+print("Generating get-help.html...")
+help_html = get_head("Get Help & Programs | Kandelia", "Explore Kandelia's culturally responsive youth and family programs in King County.")
+help_html += get_header("get-help")
+help_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="overview">
+      <div class="w inner-hero-content">
+        <span class="badge badge-teal">Community Support</span>
+        <h1 class="inner-hero-title">Get Support at Kandelia</h1>
+        <p class="inner-hero-lead">
+          We partner with newly arrived immigrant and refugee youth and families across King County with free, culturally affirming educational, digital, and emergency navigation programs.
+        </p>
+      </div>
+    </section>
+
+    <!-- TWO PILLARS: YOUTH & FAMILY (IMAGE ON TOP, DESCRIPTION BELOW, NO BUTTONS ON CARDS) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Our Two Core Pillars</span>
+          <h2>Comprehensive Support Programs</h2>
+          <p class="lead">Every program is designed around active listening, language access, and whole-family empowerment.</p>
+        </div>
+
+        <div class="pillars-2grid">
+          <!-- Pillar 1: Youth Success & High School Pathways -->
+          <div class="pillar-2card" id="high-school">
+            <img src="assets/image_3.jpeg" alt="Kandelia high school students smiling in a classroom" class="pillar-2card-img" loading="lazy">
+            <div class="pillar-2card-body">
+              <span class="badge badge-sage" style="width:fit-content; margin-bottom:8px;">Ages 14–21</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Youth Success & High School Pathways</h3>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
+                Dedicated after-school tutoring, ELL credit recovery, bilingual homework clubs, and post-secondary planning inside King County public high schools.
+              </p>
+              <ul class="program-feature-list" style="margin-bottom:0;">
+                <li>{ICON_CHECK} 1-on-1 academic mentoring & English conversation practice</li>
+                <li>{ICON_CHECK} Graduation audit & college / vocational application guidance</li>
+                <li>{ICON_CHECK} Paid summer youth leadership stipends and community projects</li>
+                <li>{ICON_CHECK} Culturally responsive peer mentoring and career exploration</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Pillar 2: Family Flourishing & Digital Literacy -->
+          <div class="pillar-2card" id="family">
+            <img src="assets/image_4.jpeg" alt="Kandelia family gathering in a collaborative workshop" class="pillar-2card-img" loading="lazy">
+            <div class="pillar-2card-body">
+              <span class="badge badge-teal" style="width:fit-content; margin-bottom:8px;">Parents & Adults</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Family Flourishing & Digital Literacy</h3>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
+                Hands-on computer workshops designed for adult caregivers to navigate school district portals (The Source), email, digital banking, and job applications.
+              </p>
+              <ul class="program-feature-list" style="margin-bottom:0;">
+                <li>{ICON_CHECK} Free Wi-Fi hotspots and subsidized home computer setups</li>
+                <li>{ICON_CHECK} Multilingual adult ESL cohorts in evening and weekend sessions</li>
+                <li>{ICON_CHECK} Direct emergency family rental assistance and utility stabilization</li>
+                <li>{ICON_CHECK} Healthcare navigation, tenant rights, and school system orientation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY ENGAGEMENT, CHANGEMAKERS & PARTNERS -->
+    <section class="section-community-engagement" id="community" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w" style="max-width:1040px; margin:0 auto;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Rooted in Community</span>
+          <h2>Community Engagement &amp; Partners</h2>
+          <p class="lead">Kandelia brings neighbors, supporters, partners, and peers together to remove barriers to immigrant and refugee success.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px;">
+          <!-- Kandelia Changemakers -->
+          <div style="background:#F0FAF9; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.28);">
+            <span class="badge badge-teal" style="margin-bottom:12px;">Community Leadership</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Kandelia Changemakers Program</h3>
+            <p style="font-size:0.98rem; color:var(--text-body); line-height:1.7; margin-bottom:14px;">
+              Kandelia Changemakers are community members who are passionate about addressing systemic inequities so that immigrant and refugee families and communities can flourish. Our Changemakers draw on their unique skills and life experiences to raise funds and awareness for Kandelia’s work.
+            </p>
+            <p style="font-size:0.98rem; color:var(--text-body); line-height:1.7; margin:0;">
+              Changemakers activate and engage their networks to champion change. Reach out to our Community Engagement team at <a href="mailto:Engagement@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Engagement@kandelia.org</a> to learn more!
+            </p>
+          </div>
+
+          <!-- Community Engagement Partners -->
+          <div style="background:#F0F2FA; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.18);">
+            <span class="badge badge-blue" style="margin-bottom:12px;">Convener Network</span>
+            <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Community Engagement Partners</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:14px;">
+              We are grateful to all our community partners, past and present, including:
+            </p>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.95rem; color:var(--text-body); line-height:1.75; margin:0;">
+              <li>Seattle World School</li>
+              <li>Asian Counseling and Referral Service</li>
+              <li>El Centro de la Raza</li>
+              <li>Coyote Central</li>
+              <li>Horn of Africa Services</li>
+              <li>International Community Health Services</li>
+              <li>Jack Straw Cultural Center</li>
+              <li>Refugee Women’s Alliance</li>
+              <li>Seattle Parks and Recreation</li>
+              <li>Soccer Without Borders</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY & INTAKE SECTION (HOLDS MAIN ACTION BUTTON TO ENROLL/CONTACT) -->
+    <section class="section-eligibility" id="eligibility" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w" style="max-width:880px; margin:0 auto;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Simple & Barrier-Free</span>
+          <h2>Program Eligibility Guidelines</h2>
+          <p class="lead" style="text-align:center; margin:0 auto;">All Kandelia programs are 100% free of charge. We warmly welcome immigrants, refugees, asylees, and first-generation families.</p>
+        </div>
+
+        <div class="eligibility-card" style="background:#FFFFFF; border-radius:24px; padding:36px 40px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 6px 20px rgba(30,34,170,0.04);">
+          <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:14px;">You are eligible for our programs if:</h3>
+          <ul style="list-style-type:disc; padding-left:24px; margin-bottom:28px; font-size:1.02rem; color:var(--text-body); line-height:1.7;">
+            <li>You or a family member are an immigrant, refugee, asylee, or humanitarian parolee residing in King County.</li>
+            <li>For youth programs: You are between the ages of 14 and 21 and enrolled in a King County middle or high school.</li>
+            <li>For adult workshops: You are a parent, caregiver, or adult seeking English language or digital literacy skills.</li>
+            <li>All languages, countries of origin, and immigration documentation statuses are embraced without barrier or disclosure requirements.</li>
+          </ul>
+
+          <div class="eligibility-cta-box" style="background:#F0F2FA; border-radius:18px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+            <div>
+              <strong style="color:var(--navy); font-size:1.1rem; display:block; margin-bottom:4px;">Ready to enroll or have questions?</strong>
+              <span style="font-size:0.95rem; color:var(--text-muted);">Call our intake line at <strong>206-760-1573</strong> or connect with an advocate directly.</span>
+            </div>
+            <!-- Main Action Button to Enroll / Contact -->
+            <button type="button" class="btn btn-primary btn-lg open-intake-modal" style="font-weight:700;">
+              Enroll or Contact Advocate →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+help_html += get_footer()
+
+with open('get-help.html', 'w', encoding='utf-8') as f:
+    f.write(help_html)
+print("get-help.html written successfully!")
+
+
+# ==============================================================================
+# 4. GENERATE ways-to-give.html (EXACTLY THREE CARDS: GIVE, VOLUNTEER, PARTNER WITH UPDATED LINKS)
+# ==============================================================================
+print("Generating ways-to-give.html...")
+ways_html = get_head("Ways to Give | Kandelia", "Explore flexible pathways to support Kandelia: direct giving, volunteering, and institutional partnerships.")
+ways_html += get_header("ways-to-give")
+ways_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="overview">
+      <div class="w inner-hero-content">
+        <span class="badge badge-green">Impact & Generosity</span>
+        <h1 class="inner-hero-title">Ways to Give to Kandelia</h1>
+        <p class="inner-hero-lead">
+          Your partnership ensures immigrant and refugee youth stay on track to graduate, while equipping newcomer parents with the tools to build economic resilience.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXACTLY THREE CARDS: GIVE, VOLUNTEER, PARTNER (WITH UPDATED CLIENT LINKS) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Meaningful Partnership</span>
+          <h2>Three Meaningful Ways to Support Our Mission</h2>
+          <p class="lead">Choose the pathway that fits your passion and fuels lasting community transformation across Seattle.</p>
+        </div>
+
+        <div class="ways-3card-grid">
+          <!-- Card 1: Give -->
+          <div class="way-3card" id="give">
+            <img src="assets/image_4.jpeg" alt="Kandelia family gathering in a collaborative workshop" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <span class="badge badge-teal" style="width:fit-content; margin-bottom:8px;">Financial & Fund Support</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Give to Kandelia</h3>
+              <p>
+                Your tax-deductible contributions directly fund high school tutoring, adult digital workshops, and emergency family relief funds. Choose from flexible one-time, monthly, or fund-designated gifts. You can also mail checks to <strong>PO Box 28058, Seattle, WA 98118</strong>, or email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> for other donation options.
+              </p>
+              <div style="margin-top:auto;">
+                <a href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener noreferrer" class="btn btn-coral">
+                  Donate Online Now →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Volunteer (Google Form Link as requested) -->
+          <div class="way-3card" id="volunteer">
+            <img src="assets/image_3.jpeg" alt="Kandelia high school students smiling with tutors" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <span class="badge badge-sage" style="width:fit-content; margin-bottom:8px;">Mentorship & Tutoring</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Volunteer With Us</h3>
+              <p>
+                Share your skills, professional experience, and cultural empathy. Volunteer as an after-school tutor, career mentor, digital literacy coach, or event volunteer for our May 2027 50th Anniversary Gala.
+              </p>
+              <div style="margin-top:auto;">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXxISZyibWTeAGMH7MU5rUYerKFk0--B1PB0rmNZNR4c20HQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Sign Up to Volunteer →
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Partner (Email to Info@kandelia.org as requested) -->
+          <div class="way-3card" id="partner">
+            <img src="assets/image_9.jpeg" alt="Community and corporate partners collaborating at Kandelia" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <span class="badge badge-blue" style="width:fit-content; margin-bottom:8px;">Institutional Alliances</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Partner With Us</h3>
+              <p>
+                School districts, corporate employers, and regional foundations partner with Kandelia through institutional grants, corporate matching gifts, community sponsorships, and paid youth internship placements. Reach our team directly at <a href="mailto:Info@kandelia.org" style="color:var(--teal-dark); font-weight:700; text-decoration:underline;">Info@kandelia.org</a>.
+              </p>
+              <div style="margin-top:auto;">
+                <a href="mailto:Info@kandelia.org" class="btn btn-outline open-partner-modal" style="width:100%; text-align:center; display:flex; justify-content:center; align-items:center;" aria-label="Open partnership contact information">
+                  Partner With Us →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:48px;">
+          <a class="btn btn-primary btn-lg" href="/giving">View Donation Tiers&nbsp;→</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR SPONSORS (COMMUNITY BACKING — MOVED BELOW VIEW DONATION TIERS) -->
+    <section class="section-sponsors" id="sponsors" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Community Backing</span>
+          <h2>Our Sponsors &amp; Institutional Supporters</h2>
+          <p class="lead">We are deeply grateful to the foundations, public agencies, and corporate partners who sponsor Roots &amp; Routes and our Celebration of Cultures Gala.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+          <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">Roots &amp; Routes Event Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0;">
+              <li>Arcora Foundation</li>
+              <li>Fred Hutch</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>Puget Sound Energy</li>
+              <li>Seattle Credit Union</li>
+            </ul>
+          </div>
+
+          <div style="background:#F0F2FA; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.18);">
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">A Celebration of Cultures Gala Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.75; margin:0; columns:2; column-gap:20px;">
+              <li>Seattle Education Association (SEA)</li>
+              <li>The Vida Agency</li>
+              <li>Fred Hutch</li>
+              <li>King County Metro</li>
+              <li>Southeast Seattle Education Coalition (SESEC)</li>
+              <li>United Way of King County</li>
+              <li>Arcora Foundation</li>
+              <li>Stritmatter Kessler Koehler Moore</li>
+              <li>Sheng-Yen Lu Foundation</li>
+              <li>NextDeavor</li>
+              <li>Harper Consulting Group</li>
+              <li>Makari Consulting</li>
+              <li>Umpqua Bank</li>
+              <li>WA State Commission on Asian Pacific American Affairs (CAPAA)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+ways_html += get_support_banner()
+ways_html += '''
+  </main>
+'''
+ways_html += get_footer()
+
+with open('ways-to-give.html', 'w', encoding='utf-8') as f:
+    f.write(ways_html)
+print("ways-to-give.html written successfully!")
+
+
+# ==============================================================================
+# 5. GENERATE stories.html (AUTHENTIC STORIES + MOVING TESTIMONIALS CAROUSEL)
+# ==============================================================================
+print("Generating stories.html...")
+stories_html = get_head("Stories & Impact | Kandelia", "Read authentic immigrant and refugee stories, client testimonials, and 2026 impact outcomes from Kandelia in Seattle.")
+stories_html += get_header("stories")
+stories_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="overview">
+      <div class="w inner-hero-content">
+        <span class="badge badge-teal">Voices of Resilience</span>
+        <h1 class="inner-hero-title">Stories & Community Impact</h1>
+        <p class="inner-hero-lead">
+          Behind every metric is an extraordinary individual journey. Meet the students, caregivers, and community mentors flourishing through Kandelia's programs.
+        </p>
+      </div>
+    </section>
+
+    <!-- AUTHENTIC IMMIGRANT STORIES (MATCHING KANDELIA.ORG ROOTS & ROUTES) -->
+    <section style="padding:80px 0; background-color:#FFFFFF;" id="stories-grid-container">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Participant Journeys • Roots & Routes</span>
+          <h2>Roots & Routes Stories</h2>
+          <p class="lead">Click on any story card to read the full first-person narrative directly on this page.</p>
+        </div>
+
+        <div class="story-square-grid">
+'''
+
+for idx, story in enumerate(site_data.STORIES):
+    stories_html += f'''          <!-- Story: {story['title']} -->
+          <div class="story-square-card open-story-reader"
+               role="button" tabindex="0"
+               aria-label="Read full story: {story['title']}"
+               data-title="{story['title']}"
+               data-subtitle="{story['subtitle']}"
+               data-image="{story['image']}"
+               data-quote="{story['quote']}"
+               data-story-html="{html.escape(story['full_text'])}">
+            <div class="story-square-img-wrap">
+              <img src="{story['image']}" alt="{story['title']}" class="story-img-square" loading="lazy">
+            </div>
+            <div class="story-square-body">
+              <span class="badge badge-coral" style="width:fit-content; margin-bottom:6px;">Roots & Routes</span>
+              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:8px;">{story['title']}</h3>
+              <p style="font-style:italic; margin-bottom:8px; color:var(--coral); font-weight:600;">"{story['quote']}"</p>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.98rem;">{story['short']}</p>
+              <div style="display:flex; justify-content:flex-start; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid #F0F2FA;">
+                <button class="card-link-btn" type="button" style="background:none; border:none; padding:0; cursor:pointer; font-weight:700; color:var(--navy); font-size:1rem; display:inline-flex; align-items:center; gap:6px;">
+                  Read Full Story <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </div>\n'''
+
+stories_html += f'''        </div>
+
+        <div style="text-align:center; margin-top:48px; background:#F0FAF9; border-radius:20px; padding:36px 24px; border:1px solid rgba(42,210,201,0.3); max-width:840px; margin-left:auto; margin-right:auto;">
+          <h3 style="font-size:1.4rem; color:var(--navy); margin-bottom:10px;">Empowering Every Journey</h3>
+          <p style="font-size:1.05rem; color:var(--text-body); max-width:640px; margin:0 auto 20px; line-height:1.6;">
+            These authentic stories reflect the resilience and determination of our participants. Partner with Kandelia to ensure every newly arrived immigrant and refugee has the tools, education, and community to flourish.
+          </p>
+          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/giving">Donate to Support Stories →</a>
+            <a class="btn btn-outline" href="/get-help">Request Community Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {get_testimonial_carousel_html("testimonials-carousel")}
+
+    <!-- 2026 ANNUAL REPORT -->
+    <section class="section-report" id="metrics" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Measurable Impact</span>
+          <h2>2026 Community Impact Report</h2>
+          <p class="lead" style="text-align:center; margin:0 auto;">Transparent outcomes from our student graduation cohorts, emergency family fund, and adult digital literacy classes.</p>
+        </div>
+
+        <div class="pinned-report-card">
+          <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
+            <div>
+              <span class="badge" style="margin-bottom:12px; border:none; background:rgba(255,255,255,0.2); color:#FFFFFF; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; display:inline-block;">Annual Report</span>
+              <div style="font-size:1.6rem; font-weight:700; line-height:1.2; color:#FFFFFF; margin-top:8px;">2026 Impact Report</div>
+            </div>
+            <div>
+              <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia Logo" style="height:32px; width:auto; opacity:0.95; display:block;">
+            </div>
+          </div>
+
+          <div class="report-details-body">
+            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Featured Publication</span>
+            <h3>Deep Roots, Lasting Flourish</h3>
+            <p>Explore our comprehensive evaluation of student graduation rates, family economic mobility, and direct assistance distribution across King County.</p>
+            <ul class="report-datapoints">
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>570+ Newcomers</strong> guided through academic and civic pathways</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>95% Graduation Rate</strong> among cohort high school seniors</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>$240,000+ Distributed</strong> in direct emergency family relief & rental aid</li>
+              <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>1,200+ Hours</strong> of bilingual adult digital literacy training delivered</li>
+            </ul>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary open-impact-report-modal">Read 2026 Impact Report&nbsp;→</button>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request PDF Copy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+stories_html += get_support_banner()
+stories_html += '''
+  </main>
+'''
+stories_html += get_footer()
+
+with open('stories.html', 'w', encoding='utf-8') as f:
+    f.write(stories_html)
+print("stories.html written successfully!")
+
+
+# ==============================================================================
+# 6. GENERATE giving.html (GIVING TIERS, MONTHLY DONOR, MOVING TESTIMONIALS CAROUSEL, NO SUPPORT BANNER)
+# ==============================================================================
+print("Generating giving.html...")
+giving_html = get_head("Giving & Impact Tiers | Kandelia", "Support Kandelia's immigrant and refugee programs with transparent giving tiers, monthly donor membership, and vehicle donations.")
+giving_html += get_header("giving")
+giving_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- GIVING HERO -->
+    <section class="giving-hero" id="hero">
+      <div class="w giving-hero-content">
+        <span class="badge badge-teal">Transparent Community Investment</span>
+        <h1 class="giving-hero-title">
+          Fueling Brighter Futures for Newcomer Families
+        </h1>
+        <p class="giving-hero-lead">
+          Every contribution directly equips newly arrived immigrant and refugee youth and families with the mentorship, language access, and emergency relief they need to thrive.
+        </p>
+
+        <div class="giving-trust-pills">
+          <div class="giving-trust-pill">{ICON_CHECK} 501(c)(3) Tax Deductible</div>
+          <div class="giving-trust-pill">{ICON_CHECK} 100% Program Allocation</div>
+          <div class="giving-trust-pill">{ICON_CHECK} Secure Kindful Gateway</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THREE GIVING CARDS + SINGLE PROMINENT CENTERED GIVE BUTTON -->
+    <section class="section-impact-tiers" id="tiers" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 20px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Direct Community Outcomes</span>
+          <h2>Featured Giving Tiers</h2>
+          <p class="lead">See exactly how your gift translates into tangible resources for immigrant and refugee students and families.</p>
+        </div>
+
+        <div class="giving-tiers-3grid">
+          <!-- Card 1: $50 -->
+          <div class="tier-card-clean">
+            <span class="badge badge-sage" style="width:fit-content;">Newcomer Essentials</span>
+            <div class="tier-amount">$50</div>
+            <div class="tier-title">Student Starter Pack</div>
+            <p class="tier-outcome">
+              Provides essential school supplies, bilingual orientation folders, and public transit passes for a newly arrived high school student entering King County public schools.
+            </p>
+          </div>
+
+          <!-- Card 2: $100 -->
+          <div class="tier-card-clean" style="border-color:var(--teal); box-shadow:0 8px 24px rgba(42,210,201,0.12);">
+            <span class="badge badge-teal" style="width:fit-content;">Academic Mentorship</span>
+            <div class="tier-amount" style="color:var(--teal-dark);">$100</div>
+            <div class="tier-title">1-on-1 Tutoring & ELL Guidance</div>
+            <p class="tier-outcome">
+              Funds 4 hours of dedicated after-school tutoring, English language navigation, and college application mentoring for an immigrant or refugee student.
+            </p>
+          </div>
+
+          <!-- Card 3: $250 -->
+          <div class="tier-card-clean">
+            <span class="badge badge-blue" style="width:fit-content;">Family Stability</span>
+            <div class="tier-amount">$250</div>
+            <div class="tier-title">Family Digital Access & Navigation</div>
+            <p class="tier-outcome">
+              Funds one full month of adult digital literacy training, family computer lab access, and direct support navigating school district portals and housing benefits.
+            </p>
+          </div>
+        </div>
+
+        <!-- SINGLE PROMINENT CENTERED GIVE BUTTON -->
+        <div class="single-give-cta-wrap">
+          <a class="btn btn-coral btn-lg" style="padding:16px 48px; font-size:1.15rem; font-weight:700; border-radius:var(--radius-pill); box-shadow:0 8px 24px rgba(244,54,76,0.35);" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
+            Give to Kandelia →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MONTHLY DONOR! HIGHLIGHT SECTION -->
+    <section class="section-monthly-donor" id="monthly-donor">
+      <div class="w">
+        <div class="monthly-donor-card">
+          <div class="monthly-donor-content">
+            <span class="badge badge-coral" style="margin-bottom:8px;">Flourishing Circle</span>
+            <h3>Monthly Donor!</h3>
+            <p>
+              Join our community of monthly donors. Steady, predictable gifts help Kandelia plan ahead and keep English classes, mentorship, and career exploration going year-round for newly arrived youth and families.
+            </p>
+          </div>
+          <div class="monthly-donor-action">
+            <a class="btn btn-primary btn-lg" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
+              Become a Monthly Donor →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE MEANINGFUL WAYS TO SUPPORT KANDELIA (REMOVED MONTHLY GIVING AS REQUESTED) -->
+    <section class="section-ways-to-give" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-green" style="margin-bottom:12px;">Diverse Giving Options</span>
+          <h2>More Meaningful Ways to Support Kandelia</h2>
+          <p class="lead">From workplace matching gifts to vehicle donations, there are many flexible pathways to advance refugee and immigrant equity.</p>
+        </div>
+
+        <div class="giving-options-grid">
+          <!-- Option 1: Employer Gift Matching -->
+          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 4px 14px rgba(30,34,170,0.04); display:flex; flex-direction:column;">
+            <div class="way-icon-bubble" style="background:#F4FBE8; color:#2A6615; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
+              {ICON_GIFT}
+            </div>
+            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Employer Matching Gifts</h3>
+            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
+              Double or triple your impact! Major employers (Microsoft, Boeing, Starbucks, Google) match charitable gifts 1:1. Request a match through your company portal.
+            </p>
+            <div style="margin-top:auto;">
+              <a href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Check Match →</a>
+            </div>
+          </div>
+
+          <!-- Option 2: DAFs & Stock -->
+          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 4px 14px rgba(30,34,170,0.04); display:flex; flex-direction:column;">
+            <div class="way-icon-bubble" style="background:#E6FAF9; color:#14857F; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
+              {ICON_BANK}
+            </div>
+            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Donor-Advised Funds (DAF)</h3>
+            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
+              Recommend a grant from your DAF or make direct wire transfers to receive optimal tax benefits while uplifting our communities.
+            </p>
+            <div style="margin-top:auto;">
+              <button type="button" class="btn btn-outline btn-sm open-daf-modal">Give via DAF / Wire →</button>
+            </div>
+          </div>
+
+          <!-- Option 3: Dedicated Vehicle Donation Card -->
+          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:2px solid rgba(42,210,201,0.40); box-shadow:0 8px 20px rgba(42,210,201,0.08); display:flex; flex-direction:column;">
+            <div class="way-icon-bubble" style="background:#ECEEFF; color:var(--teal); width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
+              {ICON_CAR}
+            </div>
+            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Vehicle Donation Program</h3>
+            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
+              The proceeds from your vehicle will directly benefit Kandelia's programs. Both Kandelia and CARS are 501(c)(3) nonprofit organizations, and donations through this program are tax deductible. Click the link below to fuel brighter futures!
+            </p>
+            <div style="margin-top:auto;">
+              <a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">
+                CARS Donation →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVING TESTIMONIALS CAROUSEL (ALSO ON GIVING PAGE AS REQUESTED) -->
+    {get_testimonial_carousel_html("giving-testimonials-carousel")}
+
+    <!-- DONATION & STEWARDSHIP FAQ ACCORDION (NO INTERNAL NOTES) -->
+    <section class="section-donation-faq" id="faq" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Frequently Asked Questions</span>
+          <h2>Donation & Stewardship FAQ</h2>
+          <p class="lead">We believe in complete financial transparency, responsible stewardship, and making giving seamless and secure.</p>
+        </div>
+
+        <div class="faq-wrapper" style="max-width:820px; margin:0 auto;">
+          <!-- FAQ 1 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is my donation tax-deductible?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes, absolutely. Kandelia is a registered 501(c)(3) tax-exempt non-profit organization recognized by the IRS. Contributions are fully tax-deductible to the maximum extent permitted by federal and state law. Immediately after your transaction completes through our Kindful gateway, you will receive an official digital tax receipt for your records.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How are my donation dollars allocated?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Over 85% of every dollar goes directly into youth academic mentorship, adult digital literacy workshops, bilingual staff compensation, and direct emergency family relief funds across King County.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Can I set up a recurring monthly donation?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Yes! When donating on our Kindful portal, simply select "Monthly" instead of "One-time". Recurring donations can be modified, paused, or cancelled at any time directly through your donor dashboard.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What payment methods are accepted?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Our secure Kindful checkout accepts all major credit and debit cards (Visa, MasterCard, American Express, Discover), direct ACH bank transfers, Apple Pay, and Google Pay. We also welcome physical checks mailed to our Seattle office.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How does employer matching work?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Thousands of companies match charitable donations dollar-for-dollar. After donating, search for "Kandelia" in your employer's CSR portal (e.g., Benevity, CyberGrants, YourCause) and submit your receipt. Email info@kandelia.org if you need assistance.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How does vehicle donation with CARS work?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Donating your vehicle is quick and convenient. Visit our official CARS portal at careasy.org/kandelia or call their toll-free assistance line. CARS arranges complimentary vehicle pickup, completes the sale, delivers tax documentation, and passes the net proceeds directly to Kandelia.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 7 -->
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>How can I give by check or offline pledge?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>PO Box 28058, Seattle, WA 98118</strong> (or visit our Columbia City office at <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong> — from I-5S or I-5N take exit 163A Columbian Way down to Rainier, turn right onto Rainier, go two blocks and turn left onto Edmunds Street, one unit left of Empire Espresso). For other donation options, please email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+giving_html += get_footer()
+
+with open('giving.html', 'w', encoding='utf-8') as f:
+    f.write(giving_html)
+print("giving.html written successfully!")
+
+
+# ==============================================================================
+# 7. GENERATE careers.html (DEDICATED CAREERS PAGE WITH CULTURE, BENEFITS, OPEN ROLES & AYAB)
+# ==============================================================================
+print("Generating careers.html...")
+careers_html = get_head("Careers & Opportunities | Kandelia", "Explore staff, board, contracted, and youth leadership opportunities at Kandelia in Seattle. Help remove barriers for immigrant and refugee communities.")
+careers_html += get_header("careers")
+careers_html += f'''
+  <main id="main-content">
+    {SVG_HEART_CLIP}
+
+    <!-- PAGE HERO -->
+    <section class="inner-hero" id="overview">
+      <div class="w inner-hero-content">
+        <span class="badge badge-teal">Join Our Team • Flourish Together</span>
+        <h1 class="inner-hero-title">Careers at Kandelia</h1>
+        <p class="inner-hero-lead">
+          Do you want to help break down barriers so that immigrant and refugee communities can thrive? Build a purposeful career advancing holistic education, systemic navigation, and cultural belonging across Seattle and King County.
+        </p>
+        <div style="display:flex; gap:14px; justify-content:center; margin-top:24px; flex-wrap:wrap;">
+          <a href="#open-positions" class="btn btn-primary btn-lg">View Open Positions ↓</a>
+          <a href="#culture" class="btn btn-outline btn-lg">Why Work With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CULTURE, MISSION & BENEFITS -->
+    <section id="culture" style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Workplace Culture & Wellness</span>
+          <h2>Why Work at Kandelia</h2>
+          <p class="lead">
+            We are an immigrant-led, multicultural organization dedicated to equity, heart, and mutual respect. We invest deeply in our team members with competitive compensation, robust wellness benefits, and meaningful opportunities for growth.
+          </p>
+        </div>
+
+        <div class="careers-benefits-grid">
+          <!-- Benefit 1 -->
+          <div style="background:#F0FAF9; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.25);">
+            <div style="width:48px; height:48px; border-radius:12px; background:#14857F; color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Comprehensive Healthcare</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              100% employer-covered options for comprehensive medical, dental, and vision insurance for full-time staff, with generous dependent support.
+            </p>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div style="background:#FEECEE; border-radius:20px; padding:32px; border:1px solid rgba(244,54,76,0.22);">
+            <div style="width:48px; height:48px; border-radius:12px; background:var(--coral); color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:var(--coral); margin-bottom:10px;">Generous Paid Time Off</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              15+ paid vacation days, 12 recognized holidays, personal wellness days, and an annual paid winter break closure so our team can rest and recharge.
+            </p>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div style="background:#ECEEFF; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.20);">
+            <div style="width:48px; height:48px; border-radius:12px; background:var(--navy); color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">401(k) Retirement Match</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              Retirement plan with organizational matching contributions to empower long-term financial security and retirement readiness for our employees.
+            </p>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div style="background:#F4FBE8; border-radius:20px; padding:32px; border:1px solid rgba(151,215,0,0.25);">
+            <div style="width:48px; height:48px; border-radius:12px; background:#2A6615; color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:#2A6615; margin-bottom:10px;">Culturally Affirming Space</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              Over 22 languages spoken across our team. We celebrate lived immigrant experience, community wisdom, and cultural heritage as true professional assets.
+            </p>
+          </div>
+
+          <!-- Benefit 5 -->
+          <div style="background:#F0FAF9; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.25);">
+            <div style="width:48px; height:48px; border-radius:12px; background:#14857F; color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:10px;">Professional Growth</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              Annual professional development budgets, leadership coaching, conference sponsorships, and clear internal career progression pathways.
+            </p>
+          </div>
+
+          <!-- Benefit 6 -->
+          <div style="background:#FEECEE; border-radius:20px; padding:32px; border:1px solid rgba(244,54,76,0.22);">
+            <div style="width:48px; height:48px; border-radius:12px; background:var(--coral); color:#fff; display:grid; place-items:center; margin-bottom:18px;">
+              <svg style="width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2;" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            </div>
+            <h3 style="font-size:1.25rem; color:var(--coral); margin-bottom:10px;">Flexible & Hybrid Scheduling</h3>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin:0;">
+              Hybrid scheduling, supportive remote-work allowances, and fully subsidized regional transit (ORCA) passes for sustainable commuting.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mission Quote Callout -->
+        <div style="background:linear-gradient(135deg, #1E22AA 0%, #12263A 100%); border-radius:24px; padding:44px 36px; color:#FFFFFF; text-align:center; max-width:880px; margin:0 auto; box-shadow:0 12px 36px rgba(30,34,170,0.18);">
+          <blockquote style="font-size:clamp(1.2rem, 2vw, 1.55rem); line-height:1.5; font-style:italic; margin:0 0 16px; border:none; padding:0; color:#FFFFFF;">
+            "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
+          </blockquote>
+          <span style="font-size:0.95rem; opacity:0.85; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">Kandelia Mission Statement</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN POSITIONS (4 DISTINCT GROUPS) -->
+    <section id="open-positions" style="padding:80px 0; background-color:#F0F2FA; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">Explore Opportunities</span>
+          <h2>Open Positions & Leadership Roles</h2>
+          <p class="lead">
+            Join our mission across four distinct engagement pathways: full-time staff, volunteer board governance, specialized consultants, and youth leadership fellowships.
+          </p>
+        </div>
+
+        <div style="max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:48px;">
+          <!-- Group 1: Staff Positions -->
+          <div class="careers-group">
+            <div class="careers-group-header" style="margin-bottom:20px; padding-bottom:14px; border-bottom:3px solid var(--teal); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="badge badge-teal" style="font-weight:700; font-size:0.88rem;">Group 1</span>
+                <h3 style="font-size:1.5rem; color:var(--navy); margin:0;">Staff</h3>
+              </div>
+              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">0 Open Positions</span>
+            </div>
+            <div class="careers-empty-state" style="background:#FFFFFF; border-radius:16px; padding:24px 28px; border:1px dashed rgba(30,34,170,0.18);">
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin:0;">There are currently no openings in this department. Please check back later.</p>
+            </div>
+          </div>
+
+          <!-- Group 2: Board Positions -->
+          <div class="careers-group">
+            <div class="careers-group-header" style="margin-bottom:20px; padding-bottom:14px; border-bottom:3px solid #2A6615; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="badge badge-green" style="font-weight:700; font-size:0.88rem;">Group 2</span>
+                <h3 style="font-size:1.5rem; color:var(--navy); margin:0;">Board</h3>
+              </div>
+              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">Accepting Applications</span>
+            </div>
+            <div class="job-card" style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(42,102,21,0.22); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <span class="badge badge-sage">Board Governance</span>
+                <span class="badge">At-Large Positions</span>
+                <span class="badge badge-blue">Seattle / King County</span>
+              </div>
+              <h4 style="font-size:1.35rem; color:var(--navy); margin-bottom:14px; font-weight:700;">Open board positions:</h4>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.7; margin-bottom:14px;">
+                Kandelia is seeking applicants for at-large positions on our Board of Directors. We are at a point of transition and growth and are looking for individuals who are committed to serving immigrant and refugee communities, and who are aligned with our organizational values.
+              </p>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.7; margin-bottom:0;">
+                <a href="assets/2026-10-Kandelia-Board-Job-Description.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here</a> to learn more, and reach out to <a href="mailto:hr@kandelia.org" style="color:var(--navy); font-weight:600; text-decoration:underline;">hr@kandelia.org</a> with any questions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Group 3: Contracted Opportunities -->
+          <div class="careers-group">
+            <div class="careers-group-header" style="margin-bottom:20px; padding-bottom:14px; border-bottom:3px solid var(--navy); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="badge badge-blue" style="font-weight:700; font-size:0.88rem;">Group 3</span>
+                <h3 style="font-size:1.5rem; color:var(--navy); margin:0;">Contracted</h3>
+              </div>
+              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">0 Open Positions</span>
+            </div>
+            <div class="careers-empty-state" style="background:#FFFFFF; border-radius:16px; padding:24px 28px; border:1px dashed rgba(30,34,170,0.18);">
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.65; margin:0;">There are currently no openings in this department. Please check back later.</p>
+            </div>
+          </div>
+
+          <!-- Group 4: Youth Leadership & AYAB -->
+          <div class="careers-group">
+            <div class="careers-group-header" style="margin-bottom:20px; padding-bottom:14px; border-bottom:3px solid var(--coral); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="badge badge-coral" style="font-weight:700; font-size:0.88rem;">Group 4</span>
+                <h3 style="font-size:1.5rem; color:var(--navy); margin:0;">Youth leadership</h3>
+              </div>
+              <span style="font-size:0.92rem; color:var(--text-muted); font-weight:600;">Now Accepting Members</span>
+            </div>
+            <div class="job-card" style="display:flex; flex-direction:column; background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(254,48,68,0.22); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+                <span class="badge badge-coral">Youth Leadership</span>
+                <span class="badge">$400 Stipend</span>
+                <span class="badge badge-blue">Oct 2026 – Apr 2027</span>
+              </div>
+              <h4 style="font-size:1.35rem; color:var(--navy); margin-bottom:14px; font-weight:700;">Kandelia Alumni Youth Advisory Board — Now Accepting Members</h4>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.7; margin-bottom:14px;">
+                Kandelia is launching its first-ever Alumni Youth Advisory Board, a small group of young adults who attended Seattle Public Schools as Multilingual Learners after 2020.
+              </p>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.7; margin-bottom:14px;">
+                Advisory Board members will meet once a month from October 2026 through April 2027 (no meeting in December) and are expected to attend six meetings. Members will receive $400 stipend for their participation.
+              </p>
+              <p style="font-size:1rem; color:var(--text-body); line-height:1.7; margin-bottom:18px;">
+                This is a chance to share your experience and perspective, and to help shape the programs and partnerships that support immigrant and refugee students today.
+              </p>
+              <a href="assets/Kandelia-Alumni-Youth-Advisory-Board-Posting.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; font-size:1rem; text-decoration:underline;">Click here to learn more!</a>
+            </div>
+          </div>
+        </div>
+'''
+
+careers_html += f'''      </div>
+    </section>
+
+    <!-- ALUMNI YOUTH ADVISORY BOARD (AYAB) FEATURED SPOTLIGHT -->
+    <section style="padding:80px 0; background-color:#FFFFFF;">
+      <div class="w" style="max-width:960px; margin:0 auto;">
+        <div style="background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border:2px solid var(--teal); border-radius:24px; padding:44px 36px; box-shadow:0 10px 30px rgba(42,210,201,0.12);">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+            <span class="badge badge-teal" style="font-size:0.85rem; text-transform:uppercase; font-weight:700;">Featured Leadership Initiative</span>
+            <span class="badge badge-coral">$400 Stipend</span>
+          </div>
+          <h3 style="font-size:1.75rem; color:var(--navy); margin-bottom:12px; font-weight:700;">
+            Kandelia Alumni Youth Advisory Board (AYAB) — Now Accepting Members
+          </h3>
+          <p style="font-size:1.05rem; color:var(--text-body); line-height:1.7; margin-bottom:18px;">
+            Kandelia is launching its first-ever Alumni Youth Advisory Board, bringing together a dedicated cohort of young adults who attended Seattle Public Schools as Multilingual Learners after 2020. This is a powerful opportunity to share your lived experience, voice your community perspectives, and directly shape the programs and systemic partnerships that support newcomer youth today.
+          </p>
+          <div style="background:#FFFFFF; border-radius:14px; padding:18px 22px; border:1px solid rgba(42,210,201,0.3); margin-bottom:24px;">
+            <p style="margin:0; font-size:0.95rem; color:var(--navy); font-weight:600;">
+              🗓️ <strong>Cohort Schedule:</strong> Advisory Board members meet once a month from October through April (6 total sessions; no meeting in December).
+            </p>
+          </div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center;">
+            <a href="assets/Kandelia-Alumni-Youth-Advisory-Board-Posting.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              Express Interest in AYAB&nbsp;→
+            </a>
+            <span style="font-size:0.92rem; color:var(--text-muted);">Questions? Reach out to <a href="mailto:info@kandelia.org" style="color:var(--teal-dark); font-weight:700; text-decoration:underline;">info@kandelia.org</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTEER SECTION -->
+    <section id="volunteer" style="padding:80px 0; background-color:#F0F2FA; border-top:1px solid #E5E7EB;">
+      <div class="w" style="max-width:960px; margin:0 auto; text-align:center;">
+        <span class="badge badge-green" style="margin-bottom:12px;">Give Your Time</span>
+        <h2 style="font-size:2rem; color:var(--navy); margin-bottom:16px;">Interested in Volunteering?</h2>
+        <p style="font-size:1.1rem; color:var(--text-body); line-height:1.7; max-width:700px; margin:0 auto 28px;">
+          Not looking for employment but eager to empower immigrant and refugee communities? Volunteer as an after-school tutor, career mentor, digital literacy coach, or event coordinator for our landmark 50th Anniversary Gala in May 2027.
+        </p>
+        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXxISZyibWTeAGMH7MU5rUYerKFk0--B1PB0rmNZNR4c20HQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+            Complete Volunteer Interest Form&nbsp;→
+          </a>
+          <a href="/ways-to-give" class="btn btn-outline btn-lg">
+            Explore All Ways to Give
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HR & GENERAL JOB INQUIRIES CONTAINER -->
+    <section id="hr-contact" style="padding:64px 0; background-color:#FFFFFF; border-top:1px solid #E5E7EB;">
+      <div class="w" style="max-width:960px; margin:0 auto;">
+        <div class="hr-contact-card" style="background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border:2px solid rgba(30,34,170,0.18); border-radius:24px; padding:40px 36px; text-align:center; box-shadow:0 8px 24px rgba(30,34,170,0.06);">
+          <span class="badge badge-blue" style="margin-bottom:14px;">Human Resources • General Applications</span>
+          <h2 style="font-size:1.85rem; color:var(--navy); margin-bottom:12px;">Interested in Future Job Opportunities?</h2>
+          <p style="font-size:1.06rem; color:var(--text-body); line-height:1.7; max-width:680px; margin:0 auto 24px;">
+            If you are interested in any job opportunities at Kandelia, please send your <strong>resume</strong> and <strong>cover letter</strong> directly to our Human Resources team at
+            <a href="mailto:hr@kandelia.org?subject=Job%20Opportunity%20Inquiry%20-%20Resume%20%26%20Cover%20Letter" style="color:var(--navy); font-weight:700; text-decoration:underline;">hr@kandelia.org</a>.
+          </p>
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <a href="mailto:hr@kandelia.org?subject=Job%20Opportunity%20Inquiry%20-%20Resume%20%26%20Cover%20Letter" class="btn btn-primary btn-lg">
+              Send Resume &amp; Cover Letter →
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hr@kandelia.org&su=Job%20Opportunity%20Inquiry%20-%20Resume%20%26%20Cover%20Letter" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+              Compose in Web Gmail ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+careers_html += get_support_banner()
+careers_html += '''
+  </main>
+'''
+careers_html += get_footer()
+
+with open('careers.html', 'w', encoding='utf-8') as f:
+    f.write(careers_html)
+print("careers.html written successfully!")
+
+# ==============================================================================
+# 8. IMPACT REPORT 2026 PAGE (impact-report-2026.html)
+# ==============================================================================
+print("Generating impact-report-2026.html...")
+impact_html = get_header("impact")
+impact_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:72px 0 56px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+      <div class="w text-center" style="max-width:860px; margin:0 auto;">
+        <span class="badge badge-green" style="margin-bottom:14px;">Annual Publication • 2026 Impact Report</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Deep Roots, Lasting Flourish</h1>
+        <p class="lead" style="margin:0 auto 28px;">
+          Our comprehensive evaluation of student graduation rates, family economic mobility, and direct emergency assistance distributed across King County.
+        </p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Request PDF Copy →</a>
+          <a href="/about" class="btn btn-outline">← Back to About Kandelia</a>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding:64px 0; background:#FFFFFF;">
+      <div class="w" style="max-width:1040px; margin:0 auto;">
+        <div class="milestones-4grid" style="margin-bottom:48px;">
+          <div class="milestone-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.3); border-radius:20px; padding:28px 22px; text-align:center;">
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">570+</div>
+            <div style="font-weight:700; color:var(--teal-dark); margin-bottom:6px;">Newcomers Served</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Guided through academic, language, and civic pathways.</p>
+          </div>
+          <div class="milestone-card-item" style="background:#F4FBE8; border:1px solid rgba(151,215,0,0.35); border-radius:20px; padding:28px 22px; text-align:center;">
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">95%</div>
+            <div style="font-weight:700; color:#2A6615; margin-bottom:6px;">Graduation Rate</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Among cohort high school seniors at Seattle World School.</p>
+          </div>
+          <div class="milestone-card-item" style="background:#FEECEE; border:1px solid rgba(244,54,76,0.25); border-radius:20px; padding:28px 22px; text-align:center;">
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">$240K+</div>
+            <div style="font-weight:700; color:var(--coral); margin-bottom:6px;">Direct Family Relief</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Distributed in emergency rental, food, and utility aid.</p>
+          </div>
+          <div class="milestone-card-item" style="background:#F0F2FA; border:1px solid rgba(30,34,170,0.2); border-radius:20px; padding:28px 22px; text-align:center;">
+            <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">1,200+</div>
+            <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Digital Literacy Hours</div>
+            <p style="font-size:0.92rem; color:var(--text-body); margin:0;">Delivered in bilingual workshops for parents &amp; caregivers.</p>
+          </div>
+        </div>
+
+        <div class="story-editorial-article" style="background:#FFFFFF; border:1px solid rgba(42,210,201,0.25); border-radius:24px; padding:36px 32px; box-shadow:0 6px 24px rgba(30,34,170,0.04);">
+          <h2 style="color:var(--navy); margin-bottom:16px;">Executive Summary</h2>
+          <p>Over the past year, Kandelia deepened its commitment to holistic, culturally responsive support for newly arrived immigrant and refugee families across King County. Working hand-in-hand with educators at Seattle World School, multilingual family advocates, and community partners, we removed systemic barriers so students and parents could thrive together.</p>
+          <p>Through after-school tutoring, Running Start college readiness coaching, paid youth internships, and direct emergency relief, 95% of participating seniors graduated on time—many becoming the first in their families to enter university.</p>
+          <div style="margin-top:24px; padding-top:20px; border-top:1px solid #E5E7EB; display:flex; gap:14px; flex-wrap:wrap;">
+            <a class="btn btn-coral" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Support Our 2026–2027 Programs →</a>
+            <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Request Full PDF Copy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+'''
+impact_html += get_footer()
+
+with open('impact-report-2026.html', 'w', encoding='utf-8') as f:
+    f.write(impact_html)
+print("impact-report-2026.html written successfully!")
+print("=== All 8 pages built successfully! ===")
+
+
+# ==============================================================================
+# 9. COMMUNITY RESOURCES PAGE (resources.html - PADLET BOARD)
+# ==============================================================================
+print("Generating resources.html...")
+resources_html = get_head("Community Resources | Kandelia", "Community Resources Available to All — curated multilingual support, housing, legal, and education links for immigrant and refugee families.")
+resources_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+      <div class="w text-center" style="max-width:860px; margin:0 auto;">
+        <span class="badge badge-teal" style="margin-bottom:14px;">Community Resources</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Community Resources Available to All</h1>
+        <p class="lead" style="margin:0 auto;">
+          Explore Kandelia’s curated Padlet resource board for immigrant and refugee families across Seattle and King County.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:1100px; margin:0 auto;">
+        <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1); border-radius:16px; box-sizing:border-box; overflow:hidden; position:relative; width:100%; background:#F4F4F4; box-shadow:0 6px 24px rgba(30,34,170,0.06);">
+          <iframe src="https://padlet.com/embed/3iq6u24i1bwjqwkn" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" title="Kandelia Community Resources Padlet" style="width:100%; height:640px; display:block; padding:0; margin:0;"></iframe>
+        </div>
+        <div style="text-align:center; margin-top:24px;">
+          <a href="https://padlet.com/embed/3iq6u24i1bwjqwkn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Resource Board in New Tab →</a>
+        </div>
+      </div>
+    </section>
+'''
+resources_html += get_support_banner()
+resources_html += '''
+  </main>
+'''
+resources_html += get_footer()
+
+with open('resources.html', 'w', encoding='utf-8') as f:
+    f.write(resources_html)
+print("resources.html written successfully!")
+
+
+# ==============================================================================
+# 10. CALENDAR & EVENTS PAGE (calendar.html - 2026 ROUTES & ROOTS SPONSORSHIP)
+# ==============================================================================
+print("Generating calendar.html...")
+calendar_html = get_head("Events & Calendar | Kandelia", "Upcoming Kandelia community events, Roots & Routes sponsorships, and seasonal gatherings.")
+calendar_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border-bottom:1px solid rgba(30,34,170,0.12);">
+      <div class="w text-center" style="max-width:860px; margin:0 auto;">
+        <span class="badge badge-blue" style="margin-bottom:14px;">Calendar &amp; Sponsorships</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Events &amp; Community Gatherings</h1>
+        <p class="lead" style="margin:0 auto;">
+          Connect with Kandelia at upcoming community celebrations, Roots &amp; Routes showcases, and volunteer events.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:960px; margin:0 auto; text-align:center;">
+        <div style="background:#F8FAFC; border:1px solid rgba(42,210,201,0.25); border-radius:24px; padding:32px; box-shadow:0 6px 24px rgba(30,34,170,0.05);">
+          <span class="badge badge-coral" style="margin-bottom:14px;">2026 Sponsorship Opportunity</span>
+          <h2 style="color:var(--navy); margin-bottom:20px;">Routes &amp; Roots Sponsorship</h2>
+          <img src="assets/2026-Sponsorship-for-Routes-and-Roots.png" alt="2026 Sponsorship for Routes and Roots" style="width:100%; max-width:820px; height:auto; border-radius:16px; margin:0 auto 24px; display:block; object-fit:contain;">
+          <p style="font-size:1rem; color:var(--text-body); line-height:1.7; max-width:680px; margin:0 auto 24px;">
+            Interested in sponsoring an upcoming Kandelia community event or Routes &amp; Roots gathering? Reach out to our team at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> or <a href="mailto:info@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">info@kandelia.org</a>.
+          </p>
+          <a href="/ways-to-give#sponsors" class="btn btn-outline">View Current Event Sponsors →</a>
+        </div>
+      </div>
+    </section>
+'''
+calendar_html += get_support_banner()
+calendar_html += '''
+  </main>
+'''
+calendar_html += get_footer()
+
+with open('calendar.html', 'w', encoding='utf-8') as f:
+    f.write(calendar_html)
+print("calendar.html written successfully!")
+
+
+# ==============================================================================
+# 11. PRIVACY POLICY PAGE (privacy-policy.html)
+# ==============================================================================
+print("Generating privacy-policy.html...")
+privacy_html = get_head("Privacy Policy | Kandelia", "Kandelia's Privacy Policy regarding website visitors, personal information, donor data, email communication, and cookies.")
+privacy_html += '''
+  <main id="main-content">
+    <section class="hero-inner-section" style="padding:64px 0 40px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+      <div class="w text-center" style="max-width:820px; margin:0 auto;">
+        <span class="badge badge-blue" style="margin-bottom:14px;">Legal &amp; Trust</span>
+        <h1 style="color:var(--navy); margin-bottom:12px;">Privacy Policy</h1>
+        <p class="lead" style="margin:0 auto;">
+          Your privacy is critically important to us at Kandelia.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:56px 0 72px; background:#FFFFFF;">
+      <div class="w" style="max-width:820px; margin:0 auto; font-size:1rem; color:var(--text-body); line-height:1.75;">
+        <p style="margin-bottom:24px;">
+          Your privacy is critically important to us at Kandelia. We don’t ask you for personal information unless we truly need it. We don’t share your personal information with anyone except to comply with the law, develop our products, or protect our rights. We don’t store personal information on our servers unless required for the ongoing operation of one of our programs.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Website Visitors</h2>
+        <p style="margin-bottom:16px;">
+          Kandelia collects non-personally-identifying information of the sort that web browsers and servers typically make available, such as the browser type, language preference, referring site, and the date and time of each visitor request. Kandelia’s purpose in collecting non-personally identifying information is to better understand how Kandelia’s visitors use its website. From time to time, Kandelia may release non-personally-identifying information in the aggregate, e.g., by publishing a report on trends in the usage of its website.
+        </p>
+        <p style="margin-bottom:24px;">
+          Kandelia also collects potentially personally-identifying information like Internet Protocol (IP) addresses for logged in users and for users leaving comments on articles published. Kandelia only discloses logged in user and commenter IP addresses under the same circumstances that it uses and discloses personally-identifying information as described below, except that blog commenter IP addresses are visible and disclosed to the administrators of the blog where the comment was left.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Personally-Identifying Information</h2>
+        <p style="margin-bottom:16px;">
+          Certain visitors to Kandelia’s websites choose to interact with Kandelia in ways that require Kandelia to gather personally-identifying information. The amount and type of information that Kandelia gathers depends on the nature of the interaction. For example, we ask visitors who sign up for our newsletter at Kandelia.org to provide a name and email address.
+        </p>
+        <p style="margin-bottom:24px;">
+          Those who donate to Kandelia are sometimes asked to provide additional information, including as necessary the personal and financial information required to process those transactions. In each case, Kandelia collects such information only insofar as is necessary or appropriate to fulfill the purpose of the visitor’s interaction with Kandelia. Kandelia does not disclose personally-identifying information other than as described below. And visitors can always refuse to supply personally-identifying information, with the caveat that it may prevent them from engaging in certain website-related activities.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Aggregated Statistics</h2>
+        <p style="margin-bottom:24px;">
+          Kandelia may collect statistics about the behavior of visitors to its website. For instance, Kandelia may monitor the most popular pages and articles on the Kandelia.org site or use spam screened by the Akismet service to help identify spammers. Kandelia may display this information publicly or provide it to others. However, Kandelia does not disclose personally-identifying information other than as described below.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Privacy Policy Changes</h2>
+        <p style="margin-bottom:24px;">
+          Although most changes are likely to be minor, Kandelia may change its Privacy Policy from time to time, and at Kandelia’s sole discretion. Kandelia encourages visitors to frequently check this page for any changes to its Privacy Policy.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Protection of Information</h2>
+        <p style="margin-bottom:12px;">
+          Kandelia discloses potentially personally-identifying, and personally-identifying information only to those of its employees, contractors and affiliated organizations that:
+        </p>
+        <ul style="list-style:disc; padding-left:24px; margin-bottom:16px;">
+          <li>(i) need to know that information in order to process it on Kandelia’s behalf or to provide professional services</li>
+          <li>(ii) that have agreed not to disclose it to others.</li>
+        </ul>
+        <p style="margin-bottom:24px;">
+          Other than to its employees, contractors, and affiliated organizations, as described above, Kandelia discloses potentially personally-identifying and personally-identifying information only in response to a subpoena, court order or other governmental request, or when Kandelia believes in good faith that disclosure is reasonably necessary to protect the property or rights of Kandelia, third parties or the public at large.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Email Communication</h2>
+        <p style="margin-bottom:24px;">
+          Kandelia sends a newsletter and occasional nonprofit updates that we believe will be useful to individuals that subscribe to our website or social media accounts. Users may remove themselves from this mailing list by following the link provided in every email. We will not sell, distribute or lease your personal information to third parties.
+        </p>
+
+        <h2 style="font-size:1.35rem; color:var(--navy); margin:28px 0 10px;">Cookies</h2>
+        <p style="margin-bottom:16px;">
+          A cookie is a string of information that a website stores on a visitor’s computer, and that the visitor’s browser provides to the website each time the visitor returns. Kandelia uses cookies to help Kandelia identify and track visitors, their usage of Kandelia website, and their website access preferences.
+        </p>
+        <p style="margin-bottom:0;">
+          Kandelia visitors who do not wish to have cookies placed on their computers should set their browsers to refuse cookies before using Kandelia’s websites, with the drawback that certain features of Kandelia’s websites may not function properly without the aid of cookies.
+        </p>
+      </div>
+    </section>
+  </main>
+'''
+privacy_html += get_footer()
+
+with open('privacy-policy.html', 'w', encoding='utf-8') as f:
+    f.write(privacy_html)
+print("privacy-policy.html written successfully!")
+print("=== All 11 pages built successfully! ===")

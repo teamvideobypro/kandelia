@@ -80,7 +80,6 @@ def get_header(active="home"):
 
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-nav-drawer" id="mobile-navigation-drawer" aria-label="Mobile Navigation">
-      <a href="/" class="{'active' if active=='home' else ''}">Home</a>
       <a href="/about" class="{'active' if active=='about' else ''}">About</a>
       <a href="/get-help" class="{'active' if active=='get-help' else ''}">Get Help</a>
       <a href="/ways-to-give" class="{'active' if active=='ways-to-give' else ''}">Ways to Give</a>
@@ -126,7 +125,7 @@ def get_footer():
         <div class="footer-brand">
           <!-- Plain white logo as shared by Xochilt (Google Drive: 1rX6tPUveHnbeSscp83D18zBBQDMcJrO2), unconstrained horizontal layout, transparent background -->
           <div class="footer-logo-wrap-clean">
-            <img src="assets/kandelia_logo_horizontal_no_tag_reverse.png" alt="Kandelia" width="240" height="66" style="width:100%; max-width:240px; height:auto; display:block;">
+            <img src="assets/kandelia_logo_horizontal_reverse.png" alt="Kandelia — Removing barriers to immigrant and refugee success" width="240" height="66" style="width:100%; max-width:240px; height:auto; display:block;">
           </div>
           <div class="footer-tagline">
             Removing barriers to immigrant and refugee success.
@@ -230,22 +229,23 @@ def get_footer():
 </body>
 </html>'''
 
-def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude"):
+def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude", participants_only=False):
+    items = [t for t in site_data.TESTIMONIALS if not participants_only or ("educator" not in t["role"].lower() and "partnership" not in t["category"].lower())]
     out = f'''    <!-- MOVING TESTIMONIALS CAROUSEL (Image 4 Design: Green bar, Avatar MC, Nav dots & arrows) -->
     <section class="section-testimonials" id="{carousel_id}-section" style="padding:80px 0; background-color:#F4FBE8;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-green" style="margin-bottom:12px;">Community Perspectives</span>
           <h2>{heading}</h2>
-          <p class="lead">What students, parents, school counselors, and community leaders say about Kandelia.</p>
+          <p class="lead">What students, parents, and community participants say about Kandelia.</p>
         </div>
 
         <div class="carousel-container" id="{carousel_id}" aria-label="Community Testimonials Carousel">
           <div class="carousel-track-wrapper">
 '''
-    for idx, test in enumerate(site_data.TESTIMONIALS):
+    for idx, test in enumerate(items):
         initials = "".join([part[0] for part in test['author'].split() if part[0].isalpha()])[:2]
-        out += f'''            <div class="carousel-slide {'active' if idx==0 else ''}" role="group" aria-roledescription="slide" aria-label="Testimonial {idx+1} of {len(site_data.TESTIMONIALS)}">
+        out += f'''            <div class="carousel-slide {'active' if idx==0 else ''}" role="group" aria-roledescription="slide" aria-label="Testimonial {idx+1} of {len(items)}">
               <blockquote class="testimonial-quote">
                 "{test['quote']}"
               </blockquote>
@@ -265,7 +265,7 @@ def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="
             <button class="carousel-btn carousel-btn-prev" aria-label="Previous testimonial">&#8592;</button>
             <div class="carousel-dots">
 '''
-    for idx in range(len(site_data.TESTIMONIALS)):
+    for idx in range(len(items)):
         out += f'''              <button class="carousel-dot {'active' if idx==0 else ''}" data-index="{idx}" aria-label="Go to testimonial {idx+1}"></button>\n'''
 
     out += f'''            </div>
@@ -386,13 +386,13 @@ home_html += f'''
         <div class="who-we-help-grid">
           <!-- Card 1: Youth Program -->
           <div class="who-card-equal">
-            <div class="card-icon-wrap" style="background:#F0FAF9; color:#14857F;">
-              {ICON_GRAD}
-            </div>
+            <img src="assets/image_3.jpeg" alt="Kandelia high school students smiling in a classroom" style="width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block;" loading="lazy">
             <h3>Youth Program</h3>
-            <p class="card-desc">
-              Academic tutoring, credit recovery, bilingual homework clubs, and post-secondary guidance tailored for immigrant and refugee high school students navigating American schools.
-            </p>
+            <ul class="program-feature-list" style="margin:0 0 18px; text-align:left;">
+              <li>{ICON_CHECK} 1-on-1 academic mentoring &amp; English conversation practice</li>
+              <li>{ICON_CHECK} Graduation audit &amp; college / vocational application guidance</li>
+              <li>{ICON_CHECK} Paid summer youth leadership stipends and community projects</li>
+            </ul>
             <div class="card-action">
               <a href="/get-help#high-school" class="card-link-btn">
                 Explore Youth Program {ICON_CHEVRON}
@@ -402,13 +402,13 @@ home_html += f'''
 
           <!-- Card 2: Family Program -->
           <div class="who-card-equal">
-            <div class="card-icon-wrap" style="background:#F4FBE8; color:#2A6615;">
-              {ICON_USERS}
-            </div>
+            <img src="assets/image_4.jpeg" alt="Kandelia family gathering in a collaborative workshop" style="width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block;" loading="lazy">
             <h3>Family Program</h3>
-            <p class="card-desc">
-              Bilingual computer labs, internet safety, school district portal orientation, and direct housing & utility navigation empowering adult family members and caregivers.
-            </p>
+            <ul class="program-feature-list" style="margin:0 0 18px; text-align:left;">
+              <li>{ICON_CHECK} Multilingual adult ESL cohorts and computer workshops</li>
+              <li>{ICON_CHECK} School district portal orientation and healthcare navigation</li>
+              <li>{ICON_CHECK} Direct emergency family rental assistance and utility stabilization</li>
+            </ul>
             <div class="card-action">
               <a href="/get-help#family" class="card-link-btn">
                 Explore Family Program {ICON_CHEVRON}
@@ -418,13 +418,13 @@ home_html += f'''
 
           <!-- Card 3: Community Partnerships -->
           <div class="who-card-equal">
-            <div class="card-icon-wrap" style="background:#ECEEFF; color:#1F22AA;">
-              {ICON_SHIELD}
-            </div>
+            <img src="assets/image_9.jpeg" alt="Community partners collaborating at Kandelia" style="width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:18px; display:block;" loading="lazy">
             <h3>Community Partnerships</h3>
-            <p class="card-desc">
-              Kandelia brings neighbors, supporters, partners, and peers together to remove barriers to immigrant and refugee success through a network of community partner organizations.
-            </p>
+            <ul class="program-feature-list" style="margin:0 0 18px; text-align:left;">
+              <li>{ICON_CHECK} Kandelia Changemakers community advocacy and awareness</li>
+              <li>{ICON_CHECK} Convening Seattle World School &amp; regional partner organizations</li>
+              <li>{ICON_CHECK} Community connections across generations, cultures, and languages</li>
+            </ul>
             <div class="card-action">
               <a href="/get-help#community" class="card-link-btn">
                 Explore Community Partnerships {ICON_CHEVRON}
@@ -458,13 +458,13 @@ home_html += f'''
           </div>
           <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
             <div class="impact-count" data-target="26" style="font-size:2.6rem; font-weight:700; color:#2A6615; line-height:1.15; margin-bottom:10px;">26</div>
-            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented</p>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented among our program participants</p>
           </div>
         </div>
       </div>
     </section>
 
-{get_testimonial_carousel_html("home-testimonials-carousel", heading="In Their Words")}
+{get_testimonial_carousel_html("home-testimonials-carousel", heading="In Their Words", participants_only=True)}
 
 '''
 home_html += get_support_banner()
