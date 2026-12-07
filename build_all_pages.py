@@ -230,13 +230,13 @@ def get_footer():
 </body>
 </html>'''
 
-def get_testimonial_carousel_html(carousel_id="testimonials-carousel"):
+def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude"):
     out = f'''    <!-- MOVING TESTIMONIALS CAROUSEL (Image 4 Design: Green bar, Avatar MC, Nav dots & arrows) -->
     <section class="section-testimonials" id="{carousel_id}-section" style="padding:80px 0; background-color:#F4FBE8;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-green" style="margin-bottom:12px;">Community Perspectives</span>
-          <h2>Voices of Trust & Gratitude</h2>
+          <h2>{heading}</h2>
           <p class="lead">What students, parents, school counselors, and community leaders say about Kandelia.</p>
         </div>
 
@@ -504,66 +504,97 @@ home_html += f'''
       </div>
     </section>
 
-    <!-- WHO WE HELP SECTION (EQUAL-HEIGHT BALANCED CARDS) -->
+    <!-- HOW WE HELP SECTION (EQUAL-HEIGHT BALANCED CARDS) -->
     <section class="section-who-we-help" id="who-we-help" style="padding:80px 0; background-color:#FFFFFF;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Holistic Pathways</span>
-          <h2>Who We Support Across King County</h2>
+          <h2>How We Help</h2>
           <p class="lead">From recently arrived high school newcomers to multi-generational immigrant households, we meet community members with dignity, cultural responsiveness, and barrier-free resources.</p>
         </div>
 
         <div class="who-we-help-grid">
-          <!-- Card 1: Youth -->
+          <!-- Card 1: Youth Program -->
           <div class="who-card-equal">
             <div class="card-icon-wrap" style="background:#F0FAF9; color:#14857F;">
               {ICON_GRAD}
             </div>
-            <h3>Youth Success & Education</h3>
+            <h3>Youth Program</h3>
             <p class="card-desc">
               Academic tutoring, credit recovery, bilingual homework clubs, and post-secondary guidance tailored for immigrant and refugee high school students navigating American schools.
             </p>
             <div class="card-action">
               <a href="/get-help#high-school" class="card-link-btn">
-                Explore Youth Programs {ICON_CHEVRON}
+                Explore Youth Program {ICON_CHEVRON}
               </a>
             </div>
           </div>
 
-          <!-- Card 2: Family -->
+          <!-- Card 2: Family Program -->
           <div class="who-card-equal">
             <div class="card-icon-wrap" style="background:#F4FBE8; color:#2A6615;">
               {ICON_USERS}
             </div>
-            <h3>Family Navigation & Digital Skills</h3>
+            <h3>Family Program</h3>
             <p class="card-desc">
               Bilingual computer labs, internet safety, school district portal orientation, and direct housing & utility navigation empowering adult family members and caregivers.
             </p>
             <div class="card-action">
               <a href="/get-help#family" class="card-link-btn">
-                Explore Family Programs {ICON_CHEVRON}
+                Explore Family Program {ICON_CHEVRON}
               </a>
             </div>
           </div>
 
-          <!-- Card 3: Community -->
+          <!-- Card 3: Community Partnerships -->
           <div class="who-card-equal">
             <div class="card-icon-wrap" style="background:#ECEEFF; color:#1F22AA;">
               {ICON_SHIELD}
             </div>
-            <h3>Community Resilience & Mutual Aid</h3>
+            <h3>Community Partnerships</h3>
             <p class="card-desc">
-              Emergency cash assistance, culturally affirming healing circles, and systemic advocacy ensuring families can flourish without compromising their heritage or values.
+              Kandelia brings neighbors, supporters, partners, and peers together to remove barriers to immigrant and refugee success through a network of community partner organizations.
             </p>
             <div class="card-action">
               <a href="/get-help#community" class="card-link-btn">
-                Explore Community Circles {ICON_CHEVRON}
+                Explore Community Partnerships {ICON_CHEVRON}
               </a>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- OUR IMPACT SECTION (4 ANIMATED COUNT-UP STATISTICS) -->
+    <section class="section-our-impact" id="our-impact" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+          <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact</span>
+          <h2>Our Impact</h2>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="739" style="font-size:2.6rem; font-weight:700; color:var(--navy); line-height:1.15; margin-bottom:10px;">739</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">community members served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="200" style="font-size:2.6rem; font-weight:700; color:var(--teal-dark); line-height:1.15; margin-bottom:10px;">200</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">parents and caregivers served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="143" style="font-size:2.6rem; font-weight:700; color:var(--coral); line-height:1.15; margin-bottom:10px;">143</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">high school students served</p>
+          </div>
+          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
+            <div class="impact-count" data-target="26" style="font-size:2.6rem; font-weight:700; color:#2A6615; line-height:1.15; margin-bottom:10px;">26</div>
+            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+{get_testimonial_carousel_html("home-testimonials-carousel", heading="In Their Words")}
 
     <!-- STORIES & IMPACT PREVIEW (AUTHENTIC STORIES LINKED TO KANDELIA.ORG & MODAL POPUP) -->
     <section class="section-stories-teaser" style="padding:80px 0; background-color:#F0F2FA;">

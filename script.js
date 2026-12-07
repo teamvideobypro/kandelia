@@ -1011,6 +1011,52 @@
   }
 
   // =========================================================================
+  // 6. Animated Impact Counters (IntersectionObserver + prefers-reduced-motion)
+  // =========================================================================
+  function initImpactCounters() {
+    const counters = document.querySelectorAll('.impact-count[data-target]');
+    if (!counters.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      counters.forEach(el => {
+        el.textContent = el.getAttribute('data-target');
+      });
+      return;
+    }
+
+    const animateCounter = (el) => {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      if (isNaN(target)) return;
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target).toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = target.toLocaleString();
+        }
+      }
+      requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    counters.forEach(el => observer.observe(el));
+  }
+
+  // =========================================================================
   // Initialize Everything on DOMContentLoaded
   // =========================================================================
   document.addEventListener('DOMContentLoaded', () => {
@@ -1018,6 +1064,7 @@
     document.querySelectorAll('.carousel-container').forEach(el => {
       initCarousel(el, el.id === 'staff-board-carousel' ? 6500 : 5500);
     });
+    initImpactCounters();
     initModals();
     initCaptcha();
     initTabs();
