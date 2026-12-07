@@ -799,50 +799,152 @@ help_html += f'''
       </div>
     </section>
 
-    <!-- TWO PILLARS: YOUTH & FAMILY (IMAGE ON TOP, DESCRIPTION BELOW, NO BUTTONS ON CARDS) -->
-    <section style="padding:80px 0; background-color:#FFFFFF;">
+    <!-- 1. TOP PROGRAM NAVIGATION (2 CLICKABLE ANCHOR IMAGE CARDS) -->
+    <section class="section-program-nav" style="padding:48px 0; background-color:#F8FAFC; border-bottom:1px solid rgba(42,210,201,0.18);">
+      <div class="w" style="max-width:960px; margin:0 auto;">
+        <div class="pillars-2grid">
+          <a href="#high-school" class="pillar-2card" style="text-decoration:none; color:inherit; display:flex; flex-direction:column;">
+            <img src="assets/image_3.jpeg" alt="High school students participating in Kandelia youth programs" class="pillar-2card-img" loading="lazy">
+            <div class="pillar-2card-body" style="padding:22px 26px;">
+              <span class="badge badge-sage" style="width:fit-content; margin-bottom:8px;">Ages 14–21</span>
+              <h2 style="font-size:1.35rem; color:var(--navy); margin-bottom:6px;">High School Program</h2>
+              <span style="font-weight:700; color:var(--teal-dark); font-size:0.95rem;">Jump to High School Program ↓</span>
+            </div>
+          </a>
+
+          <a href="#family" class="pillar-2card" style="text-decoration:none; color:inherit; display:flex; flex-direction:column;">
+            <img src="assets/image_4.jpeg" alt="Parents and caregivers gathered at a Kandelia family workshop" class="pillar-2card-img" loading="lazy">
+            <div class="pillar-2card-body" style="padding:22px 26px;">
+              <span class="badge badge-teal" style="width:fit-content; margin-bottom:8px;">Parents &amp; Adults</span>
+              <h2 style="font-size:1.35rem; color:var(--navy); margin-bottom:6px;">Family Program</h2>
+              <span style="font-weight:700; color:var(--teal-dark); font-size:0.95rem;">Jump to Family Program ↓</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HIGH SCHOOL PROGRAM (3 FLEXIBLE CARDS + ELIGIBILITY + CONTACT) -->
+    <section id="high-school" style="padding:80px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
-          <span class="badge badge-sage" style="margin-bottom:12px;">Our Two Core Pillars</span>
-          <h2>Comprehensive Support Programs</h2>
-          <p class="lead">Every program is designed around active listening, language access, and whole-family empowerment.</p>
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+          <span class="badge badge-sage" style="margin-bottom:12px;">Ages 14–21 • Seattle World School</span>
+          <h2>High School Program</h2>
+          <p class="lead">Supporting newly arrived immigrant and refugee youth with academic, career, and mentorship pathways.</p>
         </div>
 
-        <div class="pillars-2grid">
-          <!-- Pillar 1: Youth Success & High School Pathways -->
-          <div class="pillar-2card" id="high-school">
-            <img src="assets/image_3.jpeg" alt="Kandelia high school students smiling in a classroom" class="pillar-2card-img" loading="lazy">
-            <div class="pillar-2card-body">
-              <span class="badge badge-sage" style="width:fit-content; margin-bottom:8px;">Ages 14–21</span>
-              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Youth Success & High School Pathways</h3>
-              <p style="font-size:1rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
-                Dedicated after-school tutoring, ELL credit recovery, bilingual homework clubs, and post-secondary planning inside King County public high schools.
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; margin-bottom:44px;">
+          <!-- Card 1: English Classes -->
+          <div class="way-3card">
+            <img src="assets/updates/DSC00283-300x200.jpg" alt="High school students gathered outdoors during Kandelia English Conversation Club" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">English Classes</h3>
+              <p style="margin-bottom:0;">
+                Weekly Beginner’s English classes where students build on their school-day English learning, alongside Conversation Club where students practice English in real-world settings like grocery store vocabulary trips.
               </p>
-              <ul class="program-feature-list" style="margin-bottom:0;">
-                <li>{ICON_CHECK} 1-on-1 academic mentoring & English conversation practice</li>
-                <li>{ICON_CHECK} Graduation audit & college / vocational application guidance</li>
-                <li>{ICON_CHECK} Paid summer youth leadership stipends and community projects</li>
-                <li>{ICON_CHECK} Culturally responsive peer mentoring and career exploration</li>
-              </ul>
             </div>
           </div>
 
-          <!-- Pillar 2: Family Flourishing & Digital Literacy -->
-          <div class="pillar-2card" id="family">
-            <img src="assets/image_4.jpeg" alt="Kandelia family gathering in a collaborative workshop" class="pillar-2card-img" loading="lazy">
-            <div class="pillar-2card-body">
-              <span class="badge badge-teal" style="width:fit-content; margin-bottom:8px;">Parents & Adults</span>
-              <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:12px;">Family Flourishing & Digital Literacy</h3>
-              <p style="font-size:1rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
-                Hands-on computer workshops designed for adult caregivers to navigate school district portals (The Source), email, digital banking, and job applications.
+          <!-- Card 2: Job Readiness and Career -->
+          <div class="way-3card">
+            <img src="assets/image_5.jpeg" alt="Kandelia youth participant outdoors with a camera" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">Job Readiness and Career</h3>
+              <p style="margin-bottom:0;">
+                Tailored Job Readiness Training in collaboration with Seattle World School: “Get Hired” (building resumes, finding jobs, and applying) and “Follow your Dreams” (exploring career paths through classes, field trips, and guest speakers).
               </p>
-              <ul class="program-feature-list" style="margin-bottom:0;">
-                <li>{ICON_CHECK} Free Wi-Fi hotspots and subsidized home computer setups</li>
-                <li>{ICON_CHECK} Multilingual adult ESL cohorts in evening and weekend sessions</li>
-                <li>{ICON_CHECK} Direct emergency family rental assistance and utility stabilization</li>
-                <li>{ICON_CHECK} Healthcare navigation, tenant rights, and school system orientation</li>
-              </ul>
             </div>
+          </div>
+
+          <!-- Card 3: Mentorship -->
+          <div class="way-3card">
+            <img src="assets/image_9.jpeg" alt="Seattle World School students smiling outside with a Kandelia staff mentor" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">Mentorship</h3>
+              <p style="margin-bottom:0;">
+                Culturally responsive peer mentoring and weekly drop-in mentorship with Youth Program staff at Seattle World School—providing a safe space for academic support, advice, and connections to community resources.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- High School Eligibility & Contact -->
+        <div class="eligibility-card" style="max-width:920px; margin:0 auto; background:#F8FAFC; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.25);">
+          <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:12px;">You’re eligible if:</h3>
+          <ul style="list-style-type:disc; padding-left:22px; margin-bottom:22px; font-size:0.98rem; color:var(--text-body); line-height:1.7;">
+            <li>You or a family member are an immigrant, refugee, asylee, or humanitarian parolee residing in King County.</li>
+            <li>For youth programs: You are between the ages of 14 and 21 and enrolled in a King County middle or high school.</li>
+            <li>All languages, countries of origin, and immigration documentation statuses are embraced without barrier or disclosure requirements.</li>
+          </ul>
+          <div style="background:#FFFFFF; border-radius:14px; padding:20px 24px; border:1px solid rgba(30,34,170,0.12); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <strong style="color:var(--navy); display:block; margin-bottom:4px;">High School Program Contact</strong>
+              <span style="font-size:0.95rem; color:var(--text-body);">Email <a href="mailto:help@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">help@kandelia.org</a> or call <strong>206-760-1573</strong></span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm open-intake-modal">Enroll or Contact Advocate →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FAMILY PROGRAM (3 FLEXIBLE CARDS + ELIGIBILITY + CONTACT) -->
+    <section id="family" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+          <span class="badge badge-teal" style="margin-bottom:12px;">Parents &amp; Caregivers</span>
+          <h2>Family Program</h2>
+          <p class="lead">Equipping parents and caregivers with English classes, digital skills, and whole-family workshops.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; margin-bottom:44px;">
+          <!-- Card 1: English Classes -->
+          <div class="way-3card">
+            <img src="assets/updates/DSC00761-1-300x200.jpg" alt="Kandelia community participants smiling inside a classroom" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">English Classes</h3>
+              <p style="margin-bottom:0;">
+                Multilingual adult English classes offered throughout the calendar year, including English for Beginners 1 and 2, English Conversation, English Pronunciation, and Intermediate English.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Digital Literacy Classes -->
+          <div class="way-3card">
+            <img src="assets/image_7.jpeg" alt="Kandelia educational mural artwork featuring books, pencils, and learning tools" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">Digital Literacy Classes</h3>
+              <p style="margin-bottom:0;">
+                Digital Literacy and Digital Navigation classes supporting caregivers with The Source (Seattle Public Schools portal), email, digital banking, online applications, free Wi-Fi hotspots, and subsidized home computer setups.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Workshops -->
+          <div class="way-3card">
+            <img src="assets/image_4.jpeg" alt="Kandelia parents and caregivers gathered at a community workshop" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body">
+              <h3 style="font-size:1.3rem; color:var(--navy); margin-bottom:10px;">Workshops</h3>
+              <p style="margin-bottom:0;">
+                Self-sufficiency workshops including Know Your Rights, Financial Literacy, Guiding Good Choices, CPR Training, How to use Canva, The Source, High School &amp; Early Childhood Education, plus healthcare and tenant rights navigation.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Family Program Eligibility & Contact -->
+        <div class="eligibility-card" style="max-width:920px; margin:0 auto; background:#FFFFFF; border-radius:20px; padding:32px; border:1px solid rgba(42,210,201,0.25);">
+          <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:12px;">You’re eligible if:</h3>
+          <ul style="list-style-type:disc; padding-left:22px; margin-bottom:22px; font-size:0.98rem; color:var(--text-body); line-height:1.7;">
+            <li>You or a family member are an immigrant, refugee, asylee, or humanitarian parolee residing in King County.</li>
+            <li>For adult workshops: You are a parent, caregiver, or adult seeking English language or digital literacy skills.</li>
+            <li>All languages, countries of origin, and immigration documentation statuses are embraced without barrier or disclosure requirements.</li>
+          </ul>
+          <div style="background:#F0F2FA; border-radius:14px; padding:20px 24px; border:1px solid rgba(30,34,170,0.12); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <strong style="color:var(--navy); display:block; margin-bottom:4px;">Family Program Contact</strong>
+              <span style="font-size:0.95rem; color:var(--text-body);">Email <a href="mailto:help@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">help@kandelia.org</a> or call <strong>206-760-1573</strong></span>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm open-intake-modal">Enroll or Contact Advocate →</button>
           </div>
         </div>
       </div>
@@ -894,37 +996,6 @@ help_html += f'''
       </div>
     </section>
 
-    <!-- ELIGIBILITY & INTAKE SECTION (HOLDS MAIN ACTION BUTTON TO ENROLL/CONTACT) -->
-    <section class="section-eligibility" id="eligibility" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
-      <div class="w" style="max-width:880px; margin:0 auto;">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px; text-align:center; display:flex; flex-direction:column; align-items:center;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">Simple & Barrier-Free</span>
-          <h2>Program Eligibility Guidelines</h2>
-          <p class="lead" style="text-align:center; margin:0 auto;">All Kandelia programs are 100% free of charge. We warmly welcome immigrants, refugees, asylees, and first-generation families.</p>
-        </div>
-
-        <div class="eligibility-card" style="background:#FFFFFF; border-radius:24px; padding:36px 40px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 6px 20px rgba(30,34,170,0.04);">
-          <h3 style="font-size:1.35rem; color:var(--navy); margin-bottom:14px;">You are eligible for our programs if:</h3>
-          <ul style="list-style-type:disc; padding-left:24px; margin-bottom:28px; font-size:1.02rem; color:var(--text-body); line-height:1.7;">
-            <li>You or a family member are an immigrant, refugee, asylee, or humanitarian parolee residing in King County.</li>
-            <li>For youth programs: You are between the ages of 14 and 21 and enrolled in a King County middle or high school.</li>
-            <li>For adult workshops: You are a parent, caregiver, or adult seeking English language or digital literacy skills.</li>
-            <li>All languages, countries of origin, and immigration documentation statuses are embraced without barrier or disclosure requirements.</li>
-          </ul>
-
-          <div class="eligibility-cta-box" style="background:#F0F2FA; border-radius:18px; padding:24px 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
-            <div>
-              <strong style="color:var(--navy); font-size:1.1rem; display:block; margin-bottom:4px;">Ready to enroll or have questions?</strong>
-              <span style="font-size:0.95rem; color:var(--text-muted);">Call our intake line at <strong>206-760-1573</strong> or connect with an advocate directly.</span>
-            </div>
-            <!-- Main Action Button to Enroll / Contact -->
-            <button type="button" class="btn btn-primary btn-lg open-intake-modal" style="font-weight:700;">
-              Enroll or Contact Advocate →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 '''
 help_html += get_footer()
