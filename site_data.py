@@ -193,24 +193,39 @@ TESTIMONIALS = [
 
 STAFF_BOARD_QUOTES = [
     {
-        "quote": "Our work is about tending to deep roots. Just like the mangrove tree that gives Kandelia its name, we provide a secure, nurturing ecosystem so youth and families can stand strong through any storm.",
-        "author": "Tram Lam",
-        "title": "Executive Director"
-    },
-    {
-        "quote": "Over 90% of our staff have lived the immigrant and refugee journey themselves. When a family walks through our doors, they are met with shared language, shared empathy, and unconditional dignity.",
-        "author": "Khadar Abdi",
-        "title": "Director of Youth Programs"
-    },
-    {
-        "quote": "As board members, our duty is to ensure Kandelia remains fiercely community-owned, financially resilient, and courageous in advocating for systemic change.",
+        "quote": "I passionately believe that exposure to other cultures broadens our perspectives, increases our humility and respect for others, and helps us live in community with each other.",
         "author": "Anne Gerry",
-        "title": "Board Chair"
+        "title": "Chair"
     },
     {
-        "quote": "Watching a high school senior receive their high school diploma and become the first in their family to attend college is why we show up every single morning.",
-        "author": "Elena Rodriguez",
-        "title": "Family Engagement Manager"
+        "quote": "Passionate about creating opportunities for immigrant and refugee communities to thrive, Allison is excited to support Kandelia’s mission.",
+        "author": "Allison Arena",
+        "title": "Vice Chair"
+    },
+    {
+        "quote": "Sherene brings a deep commitment to immigrant justice and equity-driven systems change.",
+        "author": "Sherene Thomas",
+        "title": "Secretary"
+    },
+    {
+        "quote": "In 2020, Nausheen co-founded an initiative to increase generational voter participation and civic engagement in her Muslim community.",
+        "author": "Nausheen Rajan-Jinnah",
+        "title": "Member at Large"
+    },
+    {
+        "quote": "Recognized for being an innovative, purpose-driven leader with a steadfast commitment to the empowerment of youth and communities impacted by racial inequity.",
+        "author": "Ruel Olanday Jr",
+        "title": "Member at Large"
+    },
+    {
+        "quote": "Her approach blends strategic insight, data, and authentic storytelling to move teams from intention to action—guided by the principle, 'Build nothing for them, without them.'",
+        "author": "Chanin Kelly-Rae",
+        "title": "Member at Large"
+    },
+    {
+        "quote": "For over 20 years she has been an advocate for immigrant rights and preserving cultures with various community-based organizations.",
+        "author": "Marcela Diaz",
+        "title": "Member at Large"
     }
 ]
 

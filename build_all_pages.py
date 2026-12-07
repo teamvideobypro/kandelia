@@ -229,15 +229,18 @@ def get_footer():
 </body>
 </html>'''
 
-def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude", participants_only=False):
-    items = [t for t in site_data.TESTIMONIALS if not participants_only or ("educator" not in t["role"].lower() and "partnership" not in t["category"].lower())]
+def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude", participants_only=False, custom_items=None, badge="Community Perspectives", lead="What students, parents, and community participants say about Kandelia."):
+    if custom_items is not None:
+        items = custom_items
+    else:
+        items = [t for t in site_data.TESTIMONIALS if not participants_only or ("educator" not in t["role"].lower() and "partnership" not in t["category"].lower())]
     out = f'''    <!-- MOVING TESTIMONIALS CAROUSEL (Image 4 Design: Green bar, Avatar MC, Nav dots & arrows) -->
     <section class="section-testimonials" id="{carousel_id}-section" style="padding:80px 0; background-color:#F4FBE8;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
-          <span class="badge badge-green" style="margin-bottom:12px;">Community Perspectives</span>
+          <span class="badge badge-green" style="margin-bottom:12px;">{badge}</span>
           <h2>{heading}</h2>
-          <p class="lead">What students, parents, and community participants say about Kandelia.</p>
+          <p class="lead">{lead}</p>
         </div>
 
         <div class="carousel-container" id="{carousel_id}" aria-label="Community Testimonials Carousel">
@@ -754,6 +757,13 @@ about_html += f'''        </div>
       </div>
     </section>
 
+{get_testimonial_carousel_html(
+    "staff-board-carousel",
+    heading="Board & Leadership Perspectives",
+    custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES],
+    badge="Board Voices",
+    lead="Verified perspectives from current members of Kandelia’s Board of Directors."
+)}
 
 '''
 about_html += get_footer()

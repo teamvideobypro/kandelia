@@ -228,8 +228,11 @@
       showSlide(currentIndex - 1);
     }
 
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     function startTimer() {
       stopTimer();
+      if (prefersReducedMotion) return;
       timer = setInterval(() => {
         if (!isPaused) nextSlide();
       }, intervalMs);
