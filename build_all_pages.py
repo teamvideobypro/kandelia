@@ -55,19 +55,19 @@ def get_header(active="home"):
       <!-- Desktop Navigation Menu -->
       <nav class="main-nav" aria-label="Main Navigation">
         <div class="nav-item">
-          <a href="/about" class="nav-link {'active' if active=='about' else ''}">About</a>
+          <a href="/about" class="nav-link {'active' if active=='about' else ''}">About Us</a>
+        </div>
+        <div class="nav-item">
+          <a href="/stories" class="nav-link {'active' if active=='stories' else ''}">Stories and Impact</a>
         </div>
         <div class="nav-item">
           <a href="/get-help" class="nav-link {'active' if active=='get-help' else ''}">Get Help</a>
         </div>
         <div class="nav-item">
-          <a href="/ways-to-give" class="nav-link {'active' if active=='ways-to-give' else ''}">Ways to Give</a>
+          <a href="/ways-to-give" class="nav-link {'active' if active=='ways-to-give' else ''}">Take Action</a>
         </div>
         <div class="nav-item">
-          <a href="/stories" class="nav-link {'active' if active=='stories' else ''}">Stories & Impact</a>
-        </div>
-        <div class="nav-item">
-          <a href="/giving" class="nav-link {'active' if active=='giving' else ''}">Giving</a>
+          <a href="/our-partners" class="nav-link {'active' if active=='our-partners' else ''}">Our Partners</a>
         </div>
       </nav>
 
@@ -80,11 +80,11 @@ def get_header(active="home"):
 
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-nav-drawer" id="mobile-navigation-drawer" aria-label="Mobile Navigation">
-      <a href="/about" class="{'active' if active=='about' else ''}">About</a>
+      <a href="/about" class="{'active' if active=='about' else ''}">About Us</a>
+      <a href="/stories" class="{'active' if active=='stories' else ''}">Stories and Impact</a>
       <a href="/get-help" class="{'active' if active=='get-help' else ''}">Get Help</a>
-      <a href="/ways-to-give" class="{'active' if active=='ways-to-give' else ''}">Ways to Give</a>
-      <a href="/stories" class="{'active' if active=='stories' else ''}">Stories & Impact</a>
-      <a href="/giving" class="{'active' if active=='giving' else ''}">Giving & Impact Tiers</a>
+      <a href="/ways-to-give" class="{'active' if active=='ways-to-give' else ''}">Take Action</a>
+      <a href="/our-partners" class="{'active' if active=='our-partners' else ''}">Our Partners</a>
       <a class="btn btn-coral btn-donate" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
     </nav>
   </header>'''
@@ -145,11 +145,11 @@ def get_footer():
         <div class="footer-col">
           <h4>Navigate</h4>
           <ul>
-            <li><a href="/about">About</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/stories">Stories and Impact</a></li>
             <li><a href="/get-help">Get Help</a></li>
-            <li><a href="/ways-to-give">Ways to Give</a></li>
-            <li><a href="/stories">Stories &amp; Impact</a></li>
-            <li><a href="/giving">Giving</a></li>
+            <li><a href="/ways-to-give">Take Action</a></li>
+            <li><a href="/our-partners">Our Partners</a></li>
           </ul>
         </div>
 
@@ -157,7 +157,7 @@ def get_footer():
           <h4>Connect</h4>
           <ul>
             <li><a href="/careers">Work With Us</a></li>
-            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="/contact">Contact Us</a></li>
           </ul>
         </div>
 
@@ -289,8 +289,11 @@ home_html += f'''
           <h1 class="hero-title">
             Removing Barriers to Immigrant and Refugee Success
           </h1>
-          <p class="hero-lead">
-            For five decades, Kandelia has partnered with newly arrived youth and families across King County to provide holistic education, systemic navigation, and culturally responsive community pathways.
+          <p class="hero-lead" style="font-weight:600; color:var(--navy); margin-bottom:12px;">
+            “We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity.”
+          </p>
+          <p class="hero-lead" style="margin-top:0;">
+            Our goal is for newly arrived immigrant and refugee students to have equitable access and choice for educational and career opportunities.
           </p>
 
           <div class="hero-actions">
@@ -732,7 +735,7 @@ about_html += f'''        </div>
     heading="Board & Leadership Perspectives",
     custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"],
     badge="Board Voices",
-    lead="Verified quote from Kandelia’s Board Chair. Additional Board and Staff quotes are pending client-provided content."
+    lead="Perspectives from Kandelia’s Board of Directors."
 )}
 
 '''
@@ -2164,7 +2167,7 @@ careers_html += f'''
     heading="Board & Leadership Perspectives",
     custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"],
     badge="Board Voices",
-    lead="Verified quote from Kandelia’s Board Chair. Additional Board and Staff quotes are pending client-provided content."
+    lead="Perspectives from Kandelia’s Board of Directors."
 )}
 
     <!-- 5. VOLUNTEER & HR CONTACT -->
@@ -2424,4 +2427,123 @@ privacy_html += get_footer()
 with open('privacy-policy.html', 'w', encoding='utf-8') as f:
     f.write(privacy_html)
 print("privacy-policy.html written successfully!")
-print("=== All 11 pages built successfully! ===")
+
+
+# ==============================================================================
+# 12. OUR PARTNERS PAGE (our-partners.html - 3-TIER STRUCTURE)
+# ==============================================================================
+print("Generating our-partners.html...")
+partners_html = get_head("Our Partners | Kandelia", "Corporate and community partners supporting Kandelia's immigrant and refugee youth and family programs.")
+partners_html += get_header("our-partners")
+partners_html += '''
+  <main id="main-content">
+    <section class="inner-hero" id="partners-hero">
+      <div class="w inner-hero-content">
+        <span class="badge badge-blue">Community Backing</span>
+        <h1 class="inner-hero-title">Our Partners</h1>
+        <p class="inner-hero-lead">
+          Recognizing the corporate and community partners helping immigrant and refugee families flourish across Seattle and King County.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding:64px 0; background:#FFFFFF;">
+      <div class="w" style="max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:36px;">
+        <!-- Tier 1: Larger Logos -->
+        <div style="background:#F6F8FC; border:1px solid rgba(30,34,170,0.12); border-radius:20px; padding:32px; text-align:center;">
+          <span class="badge badge-navy" style="margin-bottom:10px;">Tier 1</span>
+          <h2 style="color:var(--navy); font-size:1.5rem; margin-bottom:10px;">Lead Corporate Partners</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">Partner logos for this tier will be added once supplied by Kandelia.</p>
+        </div>
+
+        <!-- Tier 2: Smaller Logos -->
+        <div style="background:#F6F8FC; border:1px solid rgba(30,34,170,0.12); border-radius:20px; padding:32px; text-align:center;">
+          <span class="badge badge-teal" style="margin-bottom:10px;">Tier 2</span>
+          <h2 style="color:var(--navy); font-size:1.4rem; margin-bottom:10px;">Supporting Partners</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">Partner logos for this tier will be added once supplied by Kandelia.</p>
+        </div>
+
+        <!-- Tier 3: Partner Listing -->
+        <div style="background:#FFFFFF; border:1px solid rgba(30,34,170,0.14); border-radius:20px; padding:32px; text-align:center;">
+          <span class="badge badge-blue" style="margin-bottom:10px;">Tier 3</span>
+          <h2 style="color:var(--navy); font-size:1.35rem; margin-bottom:10px;">Partner Listing</h2>
+          <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:18px;">Official corporate partner listings will be added once supplied by Kandelia.</p>
+          <a href="mailto:info@kandelia.org?subject=Corporate%20Partnership%20Inquiry" class="btn btn-primary">Partner With Us (info@kandelia.org) →</a>
+        </div>
+      </div>
+    </section>
+'''
+partners_html += get_support_banner()
+partners_html += '''
+  </main>
+'''
+partners_html += get_footer()
+
+with open('our-partners.html', 'w', encoding='utf-8') as f:
+    f.write(partners_html)
+print("our-partners.html written successfully!")
+
+
+# ==============================================================================
+# 13. CONTACT US / NEWSLETTER PAGE (contact.html)
+# ==============================================================================
+print("Generating contact.html...")
+contact_html = get_head("Contact Us | Kandelia", "Contact Kandelia or sign up for our community newsletter.")
+contact_html += get_header("contact")
+contact_html += '''
+  <main id="main-content">
+    <section class="inner-hero" id="contact-hero">
+      <div class="w inner-hero-content">
+        <span class="badge badge-teal">Connect</span>
+        <h1 class="inner-hero-title">Contact Us</h1>
+        <p class="inner-hero-lead">
+          Reach our team at <strong>206-760-1573</strong> or <a href="mailto:help@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">help@kandelia.org</a>, or sign up below to stay in the loop.
+        </p>
+      </div>
+    </section>
+
+    <section id="contact-newsletter" style="padding:64px 0; background:#FFFFFF;">
+      <div class="w" style="max-width:720px; margin:0 auto;">
+        <div class="section-header text-center" style="margin-bottom:28px;">
+          <span class="badge badge-blue" style="margin-bottom:10px;">Stay in the Loop</span>
+          <h2 style="color:var(--navy);">Sign Up for Kandelia Updates</h2>
+          <p class="lead">Receive community updates, student stories, and event invitations a few times a year.</p>
+        </div>
+
+        <form id="newsletter-signup-form" style="background:#F6F8FC; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.12);">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:16px;">
+            <div>
+              <label for="newsletter-first-name" style="display:block; font-size:0.9rem; font-weight:700; color:var(--navy); margin-bottom:6px;">First Name *</label>
+              <input type="text" id="newsletter-first-name" name="first_name" required placeholder="First Name" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid #CBD5E1; font-size:0.98rem; background:#FFFFFF;">
+            </div>
+            <div>
+              <label for="newsletter-last-name" style="display:block; font-size:0.9rem; font-weight:700; color:var(--navy); margin-bottom:6px;">Last Name *</label>
+              <input type="text" id="newsletter-last-name" name="last_name" required placeholder="Last Name" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid #CBD5E1; font-size:0.98rem; background:#FFFFFF;">
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <label for="newsletter-email-input" style="display:block; font-size:0.9rem; font-weight:700; color:var(--navy); margin-bottom:6px;">Email Address *</label>
+            <input type="email" id="newsletter-email-input" name="email" required placeholder="you@example.org" style="width:100%; padding:12px 14px; border-radius:10px; border:1px solid #CBD5E1; font-size:0.98rem; background:#FFFFFF;">
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+            <label id="human-captcha-label" style="display:inline-flex; align-items:center; gap:12px; padding:10px 14px; background:#FFFFFF; border-radius:12px; border:1px solid #CBD5E1; cursor:pointer; user-select:none;">
+              <div id="human-captcha-box" class="captcha-checkbox-box" role="checkbox" aria-checked="false" aria-label="I'm not a robot" tabindex="0" style="width:24px; height:24px; border:2px solid var(--navy); border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:#FFFFFF; color:var(--navy); flex-shrink:0;"></div>
+              <span style="font-size:0.95rem; color:var(--text-body); font-weight:600;">I'm not a robot</span>
+            </label>
+
+            <button type="submit" class="btn btn-coral btn-lg" style="min-width:160px;">Subscribe</button>
+          </div>
+          <div id="newsletter-feedback-msg" class="newsletter-feedback" role="alert" style="margin-top:12px; font-size:0.95rem;"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+'''
+contact_html += get_footer()
+
+with open('contact.html', 'w', encoding='utf-8') as f:
+    f.write(contact_html)
+print("contact.html written successfully!")
+print("=== All 13 pages built successfully! ===")

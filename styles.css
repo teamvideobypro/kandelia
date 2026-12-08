@@ -7607,6 +7607,54 @@ button, a, [role="button"] {
   border-bottom: 1px solid rgba(30, 34, 170, 0.12) !important;
 }
 
+/* WCAG AA Accessible Coral Buttons (>= 4.5:1 with #FFFFFF) */
+.btn-coral,
+.event-ticket-btn,
+.support-donate-pill-btn {
+  background-color: #C81E32 !important;
+  border-color: #C81E32 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-coral:hover,
+.event-ticket-btn:hover,
+.support-donate-pill-btn:hover {
+  background-color: #A81829 !important;
+  border-color: #A81829 !important;
+  color: #FFFFFF !important;
+}
+
+.btn-coral:focus-visible,
+.event-ticket-btn:focus-visible,
+.support-donate-pill-btn:focus-visible {
+  outline: 3px solid #2AD2C9 !important;
+  outline-offset: 3px !important;
+}
+
+.btn-coral:disabled,
+.event-ticket-btn:disabled,
+.support-donate-pill-btn:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* One-line concise story card descriptions */
+.story-card p,
+.story-card-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Remove button-like pill badges in inner page hero headers */
+.inner-hero > .w > .badge,
+.inner-hero .inner-hero-content > .badge,
+.hero-inner-section > .w > .badge {
+  display: none !important;
+}
+
 .careers-group .badge {
   white-space: nowrap;
   flex-shrink: 0;
