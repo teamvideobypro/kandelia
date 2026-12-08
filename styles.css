@@ -7648,10 +7648,13 @@ button, a, [role="button"] {
   text-overflow: ellipsis;
 }
 
-/* Remove button-like pill badges in inner page hero headers */
+/* Remove all button-like pill badges above headings across all pages */
 .inner-hero > .w > .badge,
 .inner-hero .inner-hero-content > .badge,
-.hero-inner-section > .w > .badge {
+.hero-inner-section > .w > .badge,
+.section-header > .badge,
+main section .w > .badge,
+main section .text-center > .badge {
   display: none !important;
 }
 
