@@ -2078,78 +2078,69 @@ careers_html += f'''
       </div>
     </section>
 
-    <!-- 2. FOUR POSITION CATEGORIES (RESPONSIVE 4-CARD GRID) -->
+    <!-- 2. SEPARATE OPPORTUNITY GROUPS (MATCHING OLD WEBSITE GROUPING) -->
     <section id="open-positions" style="padding:72px 0; background-color:#F6F8FC;">
-      <div class="w" style="max-width:1080px; margin:0 auto;">
+      <div class="w" style="max-width:880px; margin:0 auto;">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">Opportunities</span>
-          <h2>Work With Us Categories</h2>
-          <p class="lead">Review current availability across Staff Opportunities, Contractor Opportunities, Paid Student Opportunities, and Board.</p>
+          <h2>Work With Us</h2>
+          <p class="lead">Review current availability across Staff, Board, Contractor, and AYAB positions.</p>
         </div>
 
-        <div class="careers-4grid">
-          <!-- Card 1: Staff Opportunities -->
-          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(42,210,201,0.28); display:flex; flex-direction:column;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:3px solid var(--teal);">
-              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Staff Opportunities</h3>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <!-- Group 1: Open staff positions -->
+          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(42,210,201,0.28); border-left:5px solid var(--teal);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Open staff positions:</h3>
               <span class="badge badge-teal">0 Open Positions</span>
             </div>
             <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
-              There are currently no openings in this department. Please check back later.
+              Kandelia currently has no open staff positions.
             </p>
-            <div style="margin-top:auto;">
-              <a href="mailto:hr@kandelia.org?subject=Staff%20Opportunity%20Inquiry" class="btn btn-outline btn-sm">Email hr@kandelia.org →</a>
-            </div>
+            <a href="mailto:hr@kandelia.org?subject=Staff%20Opportunity%20Inquiry" class="btn btn-outline btn-sm">Email hr@kandelia.org →</a>
           </div>
 
-          <!-- Card 2: Contractor Opportunities -->
-          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(30,34,170,0.2); display:flex; flex-direction:column;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:3px solid var(--navy);">
-              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Contractor Opportunities</h3>
+          <!-- Group 2: Open board positions -->
+          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(42,102,21,0.25); border-left:5px solid #2A6615;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Open board positions:</h3>
+              <span class="badge badge-green">Accepting Applications</span>
+            </div>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:12px;">
+              Kandelia is seeking applicants for at-large positions on our Board of Directors. We are at a point of transition and growth and are looking for individuals who are committed to serving immigrant and refugee communities, and who are aligned with our organizational values.
+            </p>
+            <p style="font-size:0.96rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
+              Reach out to <a href="mailto:hr@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">hr@kandelia.org</a> with any questions.
+            </p>
+            <a href="assets/2026-10-Kandelia-Board-Job-Description.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Board Job Description (PDF) →</a>
+          </div>
+
+          <!-- Group 3: Open contractor positions -->
+          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(30,34,170,0.2); border-left:5px solid var(--navy);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Open contractor positions:</h3>
               <span class="badge badge-blue">0 Open Positions</span>
             </div>
             <p style="font-size:0.98rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
-              There are currently no openings in this department. Please check back later.
+              Kandelia currently has no open contractor positions.
             </p>
-            <div style="margin-top:auto;">
-              <a href="mailto:hr@kandelia.org?subject=Contracted%20Opportunity%20Inquiry" class="btn btn-outline btn-sm">Email hr@kandelia.org →</a>
-            </div>
+            <a href="mailto:hr@kandelia.org?subject=Contracted%20Opportunity%20Inquiry" class="btn btn-outline btn-sm">Email hr@kandelia.org →</a>
           </div>
 
-          <!-- Card 3: Paid Student Opportunities -->
-          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(244,54,76,0.25); display:flex; flex-direction:column;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:3px solid var(--coral);">
-              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Paid Student Opportunities</h3>
+          <!-- Group 4: Open AYAB positions -->
+          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(244,54,76,0.25); border-left:5px solid var(--coral);">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Open AYAB positions:</h3>
               <span class="badge badge-coral">$400 Stipend</span>
             </div>
-            <h4 style="font-size:1.12rem; color:var(--navy); margin-bottom:10px; font-weight:700;">Kandelia Alumni Youth Advisory Board</h4>
+            <h4 style="font-size:1.12rem; color:var(--navy); margin-bottom:10px; font-weight:700;">Kandelia Alumni Youth Advisory Board — Now Accepting Members</h4>
             <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin-bottom:10px;">
               Kandelia is launching its first-ever Alumni Youth Advisory Board, a small group of young adults who attended Seattle Public Schools as Multilingual Learners after 2020.
             </p>
             <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
               Advisory Board members will meet once a month from October 2026 through April 2027 (no meeting in December) and are expected to attend six meetings. Members will receive $400 stipend for their participation.
             </p>
-            <div style="margin-top:auto;">
-              <a href="assets/Kandelia-Alumni-Youth-Advisory-Board-Posting.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Click here to learn more! (PDF) →</a>
-            </div>
-          </div>
-
-          <!-- Card 4: Board -->
-          <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:28px; border:1px solid rgba(42,102,21,0.25); display:flex; flex-direction:column;">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:12px; margin-bottom:16px; border-bottom:3px solid #2A6615;">
-              <h3 style="font-size:1.35rem; color:var(--navy); margin:0;">Board</h3>
-              <span class="badge badge-green">Accepting Applications</span>
-            </div>
-            <h4 style="font-size:1.12rem; color:var(--navy); margin-bottom:10px; font-weight:700;">Open board positions:</h4>
-            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin-bottom:12px;">
-              Kandelia is seeking applicants for at-large positions on our Board of Directors. We are at a point of transition and growth and are looking for individuals who are committed to serving immigrant and refugee communities, and who are aligned with our organizational values.
-            </p>
-            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.65; margin-bottom:16px;">
-              Reach out to <a href="mailto:hr@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">hr@kandelia.org</a> with any questions.
-            </p>
-            <div style="margin-top:auto;">
-              <a href="assets/2026-10-Kandelia-Board-Job-Description.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Board Job Description (PDF) →</a>
-            </div>
+            <a href="assets/Kandelia-Alumni-Youth-Advisory-Board-Posting.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Click here to learn more! (PDF) →</a>
           </div>
         </div>
       </div>
