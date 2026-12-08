@@ -7572,6 +7572,11 @@ button, a, [role="button"] {
   background-position: center !important;
   border: 1px solid rgba(255, 255, 255, 0.16) !important;
   color: #FFFFFF !important;
+  padding: 40px 44px !important;
+}
+
+.event-card.event-card-navy .event-2col-grid {
+  align-items: center !important;
 }
 
 .event-card.event-card-navy .event-title {

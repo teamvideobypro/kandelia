@@ -326,26 +326,22 @@ home_html += f'''
             </div>
 
             <!-- Right Column: Official 50th Anniversary Logo & Verified Copy -->
-            <div class="event-content-col">
-              <div style="background:#FFFFFF; border-radius:16px; padding:16px 20px; display:inline-block; max-width:260px; margin-bottom:18px; box-shadow:0 8px 24px rgba(0,0,0,0.18);">
+            <div class="event-content-col" style="display:flex; flex-direction:column; align-items:flex-start; gap:14px;">
+              <div style="background:#FFFFFF; border-radius:14px; padding:12px 16px; display:inline-block; max-width:190px; margin:0; box-shadow:0 8px 24px rgba(0,0,0,0.18);">
                 <img src="assets/Kandelia-50th-113026-FINAL_logo-1-goldwht1.png" alt="Kandelia’s Golden Anniversary — Fifty years of weaving newcomers into the fabric of our community" style="width:100%; height:auto; display:block;">
               </div>
-              <h2 class="event-title">
+              <h2 class="event-title" style="font-size:clamp(1.45rem, 2.1vw, 1.8rem); line-height:1.22; margin:0;">
                 Kandelia’s Golden Anniversary
               </h2>
-              <p class="event-desc">
+              <p class="event-desc" style="font-size:1rem; line-height:1.55; margin:0;">
                 Fifty years of weaving newcomers into the fabric of our community.
               </p>
 
-              <div class="event-cta-row">
+              <div class="event-cta-row" style="margin:4px 0 0;">
                 <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">
                   Get Tickets →
                 </a>
               </div>
-
-              <p style="font-size:0.88rem; color:rgba(255,255,255,0.82); margin-top:14px;">
-                Sponsor PDF and sponsor recognition details are pending client-provided materials.
-              </p>
             </div>
           </div>
         </div>
