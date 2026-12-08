@@ -7655,7 +7655,8 @@ button, a, [role="button"] {
 .hero-inner-section > .w > .badge,
 .section-header > .badge,
 main section .w > .badge,
-main section .text-center > .badge {
+main section .text-center > .badge,
+.story-square-card .badge {
   display: none !important;
 }
 
