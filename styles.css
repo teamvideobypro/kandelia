@@ -7640,12 +7640,13 @@ button, a, [role="button"] {
 
 /* One-line concise story card descriptions */
 .story-card p,
-.story-card-excerpt {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.story-card-excerpt,
+.story-square-card p {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 1 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 /* Remove all button-like pill badges above headings across all pages */
