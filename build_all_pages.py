@@ -919,7 +919,7 @@ help_html += f'''
     </section>
 
     <!-- COMMUNITY ENGAGEMENT, CHANGEMAKERS & PARTNERS -->
-    <section class="section-community-engagement" id="community" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+    <section class="section-community-engagement mangrove-pattern-light" id="community" style="padding:72px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w" style="max-width:1040px; margin:0 auto;">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">Rooted in Community</span>
@@ -1274,7 +1274,7 @@ stories_html += f'''
     </section>
 
     <!-- 2. KEY IMPACT STATISTICS (VERIFIED 2026 IMPACT REPORT PDF FIGURES) -->
-    <section class="section-our-impact" id="impact-stats" style="padding:64px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18); border-bottom:1px solid rgba(42,210,201,0.18);">
+    <section class="section-our-impact mangrove-pattern-light" id="impact-stats" style="padding:64px 0; border-top:1px solid rgba(30,34,170,0.10); border-bottom:1px solid rgba(30,34,170,0.10);">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Report Highlights</span>
@@ -1945,7 +1945,7 @@ giving_html += f'''
     {get_testimonial_carousel_html("giving-testimonials-carousel")}
 
     <!-- DONATION & STEWARDSHIP FAQ ACCORDION (NO INTERNAL NOTES) -->
-    <section class="section-donation-faq" id="faq" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+    <section class="section-donation-faq mangrove-pattern-light" id="faq" style="padding:80px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">Frequently Asked Questions</span>
@@ -2082,7 +2082,7 @@ careers_html += f'''
     </section>
 
     <!-- 2. SEPARATE OPPORTUNITY GROUPS (MATCHING OLD WEBSITE GROUPING) -->
-    <section id="open-positions" style="padding:72px 0; background-color:#F6F8FC;">
+    <section class="mangrove-pattern-light" id="open-positions" style="padding:72px 0;">
       <div class="w" style="max-width:880px; margin:0 auto;">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">Opportunities</span>
