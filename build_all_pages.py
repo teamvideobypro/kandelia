@@ -156,7 +156,7 @@ def get_footer():
         <div class="footer-col">
           <h4>Connect</h4>
           <ul>
-            <li><a href="/careers">Careers (Work With Us)</a></li>
+            <li><a href="/careers">Work With Us</a></li>
             <li><a href="#contact">Contact Us</a></li>
           </ul>
         </div>
@@ -313,7 +313,7 @@ home_html += f'''
     <!-- KANDELIA'S GOLDEN ANNIVERSARY -->
     <section class="event-banner-section" id="milestone-gala">
       <div class="w">
-        <div class="event-card">
+        <div class="event-card event-card-navy">
           <div class="event-2col-grid">
             <!-- Left Column: Existing verified community image -->
             <div class="event-image-col">
@@ -325,11 +325,11 @@ home_html += f'''
               </div>
             </div>
 
-            <!-- Right Column: Event Content & CTAs -->
+            <!-- Right Column: Official 50th Anniversary Logo & Verified Copy -->
             <div class="event-content-col">
-              <span class="event-milestone-pill">
-                Golden Anniversary
-              </span>
+              <div style="background:#FFFFFF; border-radius:16px; padding:16px 20px; display:inline-block; max-width:260px; margin-bottom:18px; box-shadow:0 8px 24px rgba(0,0,0,0.18);">
+                <img src="assets/Kandelia-50th-113026-FINAL_logo-1-goldwht1.png" alt="Kandelia’s Golden Anniversary — Fifty years of weaving newcomers into the fabric of our community" style="width:100%; height:auto; display:block;">
+              </div>
               <h2 class="event-title">
                 Kandelia’s Golden Anniversary
               </h2>
@@ -343,8 +343,8 @@ home_html += f'''
                 </a>
               </div>
 
-              <p style="font-size:0.9rem; color:var(--text-muted); margin-top:16px;">
-                Event logo, sponsor PDF, and sponsor recognition details are pending client-provided assets.
+              <p style="font-size:0.88rem; color:rgba(255,255,255,0.82); margin-top:14px;">
+                Sponsor PDF and sponsor recognition details are pending client-provided materials.
               </p>
             </div>
           </div>
@@ -414,7 +414,7 @@ home_html += f'''
     </section>
 
     <!-- OUR IMPACT SECTION (4 ANIMATED COUNT-UP STATISTICS) -->
-    <section class="section-our-impact" id="our-impact" style="padding:80px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+    <section class="section-our-impact mangrove-pattern-light" id="our-impact" style="padding:80px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact</span>
@@ -466,7 +466,7 @@ about_html += f'''
   <main id="main-content">
     {SVG_HEART_CLIP}
 
-    <!-- PAGE HERO (MISSION RESTATED + JUMP LINKS) -->
+    <!-- PAGE HERO (MISSION RESTATED) -->
     <section class="inner-hero" id="mission">
       <div class="w inner-hero-content">
         <span class="badge badge-sage">About Us</span>
@@ -474,12 +474,6 @@ about_html += f'''
         <p class="inner-hero-lead">
           "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
         </p>
-        <nav aria-label="About section jump links" style="display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px;">
-          <a href="#our-story" class="btn btn-outline btn-sm">Our Story</a>
-          <a href="#history" class="btn btn-outline btn-sm">Our History</a>
-          <a href="#our-work" class="btn btn-outline btn-sm">Our Work</a>
-          <a href="#team" class="btn btn-outline btn-sm">Our Team</a>
-        </nav>
       </div>
     </section>
 
@@ -506,7 +500,7 @@ about_html += f'''
     </section>
 
     <!-- 2. OUR HISTORY (VFA-TO-KANDELIA OVERVIEW + TIMELINE) -->
-    <section class="section-timeline" id="history" style="padding:80px 0; background-color:#F0F2FA;">
+    <section class="section-timeline mangrove-pattern-light" id="history" style="padding:80px 0;">
       <div class="w">
         <div class="section-header text-center" style="max-width:820px; margin:0 auto 44px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Our History • Five Decades</span>
@@ -1137,7 +1131,7 @@ ways_html += f'''
     </section>
 
     <!-- 3. IMPACT SNAPSHOT (VERIFIED HOMEPAGE FIGURES) -->
-    <section class="section-our-impact" id="impact-snapshot" style="padding:72px 0; background-color:#F8FAFC; border-top:1px solid rgba(42,210,201,0.18);">
+    <section class="section-our-impact mangrove-pattern-light" id="impact-snapshot" style="padding:72px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
         <div class="section-header text-center" style="max-width:740px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact Snapshot</span>
@@ -2280,31 +2274,29 @@ print("=== All 8 pages built successfully! ===")
 
 
 # ==============================================================================
-# 9. COMMUNITY RESOURCES PAGE (resources.html - PADLET BOARD)
+# 9. COMMUNITY RESOURCES PAGE (resources.html - PADLET RETIRED PER CLIENT)
 # ==============================================================================
 print("Generating resources.html...")
-resources_html = get_head("Community Resources | Kandelia", "Community Resources Available to All — curated multilingual support, housing, legal, and education links for immigrant and refugee families.")
+resources_html = get_head("Community Support | Kandelia", "Direct program support and contact information for immigrant and refugee youth and families at Kandelia.")
 resources_html += get_header("resources")
 resources_html += '''
   <main id="main-content">
-    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+    <section class="hero-inner-section" style="padding:72px 0 48px; background:#F6F8FC; border-bottom:1px solid rgba(30,34,170,0.12);">
       <div class="w text-center" style="max-width:860px; margin:0 auto;">
-        <span class="badge badge-teal" style="margin-bottom:14px;">Community Resources</span>
-        <h1 style="color:var(--navy); margin-bottom:16px;">Community Resources Available to All</h1>
+        <span class="badge badge-blue" style="margin-bottom:14px;">Program Support</span>
+        <h1 style="color:var(--navy); margin-bottom:16px;">Looking for Support &amp; Programs?</h1>
         <p class="lead" style="margin:0 auto;">
-          Explore Kandelia’s curated Padlet resource board for immigrant and refugee families across Seattle and King County.
+          Our former external resource board has been retired. Explore Kandelia’s High School and Family Programs or contact our team directly for assistance.
         </p>
       </div>
     </section>
 
     <section style="padding:56px 0 72px; background:#FFFFFF;">
-      <div class="w" style="max-width:1100px; margin:0 auto;">
-        <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1); border-radius:16px; box-sizing:border-box; overflow:hidden; position:relative; width:100%; background:#F4F4F4; box-shadow:0 6px 24px rgba(30,34,170,0.06);">
-          <iframe src="https://padlet.com/embed/3iq6u24i1bwjqwkn" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" title="Kandelia Community Resources Padlet" style="width:100%; height:640px; display:block; padding:0; margin:0;"></iframe>
-        </div>
-        <div style="text-align:center; margin-top:24px;">
-          <a href="https://padlet.com/embed/3iq6u24i1bwjqwkn" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Open Resource Board in New Tab →</a>
-        </div>
+      <div class="w text-center" style="max-width:760px; margin:0 auto;">
+        <p style="font-size:1.05rem; color:var(--text-body); line-height:1.7; margin-bottom:24px;">
+          Call <strong style="color:var(--navy);">206-760-1573</strong> or email <a href="mailto:help@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">help@kandelia.org</a> to connect with our High School and Family Program staff.
+        </p>
+        <a href="/get-help" class="btn btn-primary btn-lg">Explore Get Help Programs →</a>
       </div>
     </section>
 '''

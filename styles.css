@@ -7558,6 +7558,50 @@ button, a, [role="button"] {
   }
 }
 
+.mangrove-pattern-light {
+  background-color: #F6F8FC !important;
+  background-image: url('assets/kandelia_mangrove_pattern_light.png') !important;
+  background-repeat: repeat !important;
+  background-size: 520px auto !important;
+}
+
+.event-card.event-card-navy {
+  background-color: #1E22AA !important;
+  background-image: url('assets/kandelia_mangrove_pattern_navy.png') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #FFFFFF !important;
+}
+
+.event-card.event-card-navy .event-title {
+  color: #FFFFFF !important;
+}
+
+.event-card.event-card-navy .event-desc {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.event-card.event-card-navy .event-milestone-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+.section-testimonials {
+  background-color: #F7F9FC !important;
+  border-top: 1px solid rgba(30, 34, 170, 0.08) !important;
+  border-bottom: 1px solid rgba(30, 34, 170, 0.10) !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.inner-hero {
+  background-color: #F6F8FC !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(30, 34, 170, 0.12) !important;
+}
+
 .careers-group .badge {
   white-space: nowrap;
   flex-shrink: 0;
