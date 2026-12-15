@@ -340,9 +340,12 @@ home_html += f'''
                 Fifty years of weaving newcomers into the fabric of our community.
               </p>
 
-              <div class="event-cta-row" style="margin:4px 0 0;">
+              <div class="event-cta-row" style="margin:4px 0 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
                 <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">
                   Get Tickets →
+                </a>
+                <a class="btn btn-outline" href="assets/Kandelia-2027-Golden-Anniversary-Sponsorship.pdf" target="_blank" rel="noopener noreferrer" style="border-color:rgba(255,255,255,0.8); color:#FFFFFF;">
+                  View Sponsorship Opportunities
                 </a>
               </div>
             </div>
@@ -603,7 +606,7 @@ about_html += f'''
         <!-- Large Staff Group Photograph with Caption -->
         <div style="max-width:960px; margin:0 auto 48px;">
           <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
-            <img src="assets/image_9.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
+            <img src="assets/7B9A1052.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
           </div>
           <p style="font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:14px; text-align:center;">Kandelia dedicated staff & leadership team</p>
         </div>
