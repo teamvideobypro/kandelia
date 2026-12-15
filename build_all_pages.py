@@ -341,9 +341,9 @@ home_html += f'''
               </p>
 
               <div class="event-cta-row" style="margin:4px 0 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-                <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">
-                  Get Tickets →
-                </a>
+                <span class="event-ticket-btn" aria-disabled="true" style="cursor:default;">
+                  Get Tickets
+                </span>
                 <a class="btn btn-outline" href="assets/Kandelia-2027-Golden-Anniversary-Sponsorship.pdf" target="_blank" rel="noopener noreferrer" style="border-color:rgba(255,255,255,0.8); color:#FFFFFF;">
                   View Sponsorship Opportunities
                 </a>
