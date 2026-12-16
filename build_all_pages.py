@@ -341,9 +341,9 @@ home_html += f'''
               </p>
 
               <div class="event-cta-row" style="margin:4px 0 0; display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
-                <span class="event-ticket-btn" aria-disabled="true" style="cursor:default;">
-                  Get Tickets
-                </span>
+                <a class="event-ticket-btn" href="https://kandelia-bloom.kindful.com/e/golden50" target="_blank" rel="noopener noreferrer">
+                  Get Your Gala Tickets →
+                </a>
                 <a class="btn btn-outline" href="assets/Kandelia-2027-Golden-Anniversary-Sponsorship.pdf" target="_blank" rel="noopener noreferrer" style="border-color:rgba(255,255,255,0.8); color:#FFFFFF;">
                   View Sponsorship Opportunities
                 </a>
@@ -416,7 +416,7 @@ home_html += f'''
     </section>
 
     <!-- OUR IMPACT SECTION (4 ANIMATED COUNT-UP STATISTICS) -->
-    <section class="section-our-impact mangrove-pattern-light" id="our-impact" style="padding:80px 0; border-top:1px solid rgba(30,34,170,0.10);">
+    <section class="section-our-impact mangrove-leaves-light" id="our-impact" style="padding:64px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact</span>
@@ -502,7 +502,7 @@ about_html += f'''
     </section>
 
     <!-- 2. OUR HISTORY (VFA-TO-KANDELIA OVERVIEW + TIMELINE) -->
-    <section class="section-timeline mangrove-pattern-light" id="history" style="padding:80px 0;">
+    <section class="section-timeline mangrove-leaves-light" id="history" style="padding:64px 0;">
       <div class="w">
         <div class="section-header text-center" style="max-width:820px; margin:0 auto 44px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Our History • Five Decades</span>

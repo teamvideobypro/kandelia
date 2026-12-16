@@ -7660,6 +7660,50 @@ main section .text-center > .badge,
   display: none !important;
 }
 
+/* Selective Mangrove Leaves Background Texture (2 curated sections) */
+.mangrove-leaves-light {
+  background-image: linear-gradient(rgba(246, 248, 252, 0.88), rgba(246, 248, 252, 0.90)), url('assets/mangrove_leaves_bg.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Overall Layout Optimization across all pages */
+.w {
+  max-width: 1140px !important;
+}
+
+.inner-hero {
+  padding: 48px 0 38px !important;
+}
+
+.section-who-we-help,
+.section-our-impact,
+.section-testimonials,
+.section-timeline,
+.section-board,
+.section-donation-faq {
+  padding: 56px 0 !important;
+}
+
+.section-support-banner {
+  padding: 44px 0 !important;
+}
+
+@media (max-width: 768px) {
+  .inner-hero {
+    padding: 36px 0 28px !important;
+  }
+  .section-who-we-help,
+  .section-our-impact,
+  .section-testimonials,
+  .section-timeline,
+  .section-board,
+  .section-donation-faq {
+    padding: 40px 0 !important;
+  }
+}
+
 .careers-group .badge {
   white-space: nowrap;
   flex-shrink: 0;
