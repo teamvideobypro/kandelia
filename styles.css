@@ -7258,14 +7258,9 @@ select {
   font-weight: 500;
 }
 
-.story-dropcap-para::first-letter {
-  float: left;
-  font-size: 3.15rem;
-  line-height: 0.86;
-  padding-right: 10px;
-  padding-top: 4px;
-  font-weight: 700;
-  color: var(--coral);
+.story-full-body strong,
+.story-full-body b {
+  font-weight: 400 !important;
 }
 
 .story-pull-quote {

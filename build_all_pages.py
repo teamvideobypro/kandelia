@@ -1244,24 +1244,17 @@ stories_html += f'''
 
     <!-- PAGE HERO -->
     <section class="inner-hero" id="overview">
-      <div class="w inner-hero-content">
-        <span class="badge badge-teal">Stories &amp; Impact</span>
-        <h1 class="inner-hero-title">Stories &amp; Community Impact</h1>
-        <p class="inner-hero-lead">
-          Explore Kandelia’s 2026 Impact Report, verified program outcomes, and authentic newcomer journeys across King County.
-        </p>
+      <div class="w inner-hero-content" style="text-align:center;">
+        <h1 class="inner-hero-title">Stories &amp; Impact</h1>
+        <div style="max-width:760px; margin:24px auto 0; border-radius:20px; overflow:hidden; box-shadow:0 12px 32px rgba(30,34,170,0.12); border:1px solid rgba(42,210,201,0.25);">
+          <img src="assets/image_3.jpeg" alt="Kandelia students and community" style="width:100%; height:300px; object-fit:cover; display:block;">
+        </div>
       </div>
     </section>
 
     <!-- 1. FEATURED 2026 IMPACT REPORT (PINNED TO TOP) -->
-    <section class="section-report" id="metrics" style="padding:72px 0 56px; background-color:#FFFFFF;">
+    <section class="section-report" id="metrics" style="padding:56px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px; text-align:center; display:flex; flex-direction:column; align-items:center;">
-          <span class="badge badge-teal" style="margin-bottom:12px;">Featured Publication</span>
-          <h2>2026 Community Impact Report</h2>
-          <p class="lead" style="text-align:center; margin:0 auto;">Kandelia’s goal is for immigrant and refugee students to have equitable access and choice for educational and career opportunities.</p>
-        </div>
-
         <div class="pinned-report-card">
           <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
             <div>
@@ -1274,7 +1267,6 @@ stories_html += f'''
           </div>
 
           <div class="report-details-body">
-            <span class="badge badge-sage" style="margin-bottom:10px; background:#E6FAF9; color:#14857F; border-color:rgba(42,210,201,0.3);">Impact Report 2026</span>
             <h3>Serving Students, Families &amp; Communities</h3>
             <p>Read the full 2026 Impact Report PDF for program outcomes across Youth Programs, Family Programs, and Kandelia &amp; Seattle World School Summer Academy.</p>
             <ul class="report-datapoints">
@@ -1284,50 +1276,18 @@ stories_html += f'''
               <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>26</strong> countries represented among program participants</li>
             </ul>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download 2026 Impact Report (PDF)&nbsp;→</a>
-              <a href="/impact-report-2026" class="btn btn-outline">View Report Page</a>
+              <a href="/impact-report-2026" class="btn btn-primary">View Full Report</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. KEY IMPACT STATISTICS (VERIFIED 2026 IMPACT REPORT PDF FIGURES) -->
-    <section class="section-our-impact mangrove-pattern-light" id="impact-stats" style="padding:64px 0; border-top:1px solid rgba(30,34,170,0.10); border-bottom:1px solid rgba(30,34,170,0.10);">
+    <!-- 2. STORIES FROM OUR COMMUNITY (12 TOTAL CARDS) -->
+    <section style="padding:56px 0 72px; background-color:#FFFFFF;" id="stories-grid-container">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">2026 Report Highlights</span>
-          <h2>Key Impact Statistics</h2>
-        </div>
-
-        <div class="milestones-4grid">
-          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
-            <div class="impact-count" data-target="739" style="font-size:2.6rem; font-weight:700; color:var(--navy); line-height:1.15; margin-bottom:10px;">739</div>
-            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">community members served</p>
-          </div>
-          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
-            <div class="impact-count" data-target="200" style="font-size:2.6rem; font-weight:700; color:var(--teal-dark); line-height:1.15; margin-bottom:10px;">200</div>
-            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">parents and caregivers served</p>
-          </div>
-          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
-            <div class="impact-count" data-target="143" style="font-size:2.6rem; font-weight:700; color:var(--coral); line-height:1.15; margin-bottom:10px;">143</div>
-            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">high school students served</p>
-          </div>
-          <div class="milestone-card-clean" style="text-align:center; background:#FFFFFF;">
-            <div class="impact-count" data-target="26" style="font-size:2.6rem; font-weight:700; color:#2A6615; line-height:1.15; margin-bottom:10px;">26</div>
-            <p style="font-size:1rem; color:var(--text-body); font-weight:600; margin:0;">countries represented among our program participants</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. LATEST STORIES (9 ROOTS & ROUTES + 2 RECENT UPDATES) -->
-    <section style="padding:80px 0; background-color:#FFFFFF;" id="stories-grid-container">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-sage" style="margin-bottom:12px;">Participant Journeys &amp; Recent Updates</span>
-          <h2>Latest Stories</h2>
-          <p class="lead">Click on any story card to read the full narrative directly on this page.</p>
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
+          <h2>Stories From Our Community</h2>
         </div>
 
         <div class="stories-3col-grid">
@@ -1753,46 +1713,20 @@ stories_html += f'''
               </div>
             </div>
           </div>
+
+          <!-- Placeholder Story Card #12 -->
+          <div class="story-square-card" style="cursor:default;">
+            <img src="assets/image_1.jpeg" alt="Community Story Coming Soon" class="story-square-img" loading="lazy">
+            <div class="story-square-body">
+              <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:8px;">Community Story Coming Soon</h3>
+              <p style="color:var(--text-body); line-height:1.6; font-size:0.96rem; margin-bottom:0;">New stories from Kandelia students, families, and alumni will be shared here soon.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. PAST UPDATES & ARCHIVE (EXPANDABLE / SECONDARY) -->
-    <section class="section-archive" id="archive" style="padding:64px 0 80px; background-color:#F8FAFC; border-top:1px solid rgba(30,34,170,0.08);">
-      <div class="w" style="max-width:920px; margin:0 auto;">
-        <div class="section-header text-center" style="max-width:700px; margin:0 auto 32px;">
-          <span class="badge badge-blue" style="margin-bottom:10px;">Historical Newsletter Archive</span>
-          <h2 style="font-size:1.75rem;">Past Updates &amp; Archive</h2>
-          <p class="lead" style="font-size:0.98rem;">Previous seasonal program recaps preserved with their original dates and historical context.</p>
-        </div>
-
-        <div class="faq-list" style="display:flex; flex-direction:column; gap:16px;">
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Summer School 2024 Recap (Archived • Summer 2024)</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner" style="padding-top:8px;">
-                <img src="assets/updates/IMG_1606-300x169.jpg" alt="Summer School 2024 students and field trip" style="width:100%; max-width:480px; height:auto; border-radius:12px; margin-bottom:16px; display:block;" loading="lazy">
-                <div class="story-editorial-article"><p style="margin-bottom:1.25rem; line-height:1.7;">This summer Kandelia ran another successful Summer School program in partnership with Seattle World School and Seattle Parks and Recreation. This program prevents summer learning loss, provides opportunities to practice English, and helps students catch up in core classes. Students also had hands-on learning opportunities while exploring the Seattle region thanks to weekly field trips planned in collaboration with Seattle Parks and Recreation. Field trip destinations included the Ballard Locks, the Duwamish LongHouse, the Museum of Flight, the Northwest African American Museum, and Bainbridge Island. Students who attended 80% or more of classes earned .5 credit towards graduation, as well as a $500 stipend. Stipends help offset the opportunity cost of attending school instead of getting a summer job, and makes a huge difference in student engagement.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Summer School by the Numbers</h3><ul style="list-style:disc; padding-left:22px; margin-bottom:1.25rem; line-height:1.7;"><li>127 students registered, 100 participated, 89 attended at least 80% of programs, receiving $500 and 0.5 elective credit for HS</li><li>32 students participated in after summer school programs (music and open gym)</li><li>Kandelia supported 13 students to get their checks cashed at Umpqua bank</li><li>Survey Results: Kandelia classes help me build new skills –  94% Offers classes I’m interested in –  92% I feel safe –  96% I am able to practice and improve my English – 100% I see staff members as trusted adults – 96% I can be myself in programs – 96%</li><li>Kandelia classes help me build new skills –  94%</li><li>Offers classes I’m interested in –  92%</li><li>I feel safe –  96%</li><li>I am able to practice and improve my English – 100%</li><li>I see staff members as trusted adults – 96%</li><li>I can be myself in programs – 96%</li></ul></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Fall Programs Update (Archived • October / Fall Seasonal Update)</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner" style="padding-top:8px;">
-                <img src="assets/updates/DSC00283-300x200.jpg" alt="Kandelia Fall Programs community gathering" style="width:100%; max-width:480px; height:auto; border-radius:12px; margin-bottom:16px; display:block;" loading="lazy">
-                <div class="story-editorial-article"><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Strategic Planning and Kandelia’s Three Core Pillars</h3><p style="margin-bottom:1.25rem; line-height:1.7;">Over the past year, we’ve been working on strategic planning to ensure we’re using Kandelia’s resources to best meet immigrant and refugee community needs. Through many focus groups and listening sessions, we identified three areas of need that align with Kandelia’s strengths. Based on these findings, we are realigning our programs around three core pillars:</p><p style="margin-bottom:1.25rem; line-height:1.7;">Language equity , including English language acquisition, home language support, and advocacy and capacity building to help schools and other systems better support English language learners.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Educational systems navigation , focused on supporting students and families to navigate school from middle and high school through the transition to post-secondary education.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Employment and career navigation , including job readiness training, career exploration, and systems navigation.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Youth Programs</h3><p style="margin-bottom:1.25rem; line-height:1.7;">On October 11th, Kandelia hosted a Back to School Fair where students and families could learn about local resources including our own youth programs, eat some free food, meet new and old friends, and get excited for the school year. We even had a photo booth! We’re so grateful to our community partners Bethany Presbyterian Church and Community Health Plan of Washington who made this event possible with their sponsorships! It was a great day to connect with students and build excitement around a new school year.</p><p style="margin-bottom:1.25rem; line-height:1.7;">This fall we are launching a mentorship program for students at Seattle World School. Kandelia has always excelled at providing a safe place for students to build connections with trusted adults. This mentorship program builds upon and formalizes this skillset to provide consistent support to students in need of extra intervention and support. Each Friday, students have the opportunity to drop in to spend time with members of our Youth Program staff, talk through any struggles they’re experiencing, and get support, advice, and connections to any resources they might need.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia is launching a Job Readiness Training series that is specifically tailored to newcomers, and to the needs of our current students. The JRT program includes 3-4 week long series covering different topics, during which students meet once a week. Our first series is called “Get Hired” and is focused on how to build a resume, how to find jobs, how to apply, and all the other hard skills needed to find employment. Our second series is called “Follow your Dreams” and will introduce students to potential career paths through classes, field trips, and guest speakers. This JRT program is built in collaboration with SWS to ensure we’re not duplicating the school’s work in this area.</p><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia’s English classes continue to be an important resource for students hoping to increase their English skills. We will be holding weekly Beginner’s English classes where students can build on their school day English learning. Additionally, we’re offering a Conversation Club, where students can practice English in fun, real world settings – like a trip to the grocery store to practice vocabulary about food and money.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Family Programs</h3><p style="margin-bottom:1.25rem; line-height:1.7;">Kandelia’s Family Programs run on the calendar year, which means we’ll begin enrolling new families into the program in the next few months. These classes continue to be well attended and are an important resource for the families and guardians of Seattle World School Students. Current classes include digital literacy, English for beginners, English conversation, social classes, as well as workshops and engagement events throughout the year to support self-sufficiency and foster community building.</p><h3 style="font-size:1.15rem; color:var(--navy); margin:18px 0 10px;">Food Access</h3><p style="margin-bottom:1.25rem; line-height:1.7;">This October we resumed our weekly food bag program where we provide fresh fruits, vegetables, meats, pantry staples, and culturally relevant foods for our students and families, available to be picked up from SWS each Thursday. Ahead of school breaks, we also provide supplemental groceries, basic necessities, and gift cards to grocery stores. Additionally, our Community Resource Coordinator will work closely with families throughout the year to assess needs and connect them with community resources. Starting next summer, we plan to connect each family with a local food bank and other community resources they can access more conveniently within their own neighborhoods, many of which are outside the SWS area of Seattle.</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <!-- 4. PAST UPDATES & ARCHIVE REMOVED PER CLIENT REVIEW -->
       </div>
     </section>
   </main>
