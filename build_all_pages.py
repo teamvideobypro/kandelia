@@ -611,6 +611,32 @@ about_html += f'''
           <p style="font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:14px; text-align:center;">Kandelia dedicated staff & leadership team</p>
         </div>
 
+        <!-- Co-Executive Directors (Separate 2-Card Container) -->
+        <div style="max-width:760px; margin:0 auto 32px;">
+          <div style="background:#FFFFFF; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.14); box-shadow:0 4px 16px rgba(30,34,170,0.04);">
+            <div style="text-align:center; margin-bottom:22px;">
+              <h3 style="font-size:1.45rem; color:var(--navy); font-weight:700; margin:0 0 6px;">Co-Executive Directors</h3>
+              <p style="font-size:0.94rem; color:var(--text-muted); margin:0;">Guiding Kandelia’s vision, programs, and community partnerships.</p>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:24px;">
+              <div style="background:#F8FAFC; border-radius:16px; padding:16px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
+                <div style="aspect-ratio:4/5; border-radius:12px; overflow:hidden; margin-bottom:12px; background:#E2E8F0;">
+                  <img src="assets/co_exec_kristina.png" alt="Kristina — Co-Executive Director" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" loading="lazy">
+                </div>
+                <div style="font-weight:700; color:var(--navy); font-size:1.08rem;">Kristina</div>
+                <div style="font-size:0.88rem; color:var(--text-muted); margin-top:3px;">Co-Executive Director</div>
+              </div>
+              <div style="background:#F8FAFC; border-radius:16px; padding:16px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
+                <div style="aspect-ratio:4/5; border-radius:12px; overflow:hidden; margin-bottom:12px; background:#E2E8F0;">
+                  <img src="assets/co_exec_tamthy.png" alt="Tamthy — Co-Executive Director" style="width:100%; height:100%; object-fit:cover; object-position:top center; display:block;" loading="lazy">
+                </div>
+                <div style="font-weight:700; color:var(--navy); font-size:1.08rem;">Tamthy</div>
+                <div style="font-size:0.88rem; color:var(--text-muted); margin-top:3px;">Co-Executive Director</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
         <!-- All Staff Team & Program Coordinators (Direct from kandelia.org) -->
         <div style="max-width:960px; margin:40px auto 0;">
