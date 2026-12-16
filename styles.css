@@ -7673,6 +7673,19 @@ main section .text-center > .badge,
   max-width: 1140px !important;
 }
 
+.main-nav {
+  gap: 20px !important;
+}
+
+.main-nav .nav-link,
+.header-container .btn-coral {
+  white-space: nowrap !important;
+}
+
+.main-nav .nav-link {
+  font-size: 0.94rem !important;
+}
+
 .inner-hero {
   padding: 48px 0 38px !important;
 }
