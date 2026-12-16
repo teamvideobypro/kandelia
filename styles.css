@@ -7662,7 +7662,7 @@ main section .text-center > .badge,
 
 /* Selective Mangrove Leaves Background Texture (2 curated sections) */
 .mangrove-leaves-light {
-  background-image: linear-gradient(rgba(246, 248, 252, 0.88), rgba(246, 248, 252, 0.90)), url('assets/mangrove_leaves_bg.jpg') !important;
+  background-image: linear-gradient(rgba(246, 248, 252, 0.62), rgba(246, 248, 252, 0.68)), url('assets/mangrove_leaves_bg.jpg') !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
