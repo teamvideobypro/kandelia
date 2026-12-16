@@ -462,21 +462,26 @@ about_html += f'''
 
     <!-- PAGE HERO (MISSION RESTATED) -->
     <section class="inner-hero" id="mission">
-      <div class="w inner-hero-content">
-        <span class="badge badge-sage">About Us</span>
-        <h1 class="inner-hero-title">About Kandelia</h1>
-        <p class="inner-hero-lead">
-          "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
-        </p>
+      <div class="w inner-hero-content" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:32px; align-items:center;">
+        <div>
+          <span class="badge badge-sage">About Us</span>
+          <h1 class="inner-hero-title">About Kandelia</h1>
+          <p class="inner-hero-lead" style="margin-bottom:0;">
+            "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
+          </p>
+        </div>
+        <div style="border-radius:20px; overflow:hidden; box-shadow:0 12px 32px rgba(30,34,170,0.12); border:1px solid rgba(42,210,201,0.25);">
+          <img src="assets/image_1.jpeg" alt="Kandelia community members" style="width:100%; height:260px; object-fit:cover; display:block;">
+        </div>
       </div>
     </section>
 
     <!-- 1. OUR STORY (VIDEO) -->
-    <section class="section-our-story" id="our-story" style="padding:80px 0; background-color:#FFFFFF;">
+    <section class="section-our-story" id="our-story" style="padding:56px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:780px; margin:0 auto 36px;">
+        <div class="section-header text-center" style="max-width:780px; margin:0 auto 28px;">
           <span class="badge badge-coral" style="margin-bottom:12px;">Our Story</span>
-          <h2>Hear Our Story</h2>
+          <h2>Our Name</h2>
           <p class="lead">
             Born over 40 years ago as the Vietnamese Friendship Association (VFA), Kandelia honors our heritage while expanding support to all immigrant and refugee youth and families.
           </p>
@@ -486,24 +491,18 @@ about_html += f'''
           <div style="position:relative; width:100%; aspect-ratio:16/9; border-radius:20px; overflow:hidden; box-shadow:0 8px 28px rgba(30,34,170,0.08); background:#0B0E2D;">
             <iframe src="https://www.youtube.com/embed/Taw6qW1OS8I" title="Kandelia Story Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%; border:0;"></iframe>
           </div>
-          <p style="margin-top:14px; font-size:0.95rem; color:var(--text-muted);">
-            <a href="https://youtu.be/Taw6qW1OS8I" target="_blank" rel="noopener noreferrer" style="color:var(--navy); font-weight:700; text-decoration:underline;">Click here to hear our story on YouTube →</a>
-          </p>
         </div>
       </div>
     </section>
 
     <!-- 2. OUR HISTORY (VFA-TO-KANDELIA OVERVIEW + TIMELINE) -->
-    <section class="section-timeline mangrove-leaves-light" id="history" style="padding:64px 0;">
+    <section class="section-timeline" id="history" style="padding:48px 0; background-color:#F6F8FC;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:820px; margin:0 auto 44px;">
+        <div class="section-header text-center" style="max-width:820px; margin:0 auto 36px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Our History • Five Decades</span>
-          <h2>From VFA to Kandelia (1978–2028)</h2>
-          <p class="lead" style="margin-bottom:16px;">
+          <h2>Our History</h2>
+          <p class="lead" style="margin-bottom:0;">
             Kandelia was born over 40 years ago as the Vietnamese Friendship Association (VFA) to support Vietnamese immigrants and refugees moving to Seattle after the Vietnam war by responding to short-term resettlement needs.
-          </p>
-          <p style="font-size:1.02rem; color:var(--text-body); line-height:1.7; margin:0;">
-            Our new name honors our Vietnamese heritage and reflects what our families and students have experienced. Kandelias are a type of mangrove found in Vietnam and many other Asian countries whose seedlings can travel great distances before taking root in a new home—and over the years, we expanded to serve all immigrant and refugee communities by focusing on youth development, education, and whole family support.
           </p>
         </div>
 
@@ -544,11 +543,11 @@ about_html += f'''
     </section>
 
     <!-- 3. OUR WORK (3 COLUMNS: IMAGE, HEADER BELOW, OVERVIEW) -->
-    <section class="section-our-work" id="our-work" style="padding:80px 0; background-color:#FFFFFF;">
+    <section class="section-our-work" id="our-work" style="padding:56px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Our Work</span>
-          <h2>How We Serve Our Community</h2>
+          <h2>Our Work</h2>
           <p class="lead">Centering youth, partnering with whole families, and convening regional allies across King County.</p>
         </div>
 
@@ -586,28 +585,25 @@ about_html += f'''
       </div>
     </section>
 
-    <!-- STAFF PHOTO SECTION (LARGE GROUP PHOTO WITH "Kandelia staff" CAPTION DIRECTLY BELOW) -->
-    <section class="section-staff" id="team" style="padding:80px 0; background-color:#FFFFFF;">
+    <!-- STAFF PHOTO SECTION (LARGE GROUP PHOTO) -->
+    <section class="section-staff" id="team" style="padding:56px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 28px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Our Team</span>
-          <h2>Kandelia Staff & Leadership</h2>
-          <p class="lead">Experienced educators, youth advocates, and community organizers with deep roots in King County.</p>
+          <h2>Our Team</h2>
         </div>
 
-        <!-- Large Staff Group Photograph with Caption -->
-        <div style="max-width:960px; margin:0 auto 48px;">
+        <!-- Large Staff Group Photograph -->
+        <div style="max-width:960px; margin:0 auto 40px;">
           <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
             <img src="assets/7B9A1052.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
           </div>
-          <p style="font-size:1.05rem; font-weight:600; color:var(--navy); margin-top:14px; text-align:center;">Kandelia dedicated staff & leadership team</p>
         </div>
 
-        <!-- Co-Executive Directors (Separate 2-Card Container matching Board Card Style) -->
-        <div style="max-width:760px; margin:0 auto 32px;">
+        <!-- Leadership (2 Co-Executive Directors) -->
+        <div style="max-width:760px; margin:0 auto 0;">
           <div style="text-align:center; margin-bottom:22px;">
-            <h3 style="font-size:1.45rem; color:var(--navy); font-weight:700; margin:0 0 6px;">Co-Executive Directors</h3>
-            <p style="font-size:0.94rem; color:var(--text-muted); margin:0;">Guiding Kandelia’s vision, programs, and community partnerships.</p>
+            <h3 style="font-size:1.45rem; color:var(--navy); font-weight:700; margin:0;">Leadership</h3>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:24px;">
             <div class="board-card-enhanced" style="cursor:default;">
@@ -615,17 +611,24 @@ about_html += f'''
                 <img src="assets/co_exec_kristina.png" alt="Kristina — Co-Executive Director" loading="lazy">
               </div>
               <h3 class="board-member-name">Kristina</h3>
-              <div class="board-member-role" style="margin-bottom:0;">Co-Executive Director</div>
+              <div class="board-member-role" style="margin-bottom:6px;">Co-Executive Director</div>
+              <p style="font-size:0.9rem; color:var(--text-body); margin:0; line-height:1.5;">Bio coming soon.</p>
             </div>
             <div class="board-card-enhanced" style="cursor:default;">
               <div class="board-member-photo-frame">
                 <img src="assets/co_exec_tamthy.png" alt="Tamthy — Co-Executive Director" loading="lazy">
               </div>
               <h3 class="board-member-name">Tamthy</h3>
-              <div class="board-member-role" style="margin-bottom:0;">Co-Executive Director</div>
+              <div class="board-member-role" style="margin-bottom:6px;">Co-Executive Director</div>
+              <p style="font-size:0.9rem; color:var(--text-body); margin:0; line-height:1.5;">Bio coming soon.</p>
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
+    <section class="section-board" id="board" style="padding:56px 0; background-color:#F0F2FA;">
 
         <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
         <!-- All Staff Team & Program Coordinators (Direct from kandelia.org) -->
@@ -712,7 +715,7 @@ for idx, board in enumerate(site_data.BOARD_MEMBERS):
                data-role="{escaped_role}"
                data-tenure="{escaped_subline}"
                data-bio="{escaped_bio}"
-               data-quote="{escaped_quote}"
+               data-quote=""
                data-photo="{photo_src}">
             <div class="board-member-photo-frame">
               <img src="{photo_src}" alt="{escaped_name}" loading="lazy">
@@ -733,7 +736,7 @@ for idx, board in enumerate(site_data.BOARD_MEMBERS):
 about_html += f'''        </div>
 
         <div style="max-width:720px; margin:40px auto 0; background:#FFFFFF; border-radius:18px; padding:24px 28px; border:1px solid rgba(30,34,170,0.14); text-align:center; box-shadow:0 4px 14px rgba(30,34,170,0.04);">
-          <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Interested in joining our board?</h3>
+          <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Interested in joining our team?</h3>
           <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
             Kandelia is seeking applicants for at-large positions on our Board of Directors committed to serving immigrant and refugee communities.
           </p>
@@ -751,10 +754,10 @@ about_html += f'''        </div>
 
 {get_testimonial_carousel_html(
     "staff-board-carousel",
-    heading="Board & Leadership Perspectives",
+    heading="",
     custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"],
-    badge="Board Voices",
-    lead="Perspectives from Kandelia’s Board of Directors."
+    badge="",
+    lead=""
 )}
 
 '''

@@ -6141,6 +6141,7 @@ h1, h2, h3, .hero-title, .event-title, .inner-hero-title, .section-header h2 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 
@@ -7381,7 +7382,7 @@ select {
 }
 
 .bio-highlight {
-  font-weight: 600;
+  font-weight: 400;
   color: inherit;
 }
 
