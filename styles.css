@@ -7670,7 +7670,8 @@ main section .text-center > .badge,
 
 /* Overall Layout Optimization across all pages */
 .w {
-  max-width: 1080px !important;
+  max-width: 1240px !important;
+  padding-inline: 24px !important;
 }
 
 .event-banner-section {
