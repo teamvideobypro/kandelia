@@ -7670,7 +7670,16 @@ main section .text-center > .badge,
 
 /* Overall Layout Optimization across all pages */
 .w {
-  max-width: 1140px !important;
+  max-width: 1080px !important;
+}
+
+.event-banner-section {
+  padding: 36px 0 !important;
+  margin: 0 !important;
+}
+
+.event-card.event-card-navy {
+  padding: 32px 40px !important;
 }
 
 .main-nav {
@@ -7687,7 +7696,7 @@ main section .text-center > .badge,
 }
 
 .inner-hero {
-  padding: 48px 0 38px !important;
+  padding: 44px 0 36px !important;
 }
 
 .section-who-we-help,
@@ -7696,7 +7705,7 @@ main section .text-center > .badge,
 .section-timeline,
 .section-board,
 .section-donation-faq {
-  padding: 56px 0 !important;
+  padding: 48px 0 !important;
 }
 
 .section-support-banner {
