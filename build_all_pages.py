@@ -595,6 +595,9 @@ about_html += f'''
           <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
             <img src="assets/7B9A1052.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
           </div>
+          <p style="max-width:760px; margin:20px auto 0; text-align:center; font-size:1rem; color:var(--text-body); line-height:1.65;">
+            Our team of experienced educators, youth advocates, and community navigators partners directly with immigrant and refugee students and families across King County, providing culturally affirming mentorship, language access, and whole-family support.
+          </p>
         </div>
 
         <!-- Leadership (2 Co-Executive Directors) -->
