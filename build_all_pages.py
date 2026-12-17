@@ -1759,242 +1759,52 @@ giving_html += f'''
           Every contribution directly equips newly arrived immigrant and refugee youth and families with the mentorship, language access, and emergency relief they need to thrive.
         </p>
 
-        <div class="giving-trust-pills">
-          <div class="giving-trust-pill">{ICON_CHECK} 501(c)(3) Tax Deductible</div>
-          <div class="giving-trust-pill">{ICON_CHECK} 100% Program Allocation</div>
-          <div class="giving-trust-pill">{ICON_CHECK} Secure Kindful Gateway</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- THREE GIVING CARDS + SINGLE PROMINENT CENTERED GIVE BUTTON -->
-    <section class="section-impact-tiers" id="tiers" style="padding:80px 0; background-color:#FFFFFF;">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 20px;">
-          <span class="badge badge-sage" style="margin-bottom:12px;">Direct Community Outcomes</span>
-          <h2>Featured Giving Tiers</h2>
-          <p class="lead">See exactly how your gift translates into tangible resources for immigrant and refugee students and families.</p>
-        </div>
-
-        <div class="giving-tiers-3grid">
-          <!-- Card 1: $50 -->
-          <div class="tier-card-clean">
-            <span class="badge badge-sage" style="width:fit-content;">Newcomer Essentials</span>
-            <div class="tier-amount">$50</div>
-            <div class="tier-title">Student Starter Pack</div>
-            <p class="tier-outcome">
-              Provides essential school supplies, bilingual orientation folders, and public transit passes for a newly arrived high school student entering King County public schools.
-            </p>
-          </div>
-
-          <!-- Card 2: $100 -->
-          <div class="tier-card-clean" style="border-color:var(--teal); box-shadow:0 8px 24px rgba(42,210,201,0.12);">
-            <span class="badge badge-teal" style="width:fit-content;">Academic Mentorship</span>
-            <div class="tier-amount" style="color:var(--teal-dark);">$100</div>
-            <div class="tier-title">1-on-1 Tutoring & ELL Guidance</div>
-            <p class="tier-outcome">
-              Funds 4 hours of dedicated after-school tutoring, English language navigation, and college application mentoring for an immigrant or refugee student.
-            </p>
-          </div>
-
-          <!-- Card 3: $250 -->
-          <div class="tier-card-clean">
-            <span class="badge badge-blue" style="width:fit-content;">Family Stability</span>
-            <div class="tier-amount">$250</div>
-            <div class="tier-title">Family Digital Access & Navigation</div>
-            <p class="tier-outcome">
-              Funds one full month of adult digital literacy training, family computer lab access, and direct support navigating school district portals and housing benefits.
-            </p>
-          </div>
-        </div>
-
-        <!-- SINGLE PROMINENT CENTERED GIVE BUTTON -->
-        <div class="single-give-cta-wrap">
-          <a class="btn btn-coral btn-lg" style="padding:16px 48px; font-size:1.15rem; font-weight:700; border-radius:var(--radius-pill); box-shadow:0 8px 24px rgba(244,54,76,0.35);" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
-            Give to Kandelia →
+        <div style="margin-top:24px;">
+          <a class="btn btn-coral btn-lg" style="padding:14px 36px; font-size:1.05rem; font-weight:700; border-radius:var(--radius-pill); box-shadow:0 8px 24px rgba(244,54,76,0.3);" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
+            Donate on Kindful →
           </a>
         </div>
       </div>
     </section>
 
-    <!-- MONTHLY DONOR! HIGHLIGHT SECTION -->
-    <section class="section-monthly-donor" id="monthly-donor">
+    <!-- WAYS TO GIVE (3 CARDS) -->
+    <section class="section-impact-tiers" id="tiers" style="padding:64px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="monthly-donor-card">
-          <div class="monthly-donor-content">
-            <span class="badge badge-coral" style="margin-bottom:8px;">Flourishing Circle</span>
-            <h3>Monthly Donor!</h3>
-            <p>
-              Join our community of monthly donors. Steady, predictable gifts help Kandelia plan ahead and keep English classes, mentorship, and career exploration going year-round for newly arrived youth and families.
-            </p>
-          </div>
-          <div class="monthly-donor-action">
-            <a class="btn btn-primary btn-lg" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
-              Become a Monthly Donor →
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MORE MEANINGFUL WAYS TO SUPPORT KANDELIA (REMOVED MONTHLY GIVING AS REQUESTED) -->
-    <section class="section-ways-to-give" style="padding:80px 0; background-color:#FFFFFF;">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-green" style="margin-bottom:12px;">Diverse Giving Options</span>
-          <h2>More Meaningful Ways to Support Kandelia</h2>
-          <p class="lead">From workplace matching gifts to vehicle donations, there are many flexible pathways to advance refugee and immigrant equity.</p>
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+          <h2>Ways to Give</h2>
         </div>
 
-        <div class="giving-options-grid">
-          <!-- Option 1: Employer Gift Matching -->
-          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 4px 14px rgba(30,34,170,0.04); display:flex; flex-direction:column;">
-            <div class="way-icon-bubble" style="background:#F4FBE8; color:#2A6615; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
-              {ICON_GIFT}
-            </div>
-            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Employer Matching Gifts</h3>
-            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
-              Double or triple your impact! Major employers (Microsoft, Boeing, Starbucks, Google) match charitable gifts 1:1. Request a match through your company portal.
+        <div class="giving-tiers-3grid">
+          <!-- Card 1: Become a Monthly Donor -->
+          <div class="tier-card-clean">
+            <div class="tier-title" style="margin-top:0;">Become a Monthly Donor</div>
+            <p class="tier-outcome">
+              Steady, predictable gifts help Kandelia plan ahead and keep English classes, mentorship, and career exploration going year-round for newly arrived youth and families.
             </p>
-            <div style="margin-top:auto;">
-              <a href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Check Match →</a>
+            <div style="margin-top:auto; padding-top:16px;">
+              <a class="btn btn-primary btn-sm" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">Give Monthly →</a>
             </div>
           </div>
 
-          <!-- Option 2: DAFs & Stock -->
-          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:1px solid rgba(42,210,201,0.25); box-shadow:0 4px 14px rgba(30,34,170,0.04); display:flex; flex-direction:column;">
-            <div class="way-icon-bubble" style="background:#E6FAF9; color:#14857F; width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
-              {ICON_BANK}
-            </div>
-            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Donor-Advised Funds (DAF)</h3>
-            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
-              Recommend a grant from your DAF or make direct wire transfers to receive optimal tax benefits while uplifting our communities.
+          <!-- Card 2: Make a One-Time Gift -->
+          <div class="tier-card-clean" style="border-color:var(--teal); box-shadow:0 8px 24px rgba(42,210,201,0.12);">
+            <div class="tier-title" style="margin-top:0;">Make a One-Time Gift</div>
+            <p class="tier-outcome">
+              Every contribution directly equips newly arrived immigrant and refugee youth and families with tutoring, digital access, and emergency relief.
             </p>
-            <div style="margin-top:auto;">
-              <button type="button" class="btn btn-outline btn-sm open-daf-modal">Give via DAF / Wire →</button>
+            <div style="margin-top:auto; padding-top:16px;">
+              <a class="btn btn-coral btn-sm" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">Donate Now →</a>
             </div>
           </div>
 
-          <!-- Option 3: Dedicated Vehicle Donation Card -->
-          <div class="way-card" style="background:#FFFFFF; border-radius:20px; padding:28px 24px; border:2px solid rgba(42,210,201,0.40); box-shadow:0 8px 20px rgba(42,210,201,0.08); display:flex; flex-direction:column;">
-            <div class="way-icon-bubble" style="background:#ECEEFF; color:var(--teal); width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin-bottom:18px;">
-              {ICON_CAR}
-            </div>
-            <h3 class="way-title" style="font-size:1.2rem; color:var(--navy); margin-bottom:10px;">Vehicle Donation Program</h3>
-            <p class="way-desc" style="font-size:0.95rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
-              The proceeds from your vehicle will directly benefit Kandelia's programs. Both Kandelia and CARS are 501(c)(3) nonprofit organizations, and donations through this program are tax deductible. Click the link below to fuel brighter futures!
+          <!-- Card 3: Donate a Vehicle -->
+          <div class="tier-card-clean">
+            <div class="tier-title" style="margin-top:0;">Donate a Vehicle</div>
+            <p class="tier-outcome">
+              The proceeds from your vehicle will help support our programs for newly arrived immigrant and refugee youth and families.
             </p>
-            <div style="margin-top:auto;">
-              <a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">
-                CARS Donation →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MOVING TESTIMONIALS CAROUSEL (ALSO ON GIVING PAGE AS REQUESTED) -->
-    {get_testimonial_carousel_html("giving-testimonials-carousel")}
-
-    <!-- DONATION & STEWARDSHIP FAQ ACCORDION (NO INTERNAL NOTES) -->
-    <section class="section-donation-faq mangrove-pattern-light" id="faq" style="padding:80px 0; border-top:1px solid rgba(30,34,170,0.10);">
-      <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">Frequently Asked Questions</span>
-          <h2>Donation & Stewardship FAQ</h2>
-          <p class="lead">We believe in complete financial transparency, responsible stewardship, and making giving seamless and secure.</p>
-        </div>
-
-        <div class="faq-wrapper" style="max-width:820px; margin:0 auto;">
-          <!-- FAQ 1 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Is my donation tax-deductible?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Yes, absolutely. Kandelia is a registered 501(c)(3) tax-exempt non-profit organization recognized by the IRS. Contributions are fully tax-deductible to the maximum extent permitted by federal and state law. Immediately after your transaction completes through our Kindful gateway, you will receive an official digital tax receipt for your records.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 2 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How are my donation dollars allocated?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Over 85% of every dollar goes directly into youth academic mentorship, adult digital literacy workshops, bilingual staff compensation, and direct emergency family relief funds across King County.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 3 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>Can I set up a recurring monthly donation?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Yes! When donating on our Kindful portal, simply select "Monthly" instead of "One-time". Recurring donations can be modified, paused, or cancelled at any time directly through your donor dashboard.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 4 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>What payment methods are accepted?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Our secure Kindful checkout accepts all major credit and debit cards (Visa, MasterCard, American Express, Discover), direct ACH bank transfers, Apple Pay, and Google Pay. We also welcome physical checks mailed to our Seattle office.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 5 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does employer matching work?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Thousands of companies match charitable donations dollar-for-dollar. After donating, search for "Kandelia" in your employer's CSR portal (e.g., Benevity, CyberGrants, YourCause) and submit your receipt. Email info@kandelia.org if you need assistance.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 6 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How does vehicle donation with CARS work?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Donating your vehicle is quick and convenient. Visit our official CARS portal at careasy.org/kandelia or call their toll-free assistance line. CARS arranges complimentary vehicle pickup, completes the sale, delivers tax documentation, and passes the net proceeds directly to Kandelia.
-              </div>
-            </div>
-          </div>
-
-          <!-- FAQ 7 -->
-          <div class="faq-item">
-            <button class="faq-question" aria-expanded="false">
-              <span>How can I give by check or offline pledge?</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Please make checks payable to <strong>Kandelia</strong> and mail to: <strong>PO Box 28058, Seattle, WA 98118</strong> (or visit our Columbia City office at <strong>3829B S. Edmunds St. Box 9, Seattle, WA 98118</strong> — from I-5S or I-5N take exit 163A Columbian Way down to Rainier, turn right onto Rainier, go two blocks and turn left onto Edmunds Street, one unit left of Empire Espresso). For other donation options, please email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a>.
-              </div>
+            <div style="margin-top:auto; padding-top:16px;">
+              <a class="btn btn-outline btn-sm" href="https://careasy.org/nonprofit/kandelia" target="_blank" rel="noopener">CARS Donation →</a>
             </div>
           </div>
         </div>
