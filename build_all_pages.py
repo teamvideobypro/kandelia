@@ -958,94 +958,95 @@ ways_html += f'''
 
     <!-- PAGE HERO -->
     <section class="inner-hero" id="overview">
-      <div class="w inner-hero-content">
+      <div class="w inner-hero-content" style="text-align:center;">
         <span class="badge badge-green">Take Action &amp; Give</span>
         <h1 class="inner-hero-title">Ways to Give &amp; Take Action</h1>
-        <p class="inner-hero-lead">
+        <p class="inner-hero-lead" style="margin-bottom:24px;">
           Your partnership ensures immigrant and refugee youth stay on track to graduate, while equipping newcomer parents with the tools to build economic resilience.
         </p>
+        <div style="max-width:760px; margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 12px 32px rgba(30,34,170,0.12); border:1px solid rgba(42,210,201,0.25);">
+          <img src="assets/image_4.jpeg" alt="Kandelia community gathering" style="width:100%; height:300px; object-fit:cover; display:block;">
+        </div>
       </div>
     </section>
 
-    <!-- 1. TAKE ACTION ACCORDION CARDS (GIVE, VOLUNTEER, PARTNER) -->
-    <section id="take-action" style="padding:72px 0; background-color:#FFFFFF;">
-      <div class="w" style="max-width:920px; margin:0 auto;">
-        <div class="section-header text-center" style="max-width:740px; margin:0 auto 40px;">
-          <span class="badge badge-teal" style="margin-bottom:12px;">Take Action</span>
-          <h2>Three Ways to Support Our Mission</h2>
-          <p class="lead">Expand any option below to see examples and take action directly.</p>
-        </div>
-
-        <div class="faq-list" style="display:flex; flex-direction:column; gap:18px;">
-          <!-- Accordion 1: Give -->
-          <div class="faq-item active" id="give">
-            <button type="button" class="faq-question" aria-expanded="true">
-              <span>Give to Kandelia</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer" style="max-height:800px;">
-              <div class="faq-answer-inner" style="padding-top:8px;">
-                <p style="margin-bottom:14px;">
-                  Your tax-deductible contributions directly fund high school tutoring, adult digital workshops, and emergency family relief funds. Choose from flexible one-time, monthly, or fund-designated gifts. You can also mail checks to <strong>PO Box 28058, Seattle, WA 98118</strong>, or email Xochilt at <a href="mailto:Fundraising@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">Fundraising@kandelia.org</a> for other donation options.
-                </p>
-                <ul style="list-style:disc; padding-left:22px; margin-bottom:20px; line-height:1.7;">
-                  <li>One-time or monthly online donations</li>
-                  <li>Vehicle donations through CARS (<a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline;">careasy.org/kandelia</a>)</li>
-                  <li>Check donations by mail to PO Box 28058, Seattle, WA 98118</li>
-                  <li>Employer matching gifts and other giving options via Fundraising@kandelia.org</li>
-                </ul>
-                <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                  <a href="/giving" class="btn btn-primary">Go to Donate / Giving Page →</a>
-                  <a href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Donate Online (Kindful)</a>
+    <!-- 1. TAKE ACTION 3-CARD EXPANDABLE GRID (GIVE, VOLUNTEER, PARTNER) -->
+    <section id="take-action" style="padding:56px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="ways-3card-grid">
+          <!-- Card 1: Give -->
+          <div class="way-3card faq-item" id="give" style="display:flex; flex-direction:column; padding:0; overflow:hidden;">
+            <img src="assets/image_1.jpeg" alt="Give to Kandelia" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body" style="padding:20px 22px;">
+              <button type="button" class="faq-question" aria-expanded="false" style="padding:0; font-size:1.25rem; color:var(--navy); font-weight:700;">
+                <span>Give to Kandelia</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner" style="padding-top:14px;">
+                  <p style="margin-bottom:12px; font-size:0.95rem;">
+                    Your tax-deductible contributions directly fund high school tutoring, adult digital workshops, and emergency family relief funds.
+                  </p>
+                  <ul style="list-style:disc; padding-left:20px; margin-bottom:16px; font-size:0.92rem; line-height:1.65;">
+                    <li>One-time or monthly online donations</li>
+                    <li>Vehicle donations through CARS (<a href="https://careasy.org/kandelia" target="_blank" rel="noopener noreferrer" style="color:var(--navy); text-decoration:underline;">careasy.org/kandelia</a>)</li>
+                    <li>Check donations by mail to PO Box 28058, Seattle, WA 98118</li>
+                    <li>Employer matching gifts via Fundraising@kandelia.org</li>
+                  </ul>
+                  <a href="/giving" class="btn btn-primary btn-sm">Learn more!</a>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Accordion 2: Volunteer -->
-          <div class="faq-item" id="volunteer">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Volunteer With Us</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner" style="padding-top:8px;">
-                <p style="margin-bottom:14px;">
-                  Share your skills, professional experience, and cultural empathy. Volunteers connect neighbors near and far to local immigrant and refugee youth and their families in meaningful and impactful ways.
-                </p>
-                <ul style="list-style:disc; padding-left:22px; margin-bottom:20px; line-height:1.7;">
-                  <li>After-school tutoring and academic mentoring</li>
-                  <li>Career mentoring and job readiness support</li>
-                  <li>Digital literacy coaching for parents and caregivers</li>
-                  <li>Event volunteering for community gatherings and our May 2027 50th Anniversary Gala</li>
-                </ul>
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXxISZyibWTeAGMH7MU5rUYerKFk0--B1PB0rmNZNR4c20HQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  Sign Up to Volunteer →
-                </a>
+          <!-- Card 2: Volunteer -->
+          <div class="way-3card faq-item" id="volunteer" style="display:flex; flex-direction:column; padding:0; overflow:hidden;">
+            <img src="assets/image_3.jpeg" alt="Volunteer With Us" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body" style="padding:20px 22px;">
+              <button type="button" class="faq-question" aria-expanded="false" style="padding:0; font-size:1.25rem; color:var(--navy); font-weight:700;">
+                <span>Volunteer With Us</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner" style="padding-top:14px;">
+                  <p style="margin-bottom:12px; font-size:0.95rem;">
+                    Share your skills, professional experience, and cultural empathy with local immigrant and refugee youth and families.
+                  </p>
+                  <ul style="list-style:disc; padding-left:20px; margin-bottom:16px; font-size:0.92rem; line-height:1.65;">
+                    <li>After-school tutoring and academic mentoring</li>
+                    <li>Career mentoring and job readiness support</li>
+                    <li>Digital literacy coaching for parents and caregivers</li>
+                    <li>Event volunteering for community gatherings</li>
+                  </ul>
+                  <a href="https://docs.google.com/forms/d/e/1FAIpQLSeXxISZyibWTeAGMH7MU5rUYerKFk0--B1PB0rmNZNR4c20HQ/viewform" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Sign Up to Volunteer →</a>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Accordion 3: Partner -->
-          <div class="faq-item" id="partner">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>Partner With Us</span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner" style="padding-top:8px;">
-                <p style="margin-bottom:14px;">
-                  School districts, corporate employers, and regional foundations partner with Kandelia through institutional grants, corporate matching gifts, community sponsorships, and paid youth internship placements.
-                </p>
-                <ul style="list-style:disc; padding-left:22px; margin-bottom:20px; line-height:1.7;">
-                  <li>Institutional grants and program sponsorships</li>
-                  <li>Corporate matching gifts and workplace giving</li>
-                  <li>Paid youth internship placements and career exploration</li>
-                  <li>Community event sponsorships (Roots &amp; Routes and Gala)</li>
-                </ul>
-                <div style="display:flex; gap:12px; flex-wrap:wrap;">
-                  <a href="mailto:info@kandelia.org" class="btn btn-primary">Email info@kandelia.org →</a>
-                  <button type="button" class="btn btn-outline open-partner-modal" aria-label="Open partnership contact information">Partnership Details</button>
+          <!-- Card 3: Partner -->
+          <div class="way-3card faq-item" id="partner" style="display:flex; flex-direction:column; padding:0; overflow:hidden;">
+            <img src="assets/image_9.jpeg" alt="Partner With Us" class="way-3card-img" loading="lazy">
+            <div class="way-3card-body" style="padding:20px 22px;">
+              <button type="button" class="faq-question" aria-expanded="false" style="padding:0; font-size:1.25rem; color:var(--navy); font-weight:700;">
+                <span>Partner With Us</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner" style="padding-top:14px;">
+                  <p style="margin-bottom:12px; font-size:0.95rem;">
+                    School districts, corporate employers, and regional foundations partner with Kandelia through grants, sponsorships, and youth internships.
+                  </p>
+                  <ul style="list-style:disc; padding-left:20px; margin-bottom:16px; font-size:0.92rem; line-height:1.65;">
+                    <li>Institutional grants and program sponsorships</li>
+                    <li>Corporate matching gifts and workplace giving</li>
+                    <li>Paid youth internship placements and career exploration</li>
+                    <li>Community event sponsorships (Roots &amp; Routes and Gala)</li>
+                  </ul>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="mailto:info@kandelia.org" class="btn btn-primary btn-sm">Email info@kandelia.org →</a>
+                    <button type="button" class="btn btn-outline btn-sm open-partner-modal" aria-label="Open partnership contact information">Partnership Details</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1093,10 +1094,16 @@ ways_html += f'''
 
         <div style="text-align:center;">
           <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:14px; font-weight:600;">Follow Kandelia on Social Media</p>
-          <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <a href="https://www.facebook.com/KandeliaSeattle" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook →</a>
-            <a href="https://www.instagram.com/kandelia_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Instagram →</a>
-            <a href="https://linkedin.com/company/kandelia" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">LinkedIn →</a>
+          <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap;">
+            <a href="https://www.facebook.com/KandeliaSeattle" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" style="width:44px; height:44px; border-radius:50%; background:var(--navy); color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/kandelia_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" style="width:44px; height:44px; border-radius:50%; background:var(--navy); color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://linkedin.com/company/kandelia" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" style="width:44px; height:44px; border-radius:50%; background:var(--navy); color:#FFFFFF; display:inline-flex; align-items:center; justify-content:center; text-decoration:none;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -1107,7 +1114,7 @@ ways_html += f'''
       <div class="w">
         <div class="section-header text-center" style="max-width:740px; margin:0 auto 40px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact Snapshot</span>
-          <h2>Our Community Reach</h2>
+          <h2>The Impact of Your Support</h2>
         </div>
 
         <div class="milestones-4grid">
@@ -1131,52 +1138,42 @@ ways_html += f'''
       </div>
     </section>
 
-    <!-- OUR SPONSORS (COMMUNITY BACKING — MOVED BELOW VIEW DONATION TIERS) -->
-    <section class="section-sponsors" id="sponsors" style="padding:72px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+    <!-- OUR PARTNERS (3-TIER STRUCTURE) -->
+    <section class="section-sponsors" id="sponsors" style="padding:56px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 40px;">
-          <span class="badge badge-blue" style="margin-bottom:12px;">Community Backing</span>
-          <h2>Our Sponsors &amp; Institutional Supporters</h2>
-          <p class="lead">We are deeply grateful to the foundations, public agencies, and corporate partners who sponsor Roots &amp; Routes and our Celebration of Cultures Gala.</p>
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
+          <h2>Our Partners</h2>
+          <p class="lead">Corporate, foundation, and community partners who make Kandelia’s programs possible.</p>
         </div>
-
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:28px; max-width:1040px; margin:0 auto;">
+        <div style="display:flex; flex-direction:column; gap:28px; max-width:1040px; margin:0 auto;">
+          <div style="background:#F8FAFC; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:12px;">Tier 1 — Premier Partners</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted); margin:0;">Partner logos pending client supply.</p>
+          </div>
+          <div style="background:#F8FAFC; border-radius:20px; padding:28px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
+            <h3 style="font-size:1.15rem; color:var(--navy); margin-bottom:12px;">Tier 2 — Supporting Partners</h3>
+            <p style="font-size:0.95rem; color:var(--text-muted); margin:0;">Partner logos pending client supply.</p>
+          </div>
           <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
-            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">Roots &amp; Routes Event Sponsors</h3>
-            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0;">
+            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:14px; text-align:center;">Tier 3 — Community &amp; Event Sponsors</h3>
+            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0; columns:2; column-gap:24px;">
               <li>Arcora Foundation</li>
               <li>Fred Hutch</li>
               <li>Sheng-Yen Lu Foundation</li>
               <li>Puget Sound Energy</li>
               <li>Seattle Credit Union</li>
-            </ul>
-          </div>
-
-          <div style="background:#F0F2FA; border-radius:20px; padding:28px 32px; border:1px solid rgba(30,34,170,0.18);">
-            <h3 style="font-size:1.25rem; color:var(--navy); margin-bottom:14px;">A Celebration of Cultures Gala Sponsors</h3>
-            <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.75; margin:0; columns:2; column-gap:20px;">
               <li>Seattle Education Association (SEA)</li>
               <li>The Vida Agency</li>
-              <li>Fred Hutch</li>
               <li>King County Metro</li>
               <li>Southeast Seattle Education Coalition (SESEC)</li>
               <li>United Way of King County</li>
-              <li>Arcora Foundation</li>
               <li>Stritmatter Kessler Koehler Moore</li>
-              <li>Sheng-Yen Lu Foundation</li>
-              <li>NextDeavor</li>
-              <li>Harper Consulting Group</li>
-              <li>Makari Consulting</li>
-              <li>Umpqua Bank</li>
-              <li>WA State Commission on Asian Pacific American Affairs (CAPAA)</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
-'''
-ways_html += get_support_banner()
-ways_html += '''
+
   </main>
 '''
 ways_html += get_footer()
