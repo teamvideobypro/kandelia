@@ -7863,3 +7863,12 @@ main section .text-center > .badge,
   background: transparent !important;
   border: none !important;
 }
+
+/* Force remove any box-shadow on Golden 50 left-side logo wrapper & image */
+.event-card-navy .event-2col-grid > *:first-child,
+.event-card-navy .event-2col-grid > *:first-child * {
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
