@@ -223,9 +223,9 @@ def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="
     else:
         items = [t for t in site_data.TESTIMONIALS if not participants_only or ("educator" not in t["role"].lower() and "partnership" not in t["category"].lower())]
     out = f'''    <!-- MOVING TESTIMONIALS CAROUSEL (Image 4 Design: Green bar, Avatar MC, Nav dots & arrows) -->
-    <section class="section-testimonials" id="{carousel_id}-section" style="padding:80px 0; background-color:#F4FBE8;">
+    <section class="section-testimonials" id="{carousel_id}-section" style="padding:36px 0; background-color:#F4FBE8;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-green" style="margin-bottom:12px;">{badge}</span>
           <h2>{heading}</h2>
           <p class="lead">{lead}</p>
@@ -348,9 +348,9 @@ home_html += f'''
     </section>
 
     <!-- HOW WE HELP SECTION (EQUAL-HEIGHT BALANCED CARDS) -->
-    <section class="section-who-we-help" id="who-we-help" style="padding:80px 0; background-color:#FFFFFF;">
+    <section class="section-who-we-help" id="who-we-help" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Holistic Pathways</span>
           <h2>How We Help</h2>
           <p class="lead">From recently arrived high school newcomers to multi-generational immigrant households, we meet community members with dignity, cultural responsiveness, and barrier-free resources.</p>
@@ -409,9 +409,9 @@ home_html += f'''
     </section>
 
     <!-- OUR IMPACT SECTION (4 ANIMATED COUNT-UP STATISTICS) -->
-    <section class="section-our-impact mangrove-leaves-light" id="our-impact" style="padding:64px 0; border-top:1px solid rgba(30,34,170,0.10);">
+    <section class="section-our-impact mangrove-leaves-light" id="our-impact" style="padding:36px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact</span>
           <h2>Our Impact</h2>
         </div>
@@ -475,9 +475,9 @@ about_html += f'''
     </section>
 
     <!-- 1. OUR STORY (VIDEO) -->
-    <section class="section-our-story" id="our-story" style="padding:56px 0; background-color:#FFFFFF;">
+    <section class="section-our-story" id="our-story" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:780px; margin:0 auto 28px;">
+        <div class="section-header text-center" style="max-width:780px; margin:0 auto 18px;">
           <span class="badge badge-coral" style="margin-bottom:12px;">Our Story</span>
           <h2>Our Name</h2>
           <p class="lead">
@@ -494,9 +494,9 @@ about_html += f'''
     </section>
 
     <!-- 2. OUR HISTORY (VFA-TO-KANDELIA OVERVIEW + TIMELINE) -->
-    <section class="section-timeline" id="history" style="padding:48px 0; background-color:#F6F8FC;">
+    <section class="section-timeline" id="history" style="padding:32px 0; background-color:#F6F8FC;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:820px; margin:0 auto 36px;">
+        <div class="section-header text-center" style="max-width:820px; margin:0 auto 22px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Our History • Five Decades</span>
           <h2>From VFA to Kandelia (1978–2028)</h2>
           <p class="lead" style="margin-bottom:0;">
@@ -541,9 +541,9 @@ about_html += f'''
     </section>
 
     <!-- 3. OUR WORK (3 COLUMNS: IMAGE, HEADER BELOW, OVERVIEW) -->
-    <section class="section-our-work" id="our-work" style="padding:56px 0; background-color:#FFFFFF;">
+    <section class="section-our-work" id="our-work" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 22px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Our Work</span>
           <h2>Our Work</h2>
           <p class="lead">Centering youth, partnering with whole families, and convening regional allies across King County.</p>
@@ -584,15 +584,15 @@ about_html += f'''
     </section>
 
     <!-- STAFF PHOTO SECTION (LARGE GROUP PHOTO) -->
-    <section class="section-staff" id="team" style="padding:56px 0; background-color:#FFFFFF;">
+    <section class="section-staff" id="team" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 28px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 18px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Our Team</span>
           <h2>Our Team</h2>
         </div>
 
         <!-- Large Staff Group Photograph -->
-        <div style="max-width:960px; margin:0 auto 40px;">
+        <div style="max-width:960px; margin:0 auto 24px;">
           <div style="border-radius:24px; overflow:hidden; box-shadow:0 12px 36px rgba(30,34,170,0.08); border:1px solid rgba(42,210,201,0.25);">
             <img src="assets/7B9A1052.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
           </div>
@@ -629,16 +629,16 @@ about_html += f'''
     </section>
 
     <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
-    <section class="section-board" id="board" style="padding:56px 0; background-color:#F0F2FA;">
+    <section class="section-board" id="board" style="padding:36px 0; background-color:#F0F2FA;">
 
         <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
         </div>
     </section>
 
     <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
-    <section class="section-board" id="board" style="padding:80px 0; background-color:#F0F2FA;">
+    <section class="section-board" id="board" style="padding:36px 0; background-color:#F0F2FA;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Governance & Stewardship</span>
           <h2>Our Board of Directors</h2>
         </div>
@@ -683,7 +683,7 @@ for idx, board in enumerate(site_data.BOARD_MEMBERS):
 
 about_html += f'''        </div>
 
-        <div style="max-width:720px; margin:40px auto 0; background:#FFFFFF; border-radius:18px; padding:24px 28px; border:1px solid rgba(30,34,170,0.14); text-align:center; box-shadow:0 4px 14px rgba(30,34,170,0.04);">
+        <div style="max-width:720px; margin:24px auto 0; background:#FFFFFF; border-radius:18px; padding:24px 28px; border:1px solid rgba(30,34,170,0.14); text-align:center; box-shadow:0 4px 14px rgba(30,34,170,0.04);">
           <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">Interested in joining our team?</h3>
           <p style="font-size:0.96rem; color:var(--text-body); line-height:1.6; margin-bottom:16px;">
             Kandelia is seeking applicants for at-large positions on our Board of Directors committed to serving immigrant and refugee communities.
@@ -744,7 +744,7 @@ help_html += f'''
     </section>
 
     <!-- 1. TOP PROGRAM NAVIGATION (2 CLICKABLE ANCHOR IMAGE CARDS) -->
-    <section class="section-program-nav mangrove-pattern-light" style="padding:48px 0; border-bottom:1px solid rgba(42,210,201,0.18);">
+    <section class="section-program-nav mangrove-pattern-light" style="padding:32px 0; border-bottom:1px solid rgba(42,210,201,0.18);">
       <div class="w" style="max-width:960px; margin:0 auto;">
         <div class="pillars-2grid">
           <a href="#high-school" class="pillar-2card" style="text-decoration:none; color:inherit; display:flex; flex-direction:column;">
@@ -769,15 +769,15 @@ help_html += f'''
     </section>
 
     <!-- 2. HIGH SCHOOL PROGRAM (3 FLEXIBLE CARDS + ELIGIBILITY + CONTACT) -->
-    <section id="high-school" style="padding:80px 0; background-color:#FFFFFF;">
+    <section id="high-school" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Ages 14–21 • Seattle World School</span>
           <h2>High School Program</h2>
           <p class="lead">Supporting newly arrived immigrant and refugee youth with academic, career, and mentorship pathways.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; margin-bottom:44px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:24px;">
           <!-- Card 1: English Classes -->
           <div class="way-3card">
             <img src="assets/updates/DSC00283-300x200.jpg" alt="High school students gathered outdoors during Kandelia English Conversation Club" class="way-3card-img" loading="lazy">
@@ -832,15 +832,15 @@ help_html += f'''
     </section>
 
     <!-- 3. FAMILY PROGRAM (3 FLEXIBLE CARDS + ELIGIBILITY + CONTACT) -->
-    <section id="family" style="padding:80px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+    <section id="family" style="padding:36px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 44px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 24px;">
           <span class="badge badge-teal" style="margin-bottom:12px;">Parents &amp; Caregivers</span>
           <h2>Family Program</h2>
           <p class="lead">Equipping parents and caregivers with English classes, digital skills, and whole-family workshops.</p>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:28px; margin-bottom:44px;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px; margin-bottom:24px;">
           <!-- Card 1: English Classes -->
           <div class="way-3card">
             <img src="assets/updates/DSC00761-1-300x200.jpg" alt="Kandelia community participants smiling inside a classroom" class="way-3card-img" loading="lazy">
@@ -928,7 +928,7 @@ ways_html += f'''
     </section>
 
     <!-- 1. TAKE ACTION 3-CARD EXPANDABLE GRID (GIVE, VOLUNTEER, PARTNER) -->
-    <section id="take-action" class="mangrove-pattern-light" style="padding:56px 0;">
+    <section id="take-action" class="mangrove-pattern-light" style="padding:36px 0;">
       <div class="w">
         <div class="ways-3card-grid">
           <!-- Card 1: Give -->
@@ -1013,9 +1013,9 @@ ways_html += f'''
     </section>
 
     <!-- 2. STAY IN THE LOOP (NEWSLETTER + HUMAN VERIFICATION + SOCIAL LINKS) -->
-    <section id="stay-in-the-loop" style="padding:72px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
+    <section id="stay-in-the-loop" style="padding:36px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.2);">
       <div class="w" style="max-width:780px; margin:0 auto;">
-        <div class="section-header text-center" style="margin-bottom:32px;">
+        <div class="section-header text-center" style="margin-bottom:20px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">Stay Connected</span>
           <h2>Stay in the Loop</h2>
           <p class="lead">Sign up with your name and email, or follow Kandelia on social media for community updates and event invitations.</p>
@@ -1067,9 +1067,9 @@ ways_html += f'''
     </section>
 
     <!-- 3. IMPACT SNAPSHOT (VERIFIED HOMEPAGE FIGURES) -->
-    <section class="section-our-impact mangrove-pattern-light" id="impact-snapshot" style="padding:72px 0; border-top:1px solid rgba(30,34,170,0.10);">
+    <section class="section-our-impact mangrove-pattern-light" id="impact-snapshot" style="padding:36px 0; border-top:1px solid rgba(30,34,170,0.10);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:740px; margin:0 auto 40px;">
+        <div class="section-header text-center" style="max-width:740px; margin:0 auto 24px;">
           <span class="badge badge-blue" style="margin-bottom:12px;">2026 Impact Snapshot</span>
           <h2>The Impact of Your Support</h2>
         </div>
@@ -1096,13 +1096,13 @@ ways_html += f'''
     </section>
 
     <!-- OUR PARTNERS (3-TIER STRUCTURE) -->
-    <section class="section-sponsors" id="sponsors" style="padding:56px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+    <section class="section-sponsors" id="sponsors" style="padding:36px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 22px;">
           <h2>Our Partners</h2>
           <p class="lead">Corporate, foundation, and community partners who make Kandelia’s programs possible.</p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:28px; max-width:1040px; margin:0 auto;">
+        <div style="display:flex; flex-direction:column; gap:20px; max-width:1040px; margin:0 auto;">
           <div style="background:#F8FAFC; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
             <p style="font-size:0.95rem; color:var(--text-muted); margin:0;">Partner logos pending client supply.</p>
           </div>
@@ -1129,7 +1129,7 @@ ways_html += f'''
     </section>
 
     <!-- SUPPORT OUR WORK / DONATE BLOCK (#67) -->
-    <section id="ways-donate-cta" style="padding:44px 0; background-color:#F6F8FC; border-top:1px solid rgba(30,34,170,0.08); text-align:center;">
+    <section id="ways-donate-cta" style="padding:32px 0; background-color:#F6F8FC; border-top:1px solid rgba(30,34,170,0.08); text-align:center;">
       <div class="w" style="max-width:760px; margin:0 auto;">
         <h2 style="font-size:1.75rem; color:var(--navy); margin-bottom:12px;">Support Our Work</h2>
         <p style="font-size:1.02rem; color:var(--text-body); line-height:1.65; margin-bottom:20px;">
@@ -1169,7 +1169,7 @@ stories_html += f'''
     </section>
 
     <!-- 1. FEATURED 2026 IMPACT REPORT (PINNED TO TOP) -->
-    <section class="section-report" id="metrics" style="padding:56px 0; background-color:#FFFFFF;">
+    <section class="section-report" id="metrics" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
         <div class="pinned-report-card">
           <div class="report-cover-box" style="background:#1F22AA; border-radius:20px; padding:32px 24px; color:#FFFFFF; display:flex; flex-direction:column; justify-content:space-between; min-height:240px; box-shadow:0 10px 30px rgba(31,34,170,0.15);">
@@ -1200,9 +1200,9 @@ stories_html += f'''
     </section>
 
     <!-- 2. STORIES FROM OUR COMMUNITY (12 TOTAL CARDS) -->
-    <section style="padding:56px 0 72px; background-color:#FFFFFF;" id="stories-grid-container">
+    <section style="padding:36px 0 36px; background-color:#FFFFFF;" id="stories-grid-container">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 36px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 22px;">
           <h2>Stories From Our Community</h2>
         </div>
 
@@ -1665,7 +1665,7 @@ giving_html += f'''
     {SVG_HEART_CLIP}
 
     <!-- 1. GIVING HERO ("Give") -->
-    <section class="giving-hero" id="hero" style="background:linear-gradient(135deg, rgba(42,210,201,0.11) 0%, rgba(151,215,0,0.09) 100%); padding:64px 0; text-align:center;">
+    <section class="giving-hero" id="hero" style="background:linear-gradient(135deg, rgba(42,210,201,0.11) 0%, rgba(151,215,0,0.09) 100%); padding:36px 0; text-align:center;">
       <div class="w giving-hero-content" style="max-width:820px; margin:0 auto;">
         <span class="badge badge-teal" style="margin-bottom:14px;">Give</span>
         <h1 class="giving-hero-title" style="color:#1F22AA; margin-bottom:16px;">
@@ -1683,9 +1683,9 @@ giving_html += f'''
     </section>
 
     <!-- 2. WAYS TO GIVE (5 EQUAL-HEIGHT CARDS WITH LINE ICONS) -->
-    <section class="section-impact-tiers" id="ways-to-give" style="padding:56px 0; background-color:#FFFFFF;">
+    <section class="section-impact-tiers" id="ways-to-give" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 20px;">
           <h2>Ways to Give</h2>
         </div>
 
@@ -1758,9 +1758,9 @@ giving_html += f'''
     </section>
 
     <!-- 3. THE IMPACT OF YOUR SUPPORT (4 IMPACT TIER CARDS) -->
-    <section id="impact-tiers" style="padding:56px 0; background-color:#F6F8FC;">
+    <section id="impact-tiers" style="padding:36px 0; background-color:#F6F8FC;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 20px;">
           <h2>The Impact of Your Support</h2>
         </div>
 
@@ -1794,9 +1794,9 @@ giving_html += f'''
     </section>
 
     <!-- 4. TOGETHER WITH SUPPORTERS LIKE YOU OUR COMMUNITY GAINS (4-COLUMN IMAGE + TITLE GRID) -->
-    <section id="community-gains" style="padding:56px 0; background-color:#FFFFFF;">
+    <section id="community-gains" style="padding:36px 0; background-color:#FFFFFF;">
       <div class="w">
-        <div class="section-header text-center" style="max-width:820px; margin:0 auto 32px;">
+        <div class="section-header text-center" style="max-width:820px; margin:0 auto 20px;">
           <h2>Together with supporters like you our community gains</h2>
         </div>
 
@@ -1941,7 +1941,7 @@ careers_html += f'''
     </section>
 
     <!-- 3. SIMPLE DONATE SECTION -->
-    <section id="careers-donate" style="padding:44px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
+    <section id="careers-donate" style="padding:32px 0; background-color:#FFFFFF; border-top:1px solid rgba(42,210,201,0.18);">
       <div class="w" style="max-width:820px; margin:0 auto; text-align:center;">
         <span class="badge badge-coral" style="margin-bottom:10px;">Support Our Work</span>
         <h2 style="font-size:1.75rem; color:var(--navy); margin-bottom:12px;">Support Kandelia’s Mission</h2>
@@ -1962,7 +1962,7 @@ careers_html += f'''
 )}
 
     <!-- 5. VOLUNTEER & HR CONTACT -->
-    <section id="volunteer" style="padding:64px 0; background-color:#FFFFFF; border-top:1px solid #E5E7EB;">
+    <section id="volunteer" style="padding:36px 0; background-color:#FFFFFF; border-top:1px solid #E5E7EB;">
       <div class="w" style="max-width:880px; margin:0 auto; text-align:center;">
         <span class="badge badge-green" style="margin-bottom:12px;">Volunteering</span>
         <h2 style="font-size:1.75rem; color:var(--navy); margin-bottom:12px;">Interested in Volunteering?</h2>
@@ -1994,11 +1994,11 @@ impact_html = get_head("2026 Kandelia Impact Report | Kandelia", "Verified 2026 
 impact_html += get_header("impact")
 impact_html += '''
   <main id="main-content">
-    <section class="hero-inner-section" style="padding:72px 0 56px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+    <section class="hero-inner-section" style="padding:36px 0 32px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
       <div class="w text-center" style="max-width:860px; margin:0 auto;">
         <span class="badge badge-green" style="margin-bottom:14px;">Annual Publication • 2026 Impact Report</span>
         <h1 style="color:var(--navy); margin-bottom:16px;">2026 Kandelia Impact Report</h1>
-        <p class="lead" style="margin:0 auto 28px;">
+        <p class="lead" style="margin:0 auto 18px;">
           Kandelia’s goal is for immigrant and refugee students to have equitable access and choice for educational and career opportunities across our Youth and Family Programs.
         </p>
         <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
@@ -2008,9 +2008,9 @@ impact_html += '''
       </div>
     </section>
 
-    <section style="padding:64px 0; background:#FFFFFF;">
+    <section style="padding:36px 0; background:#FFFFFF;">
       <div class="w" style="max-width:1040px; margin:0 auto;">
-        <div class="milestones-4grid" style="margin-bottom:48px;">
+        <div class="milestones-4grid" style="margin-bottom:24px;">
           <div class="milestone-card-item" style="background:#F0FAF9; border:1px solid rgba(42,210,201,0.3); border-radius:20px; padding:28px 22px; text-align:center;">
             <div style="font-size:2.4rem; font-weight:700; color:var(--navy); margin-bottom:6px;">739</div>
             <div style="font-weight:700; color:var(--teal-dark); margin-bottom:6px;">community members served</div>
@@ -2062,7 +2062,7 @@ resources_html = get_head("Community Support | Kandelia", "Direct program suppor
 resources_html += get_header("resources")
 resources_html += '''
   <main id="main-content">
-    <section class="hero-inner-section" style="padding:72px 0 48px; background:#F6F8FC; border-bottom:1px solid rgba(30,34,170,0.12);">
+    <section class="hero-inner-section" style="padding:36px 0 32px; background:#F6F8FC; border-bottom:1px solid rgba(30,34,170,0.12);">
       <div class="w text-center" style="max-width:860px; margin:0 auto;">
         <span class="badge badge-blue" style="margin-bottom:14px;">Program Support</span>
         <h1 style="color:var(--navy); margin-bottom:16px;">Looking for Support &amp; Programs?</h1>
@@ -2072,7 +2072,7 @@ resources_html += '''
       </div>
     </section>
 
-    <section style="padding:56px 0 72px; background:#FFFFFF;">
+    <section style="padding:36px 0 36px; background:#FFFFFF;">
       <div class="w text-center" style="max-width:760px; margin:0 auto;">
         <p style="font-size:1.05rem; color:var(--text-body); line-height:1.7; margin-bottom:24px;">
           Call <strong style="color:var(--navy);">206-760-1573</strong> or email <a href="mailto:help@kandelia.org" style="color:var(--navy); font-weight:700; text-decoration:underline;">help@kandelia.org</a> to connect with our High School and Family Program staff.
@@ -2100,7 +2100,7 @@ calendar_html = get_head("Events & Calendar | Kandelia", "Upcoming Kandelia comm
 calendar_html += get_header("calendar")
 calendar_html += '''
   <main id="main-content">
-    <section class="hero-inner-section" style="padding:72px 0 48px; background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border-bottom:1px solid rgba(30,34,170,0.12);">
+    <section class="hero-inner-section" style="padding:36px 0 32px; background:linear-gradient(135deg, #F0F2FA 0%, #FFFFFF 100%); border-bottom:1px solid rgba(30,34,170,0.12);">
       <div class="w text-center" style="max-width:860px; margin:0 auto;">
         <span class="badge badge-blue" style="margin-bottom:14px;">Calendar &amp; Sponsorships</span>
         <h1 style="color:var(--navy); margin-bottom:16px;">Events &amp; Community Gatherings</h1>
@@ -2110,7 +2110,7 @@ calendar_html += '''
       </div>
     </section>
 
-    <section style="padding:56px 0 72px; background:#FFFFFF;">
+    <section style="padding:36px 0 36px; background:#FFFFFF;">
       <div class="w" style="max-width:960px; margin:0 auto; text-align:center;">
         <div style="background:#F8FAFC; border:1px solid rgba(42,210,201,0.25); border-radius:24px; padding:32px; box-shadow:0 6px 24px rgba(30,34,170,0.05);">
           <span class="badge badge-coral" style="margin-bottom:14px;">2026 Sponsorship Opportunity</span>
@@ -2143,7 +2143,7 @@ privacy_html = get_head("Privacy Policy | Kandelia", "Kandelia's Privacy Policy 
 privacy_html += get_header("privacy-policy")
 privacy_html += '''
   <main id="main-content">
-    <section class="hero-inner-section" style="padding:64px 0 40px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
+    <section class="hero-inner-section" style="padding:36px 0 28px; background:linear-gradient(135deg, #F0FAF9 0%, #FFFFFF 100%); border-bottom:1px solid rgba(42,210,201,0.2);">
       <div class="w text-center" style="max-width:820px; margin:0 auto;">
         <span class="badge badge-blue" style="margin-bottom:14px;">Legal &amp; Trust</span>
         <h1 style="color:var(--navy); margin-bottom:12px;">Privacy Policy</h1>
@@ -2153,7 +2153,7 @@ privacy_html += '''
       </div>
     </section>
 
-    <section style="padding:56px 0 72px; background:#FFFFFF;">
+    <section style="padding:36px 0 36px; background:#FFFFFF;">
       <div class="w" style="max-width:820px; margin:0 auto; font-size:1rem; color:var(--text-body); line-height:1.75;">
         <p style="margin-bottom:24px;">
           Your privacy is critically important to us at Kandelia. We don’t ask you for personal information unless we truly need it. We don’t share your personal information with anyone except to comply with the law, develop our products, or protect our rights. We don’t store personal information on our servers unless required for the ongoing operation of one of our programs.
@@ -2236,7 +2236,7 @@ contact_html += '''
       </div>
     </section>
 
-    <section id="contact-newsletter" style="padding:64px 0; background:#FFFFFF;">
+    <section id="contact-newsletter" style="padding:36px 0; background:#FFFFFF;">
       <div class="w" style="max-width:720px; margin:0 auto;">
         <div class="section-header text-center" style="margin-bottom:28px;">
           <span class="badge badge-blue" style="margin-bottom:10px;">Stay in the Loop</span>

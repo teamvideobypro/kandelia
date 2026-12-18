@@ -7961,3 +7961,127 @@ main > section {
     padding: var(--space-8) 0 !important;
   }
 }
+
+/* ==========================================================================
+   WHOLE-SITE COMPACT SPACING PASS (DESKTOP, TABLET, MOBILE)
+   ========================================================================== */
+:root {
+  --section-py-desktop: 36px;
+  --section-py-tablet: 30px;
+  --section-py-mobile: 24px;
+  --gutter-desktop: 20px;
+  --gutter-mobile: 16px;
+  --card-gap: 18px;
+}
+
+.w {
+  max-width: 1240px !important;
+  padding-inline: var(--gutter-desktop) !important;
+}
+
+main > section {
+  padding-top: var(--section-py-desktop) !important;
+  padding-bottom: var(--section-py-desktop) !important;
+}
+
+.inner-hero,
+.giving-hero {
+  padding-top: 32px !important;
+  padding-bottom: 32px !important;
+}
+
+.section-header {
+  margin-bottom: 22px !important;
+}
+
+.section-header h2 {
+  margin-bottom: 8px !important;
+}
+
+.section-header .lead {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.ways-3card-grid,
+.stories-3col-grid,
+.milestones-4grid,
+.board-grid-enhanced,
+.giving-tiers-3grid,
+.pillars-2grid,
+.careers-4col-grid {
+  gap: var(--card-gap) !important;
+}
+
+.pinned-report-card {
+  padding: 24px !important;
+  gap: 24px !important;
+}
+
+.tier-card-clean,
+.milestone-card-clean,
+.board-card-enhanced {
+  padding: 20px !important;
+}
+
+.story-square-body,
+.way-3card-body {
+  padding: 16px 18px !important;
+}
+
+.site-footer {
+  padding: 32px 0 20px !important;
+}
+
+.footer-stay-in-loop {
+  margin-top: 20px !important;
+  padding-top: 18px !important;
+}
+
+.footer-bottom {
+  margin-top: 16px !important;
+  padding-top: 14px !important;
+}
+
+@media (max-width: 1024px) {
+  main > section {
+    padding-top: var(--section-py-tablet) !important;
+    padding-bottom: var(--section-py-tablet) !important;
+  }
+  .inner-hero,
+  .giving-hero {
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .w {
+    padding-inline: var(--gutter-mobile) !important;
+  }
+  main > section {
+    padding-top: var(--section-py-mobile) !important;
+    padding-bottom: var(--section-py-mobile) !important;
+  }
+  .inner-hero,
+  .giving-hero {
+    padding-top: 24px !important;
+    padding-bottom: 24px !important;
+  }
+  .section-header {
+    margin-bottom: 18px !important;
+  }
+  .pinned-report-card {
+    padding: 18px !important;
+    gap: 16px !important;
+  }
+  .ways-3card-grid,
+  .stories-3col-grid,
+  .milestones-4grid,
+  .board-grid-enhanced,
+  .giving-tiers-3grid,
+  .pillars-2grid,
+  .careers-4col-grid {
+    gap: 14px !important;
+  }
+}
