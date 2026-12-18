@@ -1702,66 +1702,177 @@ giving_html += f'''
   <main id="main-content">
     {SVG_HEART_CLIP}
 
-    <!-- GIVING HERO -->
-    <section class="giving-hero" id="hero">
-      <div class="w giving-hero-content">
-        <span class="badge badge-teal">Transparent Community Investment</span>
-        <h1 class="giving-hero-title">
-          Fueling Brighter Futures for Newcomer Families
+    <!-- 1. GIVING HERO ("Give") -->
+    <section class="giving-hero" id="hero" style="background:linear-gradient(135deg, rgba(42,210,201,0.11) 0%, rgba(151,215,0,0.09) 100%); padding:64px 0; text-align:center;">
+      <div class="w giving-hero-content" style="max-width:820px; margin:0 auto;">
+        <span class="badge badge-teal" style="margin-bottom:14px;">Give</span>
+        <h1 class="giving-hero-title" style="color:#1F22AA; margin-bottom:16px;">
+          Seattle is vibrant because of our immigrant and refugee communities
         </h1>
-        <p class="giving-hero-lead">
-          Every contribution directly equips newly arrived immigrant and refugee youth and families with the mentorship, language access, and emergency relief they need to thrive.
+        <p class="giving-hero-lead" style="color:var(--text-body); font-size:1.18rem; margin-bottom:28px;">
+          Help keep it awesome. Support and empower.
         </p>
-
-        <div style="margin-top:24px;">
-          <a class="btn btn-coral btn-lg" style="padding:14px 36px; font-size:1.05rem; font-weight:700; border-radius:var(--radius-pill); box-shadow:0 8px 24px rgba(244,54,76,0.3);" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
-            Donate on Kindful →
+        <div>
+          <a class="btn btn-coral btn-lg" style="padding:14px 40px; font-size:1.08rem; font-weight:700; border-radius:var(--radius-pill); box-shadow:0 8px 24px rgba(244,54,76,0.3); text-transform:uppercase; letter-spacing:0.04em;" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">
+            GIVE NOW
           </a>
         </div>
       </div>
     </section>
 
-    <!-- WAYS TO GIVE (3 CARDS) -->
-    <section class="section-impact-tiers" id="tiers" style="padding:64px 0; background-color:#FFFFFF;">
+    <!-- 2. WAYS TO GIVE (5 EQUAL-HEIGHT CARDS WITH LINE ICONS) -->
+    <section class="section-impact-tiers" id="ways-to-give" style="padding:56px 0; background-color:#FFFFFF;">
       <div class="w">
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
           <h2>Ways to Give</h2>
         </div>
 
-        <div class="giving-tiers-3grid">
-          <!-- Card 1: Become a Monthly Donor -->
-          <div class="tier-card-clean">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; align-items:stretch;">
+          <!-- Card 1: Monthly Giving -->
+          <div class="tier-card-clean" style="display:flex; flex-direction:column;">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(42,210,201,0.12); color:#1F22AA; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </div>
             <div class="tier-title" style="margin-top:0;">Become a Monthly Donor</div>
             <p class="tier-outcome">
-              Steady, predictable gifts help Kandelia plan ahead and keep English classes, mentorship, and career exploration going year-round for newly arrived youth and families.
+              Steady, year-round support that helps Kandelia plan ahead for English classes, mentorship, and family programs.
             </p>
-            <div style="margin-top:auto; padding-top:16px;">
+            <div style="margin-top:auto; padding-top:14px;">
               <a class="btn btn-primary btn-sm" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">Give Monthly →</a>
             </div>
           </div>
 
-          <!-- Card 2: Make a One-Time Gift -->
-          <div class="tier-card-clean" style="border-color:var(--teal); box-shadow:0 8px 24px rgba(42,210,201,0.12);">
+          <!-- Card 2: One-Time Gift -->
+          <div class="tier-card-clean" style="display:flex; flex-direction:column; border-color:var(--teal); box-shadow:0 8px 24px rgba(42,210,201,0.12);">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(244,54,76,0.10); color:#F43640; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
             <div class="tier-title" style="margin-top:0;">Make a One-Time Gift</div>
             <p class="tier-outcome">
-              Every contribution directly equips newly arrived immigrant and refugee youth and families with tutoring, digital access, and emergency relief.
+              Direct support for tutoring, digital access, and emergency relief for newly arrived youth and families.
             </p>
-            <div style="margin-top:auto; padding-top:16px;">
+            <div style="margin-top:auto; padding-top:14px;">
               <a class="btn btn-coral btn-sm" href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener">Donate Now →</a>
             </div>
           </div>
 
-          <!-- Card 3: Donate a Vehicle -->
-          <div class="tier-card-clean">
+          <!-- Card 3: Mail a Check -->
+          <div class="tier-card-clean" style="display:flex; flex-direction:column;">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(31,34,170,0.08); color:#1F22AA; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div class="tier-title" style="margin-top:0;">Mail a Check</div>
+            <p class="tier-outcome">
+              Make checks payable to Kandelia and mail to:<br><strong>PO Box 28058, Seattle, WA 98118</strong>
+            </p>
+          </div>
+
+          <!-- Card 4: Donate a Vehicle -->
+          <div class="tier-card-clean" style="display:flex; flex-direction:column;">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(42,210,201,0.12); color:#1F22AA; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+            </div>
             <div class="tier-title" style="margin-top:0;">Donate a Vehicle</div>
             <p class="tier-outcome">
-              The proceeds from your vehicle will help support our programs for newly arrived immigrant and refugee youth and families.
+              Proceeds from your vehicle support programs for newly arrived youth and families.
             </p>
-            <div style="margin-top:auto; padding-top:16px;">
+            <div style="margin-top:auto; padding-top:14px;">
               <a class="btn btn-outline btn-sm" href="https://careasy.org/nonprofit/kandelia" target="_blank" rel="noopener">CARS Donation →</a>
             </div>
           </div>
+
+          <!-- Card 5: Planned Giving / Stock & Will -->
+          <div class="tier-card-clean" style="display:flex; flex-direction:column;">
+            <div style="width:42px; height:42px; border-radius:12px; background:rgba(151,215,0,0.15); color:#2A6615; display:flex; align-items:center; justify-content:center; margin-bottom:14px;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="tier-title" style="margin-top:0;">Planned Giving / Stock &amp; Will</div>
+            <p class="tier-outcome">
+              Support Kandelia’s future through stock gifts or including Kandelia in your will.
+            </p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <!-- 3. THE IMPACT OF YOUR SUPPORT (4 IMPACT TIER CARDS) -->
+    <section id="impact-tiers" style="padding:56px 0; background-color:#F6F8FC;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:760px; margin:0 auto 32px;">
+          <h2>The Impact of Your Support</h2>
+        </div>
+
+        <div class="milestones-4grid">
+          <div class="milestone-card-clean" style="background:#FFFFFF; text-align:center;">
+            <div style="font-size:2.2rem; font-weight:700; color:#1F22AA; margin-bottom:10px;">$50</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Provides essential school and English class supplies for a newcomer student.
+            </p>
+          </div>
+          <div class="milestone-card-clean" style="background:#FFFFFF; text-align:center;">
+            <div style="font-size:2.2rem; font-weight:700; color:var(--teal-dark); margin-bottom:10px;">$250</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Supports one-on-one mentorship and career readiness workshops for youth.
+            </p>
+          </div>
+          <div class="milestone-card-clean" style="background:#FFFFFF; text-align:center;">
+            <div style="font-size:2.2rem; font-weight:700; color:#F43640; margin-bottom:10px;">$500</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Equips a family with digital literacy training and technology access.
+            </p>
+          </div>
+          <div class="milestone-card-clean" style="background:#FFFFFF; text-align:center;">
+            <div style="font-size:2.2rem; font-weight:700; color:#2A6615; margin-bottom:10px;">$1000</div>
+            <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
+              Workshop for X families — funds a full community workshop for newly arrived families.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TOGETHER WITH SUPPORTERS LIKE YOU OUR COMMUNITY GAINS (4-COLUMN IMAGE + TITLE GRID) -->
+    <section id="community-gains" style="padding:56px 0; background-color:#FFFFFF;">
+      <div class="w">
+        <div class="section-header text-center" style="max-width:820px; margin:0 auto 32px;">
+          <h2>Together with supporters like you our community gains</h2>
+        </div>
+
+        <div class="milestones-4grid">
+          <div style="background:#FFFFFF; border-radius:18px; overflow:hidden; border:1px solid rgba(30,34,170,0.10); box-shadow:0 4px 14px rgba(30,34,170,0.04); text-align:center;">
+            <img src="assets/image_3.jpeg" alt="Skills" style="width:100%; height:180px; object-fit:cover; display:block;" loading="lazy">
+            <div style="padding:18px 16px;">
+              <h3 style="font-size:1.15rem; font-weight:700; color:#1F22AA; margin:0;">Skills</h3>
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; overflow:hidden; border:1px solid rgba(30,34,170,0.10); box-shadow:0 4px 14px rgba(30,34,170,0.04); text-align:center;">
+            <img src="assets/image_5.jpeg" alt="Independence" style="width:100%; height:180px; object-fit:cover; display:block;" loading="lazy">
+            <div style="padding:18px 16px;">
+              <h3 style="font-size:1.15rem; font-weight:700; color:#1F22AA; margin:0;">Independence</h3>
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; overflow:hidden; border:1px solid rgba(30,34,170,0.10); box-shadow:0 4px 14px rgba(30,34,170,0.04); text-align:center;">
+            <img src="assets/image_4.jpeg" alt="Dignity" style="width:100%; height:180px; object-fit:cover; display:block;" loading="lazy">
+            <div style="padding:18px 16px;">
+              <h3 style="font-size:1.15rem; font-weight:700; color:#1F22AA; margin:0;">Dignity</h3>
+            </div>
+          </div>
+          <div style="background:#FFFFFF; border-radius:18px; overflow:hidden; border:1px solid rgba(30,34,170,0.10); box-shadow:0 4px 14px rgba(30,34,170,0.04); text-align:center;">
+            <img src="assets/image_1.jpeg" alt="Confidence / Community" style="width:100%; height:180px; object-fit:cover; display:block;" loading="lazy">
+            <div style="padding:18px 16px;">
+              <h3 style="font-size:1.15rem; font-weight:700; color:#1F22AA; margin:0;">Confidence / Community</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAX-DEDUCTIBLE DISCLAIMER STRIP -->
+    <section id="tax-disclaimer" style="padding:28px 0; background-color:#F0FAF9; border-top:1px solid rgba(42,210,201,0.22); text-align:center;">
+      <div class="w" style="max-width:820px; margin:0 auto;">
+        <p style="font-size:0.98rem; color:#1F22AA; font-weight:600; margin:0; line-height:1.6;">
+          Kandelia is a 501(c)3 non-profit organization. All donations to Kandelia are tax deductible to the extent allowed by law.
+        </p>
       </div>
     </section>
   </main>
