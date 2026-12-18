@@ -8085,3 +8085,11 @@ main > section {
     gap: 14px !important;
   }
 }
+
+/* Tighten combined white gap between Impact Report card (#metrics) and Stories heading */
+#metrics.section-report {
+  padding-bottom: 12px !important;
+}
+#stories-grid-container {
+  padding-top: 12px !important;
+}
