@@ -7896,3 +7896,68 @@ main > section {
 .inner-hero {
   padding: 40px 0 !important;
 }
+
+/* ==========================================================================
+   CENTRALIZED SPACING & RESPONSIVE CONSISTENCY SYSTEM
+   ========================================================================== */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --container-max: 1240px;
+}
+
+.w {
+  max-width: var(--container-max) !important;
+  padding-inline: var(--space-6) !important;
+  margin-inline: auto !important;
+}
+
+main > section {
+  padding-top: var(--space-12) !important;
+  padding-bottom: var(--space-12) !important;
+}
+
+.inner-hero {
+  padding: var(--space-10) 0 !important;
+}
+
+.section-header {
+  margin-bottom: var(--space-8) !important;
+}
+
+.section-header h2 {
+  margin-bottom: var(--space-3) !important;
+}
+
+.section-header .lead {
+  margin-bottom: 0 !important;
+}
+
+.site-footer {
+  padding: var(--space-10) 0 var(--space-6) !important;
+}
+
+.footer-newsletter-block {
+  margin-top: var(--space-6) !important;
+  padding-top: var(--space-6) !important;
+}
+
+@media (max-width: 768px) {
+  .w {
+    padding-inline: var(--space-4) !important;
+  }
+  main > section {
+    padding-top: var(--space-8) !important;
+    padding-bottom: var(--space-8) !important;
+  }
+  .inner-hero {
+    padding: var(--space-8) 0 !important;
+  }
+}
