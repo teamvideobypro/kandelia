@@ -7273,8 +7273,11 @@ select {
 }
 
 .story-full-body .story-pull-quote,
-.story-full-body blockquote {
+.story-full-body blockquote,
+.story-full-body .story-editorial-article > p:first-child,
+.story-full-body .story-editorial-article > div:first-child {
   background: none !important;
+  border: none !important;
   border-left: none !important;
   padding: 0 !important;
   margin: 0 0 1.25rem 0 !important;

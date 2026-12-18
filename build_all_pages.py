@@ -596,7 +596,7 @@ about_html += f'''
             <img src="assets/7B9A1052.jpeg" alt="Kandelia staff team gathering together" style="width:100%; height:auto; display:block;">
           </div>
           <p style="max-width:760px; margin:20px auto 0; text-align:center; font-size:1rem; color:var(--text-body); line-height:1.65;">
-            Our team of experienced educators, youth advocates, and community navigators partners directly with immigrant and refugee students and families across King County, providing culturally affirming mentorship, language access, and whole-family support.
+            Our team brings together experienced educators, youth advocates, and community navigators across King County. We partner directly with immigrant and refugee students and families to provide culturally affirming mentorship and language access. Together, we help newcomers build confidence, stability, and lasting community connections.
           </p>
         </div>
 
@@ -1232,7 +1232,7 @@ stories_html += f'''
               <li><svg class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true" style="width:18px;height:18px;margin-right:8px;vertical-align:-2px;"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>26</strong> countries represented among program participants</li>
             </ul>
             <div style="display:flex; gap:14px; flex-wrap:wrap;">
-              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download 2026 Impact Report (PDF)</a>
+              <a href="assets/2026-Kandelia-Impact-Report.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Full Report</a>
             </div>
           </div>
         </div>
