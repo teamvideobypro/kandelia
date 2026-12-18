@@ -7263,6 +7263,11 @@ select {
   font-weight: 400 !important;
 }
 
+.story-full-body .story-pull-quote,
+.story-full-body blockquote {
+  display: none !important;
+}
+
 .story-pull-quote {
   margin: 1.75rem 0 !important;
   padding: 18px 22px !important;
