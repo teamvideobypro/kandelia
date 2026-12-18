@@ -7561,10 +7561,9 @@ button, a, [role="button"] {
 
 .mangrove-pattern-light {
   background-color: #F6F8FC !important;
-  background-image: linear-gradient(rgba(246, 248, 252, 0.62), rgba(246, 248, 252, 0.68)), url('assets/mangrove_leaves_bg.jpg') !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  background-position: center !important;
+  background-image: url('assets/kandelia_mangrove_pattern_light.png') !important;
+  background-repeat: repeat !important;
+  background-size: 520px auto !important;
 }
 
 .event-card.event-card-navy {
@@ -7705,10 +7704,10 @@ main section .text-center > .badge,
 
 /* Selective Mangrove Leaves Background Texture (2 curated sections) */
 .mangrove-leaves-light {
-  background-image: linear-gradient(rgba(246, 248, 252, 0.62), rgba(246, 248, 252, 0.68)), url('assets/mangrove_leaves_bg.jpg') !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
+  background-color: #F6F8FC !important;
+  background-image: url('assets/kandelia_mangrove_pattern_light.png') !important;
+  background-repeat: repeat !important;
+  background-size: 520px auto !important;
 }
 
 /* Overall Layout Optimization across all pages */
