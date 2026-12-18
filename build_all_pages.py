@@ -148,6 +148,7 @@ def get_footer():
             <li><a href="/about#history">Our History</a></li>
             <li><a href="/about#our-work">Our Work</a></li>
             <li><a href="/about#team">Our Team</a></li>
+            <li><a href="/stories">Stories &amp; Impact</a></li>
           </ul>
         </div>
 

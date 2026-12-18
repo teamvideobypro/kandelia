@@ -7831,3 +7831,14 @@ main section .text-center > .badge,
   white-space: normal !important;
   max-height: none !important;
 }
+
+/* #9: Contact Us pill button next to envelope icon */
+.footer-brand-actions a[href="/contact"].social-circle-btn {
+  width: auto !important;
+  min-width: fit-content !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
