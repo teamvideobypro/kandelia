@@ -463,7 +463,7 @@ about_html += f'''
     <!-- PAGE HERO (MISSION RESTATED) -->
     <section class="inner-hero" id="mission">
       <div class="w inner-hero-content" style="text-align:center;">
-        <h1 class="inner-hero-title">About Kandelia</h1>
+        <h1 class="inner-hero-title">Our History</h1>
         <p class="inner-hero-lead" style="margin-bottom:28px;">
           "We remove barriers to opportunities so immigrant and refugee communities can flourish without compromising values, heritage or ethnicity."
         </p>
@@ -497,7 +497,7 @@ about_html += f'''
       <div class="w">
         <div class="section-header text-center" style="max-width:820px; margin:0 auto 36px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Our History • Five Decades</span>
-          <h2>Our History</h2>
+          <h2>From VFA to Kandelia (1978–2028)</h2>
           <p class="lead" style="margin-bottom:0;">
             Kandelia was born over 40 years ago as the Vietnamese Friendship Association (VFA) to support Vietnamese immigrants and refugees moving to Seattle after the Vietnam war by responding to short-term resettlement needs.
           </p>
