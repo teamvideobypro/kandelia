@@ -7872,3 +7872,27 @@ main section .text-center > .badge,
   background: transparent !important;
   border: none !important;
 }
+
+/* #82: Prevent 4th card overflow on 1280px-1440px laptop screens */
+.careers-4col-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+.careers-4col-grid > .careers-group {
+  min-width: 0 !important;
+  padding: 22px 18px !important;
+  overflow-wrap: break-word !important;
+}
+.careers-4col-grid .btn {
+  white-space: normal !important;
+  text-align: center !important;
+}
+
+/* #80: Tighter section spacing across all pages */
+main > section {
+  padding-top: 44px !important;
+  padding-bottom: 44px !important;
+}
+.inner-hero {
+  padding: 40px 0 !important;
+}
