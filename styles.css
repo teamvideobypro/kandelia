@@ -7792,3 +7792,30 @@ main section .text-center > .badge,
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* Careers 4-column single row on desktop (#82) */
+.careers-4col-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+@media (max-width: 1024px) {
+  .careers-4col-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .careers-4col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tighter Footer Spacing (#14) */
+.site-footer {
+  padding: 40px 0 24px !important;
+}
+.footer-newsletter-block {
+  margin-top: 20px !important;
+  padding-top: 20px !important;
+}

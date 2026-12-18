@@ -162,7 +162,7 @@ def get_footer():
         </div>
 
         <div class="footer-col">
-          <h4>Support Kandelia</h4>
+          
           <div style="margin-top:8px;">
             <a class="btn btn-coral btn-sm" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
           </div>
@@ -398,7 +398,7 @@ home_html += f'''
               <li>{ICON_CHECK} Community connections across generations, cultures, and languages</li>
             </ul>
             <div class="card-action">
-              <a href="/get-help#community" class="card-link-btn">
+              <a href="/ways-to-give#sponsors" class="card-link-btn">
                 Explore Community Partnerships {ICON_CHEVRON}
               </a>
             </div>
@@ -532,7 +532,7 @@ about_html += f'''
             <span class="milestone-year-pill" style="color:var(--coral);">May 2027</span>
             <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:8px;">50th Anniversary Gala</h3>
             <p style="font-size:0.95rem; color:var(--text-body); line-height:1.55; margin:0;">
-              Gathering five decades of alumni, families, educators, and community champions at the Seattle Center Pavilion for our landmark celebration.
+              Gathering five decades of alumni, families, educators, and community champions at the Mercer Island Community Center for our landmark celebration.
             </p>
           </div>
         </div>
@@ -1913,7 +1913,7 @@ careers_html += f'''
     <!-- 2. HORIZONTAL 4-CATEGORY POSITION GRID -->
     <section class="mangrove-pattern-light" id="open-positions" style="padding:36px 0;">
       <div class="w" style="max-width:1240px; margin:0 auto;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; align-items:stretch;">
+        <div class="careers-4col-grid">
           <!-- Group 1: Staff -->
           <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:26px; border:1px solid rgba(30,34,170,0.12); border-top:4px solid var(--navy); display:flex; flex-direction:column;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
@@ -2260,63 +2260,6 @@ with open('privacy-policy.html', 'w', encoding='utf-8') as f:
 print("privacy-policy.html written successfully!")
 
 
-# ==============================================================================
-# 12. OUR PARTNERS PAGE (our-partners.html - 3-TIER STRUCTURE)
-# ==============================================================================
-print("Generating our-partners.html...")
-partners_html = get_head("Our Partners | Kandelia", "Corporate and community partners supporting Kandelia's immigrant and refugee youth and family programs.")
-partners_html += get_header("our-partners")
-partners_html += '''
-  <main id="main-content">
-    <section class="inner-hero" id="partners-hero">
-      <div class="w inner-hero-content">
-        <span class="badge badge-blue">Community Backing</span>
-        <h1 class="inner-hero-title">Our Partners</h1>
-        <p class="inner-hero-lead">
-          Recognizing the corporate and community partners helping immigrant and refugee families flourish across Seattle and King County.
-        </p>
-      </div>
-    </section>
-
-    <section style="padding:64px 0; background:#FFFFFF;">
-      <div class="w" style="max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:36px;">
-        <!-- Tier 1: Larger Logos -->
-        <div style="background:#F6F8FC; border:1px solid rgba(30,34,170,0.12); border-radius:20px; padding:32px; text-align:center;">
-          <span class="badge badge-navy" style="margin-bottom:10px;">Tier 1</span>
-          <h2 style="color:var(--navy); font-size:1.5rem; margin-bottom:10px;">Lead Corporate Partners</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">Partner logos for this tier will be added once supplied by Kandelia.</p>
-        </div>
-
-        <!-- Tier 2: Smaller Logos -->
-        <div style="background:#F6F8FC; border:1px solid rgba(30,34,170,0.12); border-radius:20px; padding:32px; text-align:center;">
-          <span class="badge badge-teal" style="margin-bottom:10px;">Tier 2</span>
-          <h2 style="color:var(--navy); font-size:1.4rem; margin-bottom:10px;">Supporting Partners</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem; margin:0;">Partner logos for this tier will be added once supplied by Kandelia.</p>
-        </div>
-
-        <!-- Tier 3: Partner Listing -->
-        <div style="background:#FFFFFF; border:1px solid rgba(30,34,170,0.14); border-radius:20px; padding:32px; text-align:center;">
-          <span class="badge badge-blue" style="margin-bottom:10px;">Tier 3</span>
-          <h2 style="color:var(--navy); font-size:1.35rem; margin-bottom:10px;">Partner Listing</h2>
-          <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:18px;">Official corporate partner listings will be added once supplied by Kandelia.</p>
-          <a href="mailto:info@kandelia.org?subject=Corporate%20Partnership%20Inquiry" class="btn btn-primary">Partner With Us (info@kandelia.org) →</a>
-        </div>
-      </div>
-    </section>
-'''
-partners_html += get_support_banner()
-partners_html += '''
-  </main>
-'''
-partners_html += get_footer()
-
-with open('our-partners.html', 'w', encoding='utf-8') as f:
-    f.write(partners_html)
-print("our-partners.html written successfully!")
-
-
-# ==============================================================================
-# 13. CONTACT US / NEWSLETTER PAGE (contact.html)
 # ==============================================================================
 print("Generating contact.html...")
 contact_html = get_head("Contact Us | Kandelia", "Contact Kandelia or sign up for our community newsletter.")
