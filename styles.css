@@ -7854,3 +7854,12 @@ main section .text-center > .badge,
   object-fit: cover !important;
   object-position: top center !important;
 }
+
+/* Remove rectangular shadow/shade behind Golden 50 logo */
+.event-card-navy img,
+.event-card-navy .event-2col-grid > div:first-child,
+.event-card-navy .event-2col-grid > div:first-child > div {
+  box-shadow: none !important;
+  background: transparent !important;
+  border: none !important;
+}
