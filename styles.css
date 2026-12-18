@@ -7842,3 +7842,15 @@ main section .text-center > .badge,
   gap: 6px !important;
   white-space: nowrap !important;
 }
+
+/* Clean circular frame for all Board & Co-Executive photos */
+.board-member-photo-frame {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+.board-member-photo-frame img {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+}
