@@ -1,3 +1,4 @@
+import re
 import os
 import html
 import site_data
@@ -78,9 +79,9 @@ def get_header(active="home"):
     <!-- Mobile Navigation Drawer -->
     <nav class="mobile-nav-drawer" id="mobile-navigation-drawer" aria-label="Mobile Navigation">
       <a href="/about" class="{'active' if active=='about' else ''}">About Us</a>
-      <a href="/stories" class="{'active' if active=='stories' else ''}">Stories and Impact</a>
-      <a href="/get-help" class="{'active' if active=='get-help' else ''}">Get Help</a>
+      <a href="/stories" class="{'active' if active=='stories' else ''}">Stories &amp; Impact</a>
       <a href="/ways-to-give" class="{'active' if active=='ways-to-give' else ''}">Take Action</a>
+      <a href="/get-help" class="{'active' if active=='get-help' else ''}">Get Help</a>
       <a class="btn btn-coral btn-donate" href="https://kandelia-bloom.kindful.com/embeds/75568458-194c-4924-8a1b-de2cd76e4f92" target="_blank" rel="noopener">Donate</a>
     </nav>
   </header>'''
@@ -127,7 +128,7 @@ def get_footer():
             <p style="margin-bottom:6px;">Tax ID: 91-1122532<br><span style="white-space:nowrap;">Registered 501(c)(3) Nonprofit Organization</span></p>
           </div>
           <div class="footer-brand-actions">
-            <a href="/contact" class="social-circle-btn" aria-label="Contact Us" title="Contact Us">
+            <a href="/contact" class="social-circle-btn" aria-label="Contact Us" title="Contact Us" style="width:auto; padding:0 12px; gap:6px; font-size:0.85rem; font-weight:600;">
               <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;flex-shrink:0;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             </a>
             <a href="https://linkedin.com/company/kandelia" target="_blank" rel="noopener noreferrer" class="social-circle-btn" aria-label="LinkedIn" title="LinkedIn">
@@ -315,7 +316,7 @@ home_html += f'''
           <div class="event-2col-grid">
             <!-- Left Column: Entire left side is the official 50th Anniversary Logo -->
             <div class="event-image-col" style="display:flex; justify-content:center;">
-              <div style="background:#FFFFFF; border-radius:20px; padding:24px; max-width:340px; width:100%; box-shadow:0 10px 28px rgba(0,0,0,0.22);">
+              <div style="background:transparent; border-radius:0; padding:0; max-width:340px; width:100%; box-shadow:0 10px 28px rgba(0,0,0,0.22);">
                 <img src="assets/Kandelia-50th-113026-FINAL_logo-1-goldwht1.png" alt="Kandelia’s Golden Anniversary — Fifty years of weaving newcomers into the fabric of our community" style="width:100%; height:auto; display:block;">
               </div>
             </div>
@@ -631,59 +632,7 @@ about_html += f'''
     <section class="section-board" id="board" style="padding:56px 0; background-color:#F0F2FA;">
 
         <!-- EXECUTIVE DIRECTORS (ONLY TWO CARDS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
-        <!-- All Staff Team & Program Coordinators (Direct from kandelia.org) -->
-        <div style="max-width:960px; margin:40px auto 0;">
-          <div style="background:#FFFFFF; border-radius:18px; padding:28px 32px; border:1px solid rgba(30,34,170,0.12); box-shadow:0 4px 14px rgba(30,34,170,0.04);">
-            <div style="text-align:center; margin-bottom:20px;">
-              <span class="badge badge-teal" style="margin-bottom:8px;">Program Staff & Coordinators</span>
-              <h4 style="font-size:1.3rem; color:var(--navy); font-weight:700; margin:0;">
-                Our Dedicated Staff Team
-              </h4>
-              <p style="font-size:0.92rem; color:var(--text-muted); margin-top:6px; margin-bottom:0;">
-                Our multilingual team coordinates high school tutoring, adult education, and community assistance across King County.
-              </p>
-            </div>
-            <div class="staff-directory-grid">
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Carolina</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Administrative Coordinator</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gaugdy</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Coordinator</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Gustavo</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Coordinator</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kelebet</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Youth Program Manager</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Kristina</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Sieng</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Community Engagement Manager</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Tamthy</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Co-Executive Director</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Thu</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Family Program Manager</div>
-              </div>
-              <div style="padding:14px 18px; background:#F8FAFC; border-radius:12px; border-left:4px solid var(--teal);">
-                <div style="font-weight:700; color:var(--navy); font-size:1rem;">Xochilt</div>
-                <div style="font-size:0.86rem; color:var(--text-muted); margin-top:2px;">Development Coordinator</div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
     </section>
 
     <!-- BOARD OF DIRECTORS (ALL 9 MEMBERS WITH REAL PHOTOS & MODAL BIO EXPANSION) -->
@@ -705,7 +654,7 @@ for idx, board in enumerate(site_data.BOARD_MEMBERS):
     escaped_name = html.escape(board['name'])
     escaped_role = html.escape(board['role'])
     escaped_subline = html.escape(subline)
-    escaped_bio = html.escape(board['bio'])
+    escaped_bio = html.escape(re.sub(r'</?strong[^>]*>', '', board['bio']))
     escaped_quote = html.escape(board.get('quote', ''))
     about_html += f'''          <div class="board-card-enhanced open-board-bio"
                role="button"

@@ -668,7 +668,7 @@ a:hover {
   height: 1px;
   padding: 0;
   margin: -1px;
-  overflow: hidden;
+  overflow: visible;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
@@ -1119,7 +1119,7 @@ p {
    ========================================================================== */
 .organic-bg {
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .organic-blob {
@@ -1208,7 +1208,7 @@ p {
 .hero-image-frame {
   position: relative;
   border-radius: var(--radius-arch);
-  overflow: hidden;
+  overflow: visible;
   box-shadow: var(--shadow-float);
   border: 4px solid var(--bg-white);
   background: var(--bg-sand);
@@ -1301,7 +1301,7 @@ p {
   flex-direction: column;
   gap: 44px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* 1. Strict 2-Column Split Grid (50% Left / 50% Right) */
@@ -1467,7 +1467,7 @@ p {
   width: 100%;
   height: 100%;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   border: 4px solid #FFFFFF;
   box-shadow: 0 12px 30px rgba(18, 38, 58, 0.12);
 }
@@ -1599,7 +1599,7 @@ p {
 
 .program-card-image {
   border-radius: var(--radius-image);
-  overflow: hidden;
+  overflow: visible;
   aspect-ratio: 16 / 9;
   margin-bottom: 24px;
 }
@@ -1710,7 +1710,7 @@ p {
   background-color: #FFFFFF;
   border-bottom: 1px solid rgba(151, 215, 0, 0.25);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .impact-header {
@@ -1791,7 +1791,7 @@ p {
 }
 
 .carousel-track-wrapper {
-  overflow: hidden;
+  overflow: visible;
   border-radius: var(--radius-card-lg);
   background: var(--bg-white);
   box-shadow: var(--shadow-card);
@@ -1922,7 +1922,7 @@ p {
   padding: 44px 48px;
   box-shadow: 0 16px 40px rgba(18, 38, 58, 0.18);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: grid;
   grid-template-columns: minmax(300px, 360px) 1fr;
@@ -1972,7 +1972,7 @@ p {
   height: 100%;
   -webkit-clip-path: url(#heart-clip);
   clip-path: url(#heart-clip);
-  overflow: hidden;
+  overflow: visible;
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.3));
 }
 
@@ -2151,7 +2151,7 @@ p {
 .video-embed-container {
   background: var(--navy-dark);
   border-radius: var(--radius-card-lg);
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   aspect-ratio: 16 / 9;
   box-shadow: var(--shadow-card);
@@ -2291,7 +2291,7 @@ p {
 .work-card {
   background: var(--bg-white);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow: visible;
   box-shadow: var(--shadow-subtle);
   border: 1px solid var(--border-light);
   display: flex;
@@ -2307,7 +2307,7 @@ p {
 .work-card-img {
   aspect-ratio: 16 / 10;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .work-card-img img {
@@ -2355,7 +2355,7 @@ p {
 .staff-hero-banner {
   background: var(--bg-white);
   border-radius: var(--radius-card-lg);
-  overflow: hidden;
+  overflow: visible;
   box-shadow: var(--shadow-card);
   border: 1px solid var(--border-light);
   margin-bottom: 60px;
@@ -2364,7 +2364,7 @@ p {
 .staff-hero-image {
   aspect-ratio: 21 / 9;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .staff-hero-image img {
@@ -2682,7 +2682,7 @@ p {
 
 .subprogram-visual-card {
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   border: 1px solid var(--border-light);
 }
@@ -2990,7 +2990,7 @@ p {
 .story-card {
   background: var(--bg-cream);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
@@ -3006,7 +3006,7 @@ p {
 .story-card-img {
   aspect-ratio: 1 / 1;
   width: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .story-card-img img {
@@ -3683,7 +3683,7 @@ p {
   position: relative;
   z-index: 1;
   border-radius: 46% 54% 58% 42% / 42% 46% 54% 58%;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: var(--shadow-float);
   border: 4px solid var(--bg-white);
   aspect-ratio: 4 / 3.4;
@@ -3708,7 +3708,7 @@ p {
 .program-image-organic-wrap {
   position: relative;
   border-radius: 36px 14px 44px 14px;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 24px;
   border: 3px solid var(--bg-white);
   box-shadow: var(--shadow-card);
@@ -3755,7 +3755,7 @@ p {
   border-radius: 36px 18px 36px 18px;
   border: 4px solid var(--bg-white);
   box-shadow: var(--shadow-float);
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   aspect-ratio: 16 / 9;
   background: var(--navy-dark);
@@ -3888,7 +3888,7 @@ p {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow: visible;
   padding: 12px;
   background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(243,239,230,0.55));
   border-bottom: 1px solid var(--border-light);
@@ -3954,7 +3954,7 @@ p {
   max-width: 176px;
   max-height: 176px;
   aspect-ratio: 1 / 1;
-  overflow: hidden;
+  overflow: visible;
   flex-shrink: 0;
 }
 
@@ -4009,7 +4009,7 @@ p {
   border-radius: 40px 18px 48px 18px;
   border: 4px solid var(--bg-white);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .staff-hero-frame-wave img {
@@ -4278,7 +4278,7 @@ p {
   box-shadow: 0 8px 24px rgba(30, 34, 170, 0.05);
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .impact-tier-card:hover {
@@ -4388,7 +4388,7 @@ p {
   color: #FFFFFF;
   text-align: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 16px 40px rgba(30, 34, 170, 0.2);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -4531,7 +4531,7 @@ p {
   margin-bottom: 16px;
   border: 1px solid rgba(30, 34, 170, 0.08);
   box-shadow: 0 4px 14px rgba(30, 34, 170, 0.03);
-  overflow: hidden;
+  overflow: visible;
   transition: border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
@@ -4577,7 +4577,7 @@ p {
 
 .faq-answer {
   max-height: 0;
-  overflow: hidden;
+  overflow: visible;
   transition: max-height 350ms cubic-bezier(0.16, 1, 0.3, 1);
   padding: 0 28px;
 }
@@ -5163,7 +5163,7 @@ h5, h6, .subhead {
 .program-photo-card {
   background: #FFFFFF;
   border-radius: 24px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(42, 210, 201, 0.25);
   box-shadow: 0 6px 20px rgba(30, 34, 170, 0.04);
   display: flex;
@@ -5180,7 +5180,7 @@ h5, h6, .subhead {
 .program-photo-wrap {
   width: 100%;
   height: 220px;
-  overflow: hidden;
+  overflow: visible;
   position: relative;
   background: #ECEEFF;
 }
@@ -5272,7 +5272,7 @@ h5, h6, .subhead {
   box-shadow: 0 4px 18px rgba(30, 34, 170, 0.05);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   height: 100%;
   transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
@@ -5287,7 +5287,7 @@ h5, h6, .subhead {
   height: 220px;
   aspect-ratio: 16 / 10 !important;
   border-radius: 0;
-  overflow: hidden;
+  overflow: visible;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
@@ -5334,9 +5334,9 @@ h5, h6, .subhead {
   line-height: 1.6;
   margin-bottom: 12px;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: unset;
   -webkit-box-orient: vertical;
-  overflow: hidden;
+  overflow: visible;
   white-space: normal !important;
 }
 
@@ -5481,7 +5481,7 @@ h5, h6, .subhead {
 .way-photo-card {
   background: #FFFFFF;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(42, 210, 201, 0.25);
   box-shadow: 0 4px 14px rgba(30, 34, 170, 0.04);
   display: flex;
@@ -5497,7 +5497,7 @@ h5, h6, .subhead {
 .way-photo-wrap {
   width: 100%;
   height: 180px;
-  overflow: hidden;
+  overflow: visible;
   background: #ECEEFF;
 }
 
@@ -6092,7 +6092,7 @@ h1, h2, h3, .hero-title, .event-title, .inner-hero-title, .section-header h2 {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 18px;
   border: 4px solid #FFFFFF;
   box-shadow: 0 4px 14px rgba(30, 34, 170, 0.12);
@@ -6135,7 +6135,7 @@ h1, h2, h3, .hero-title, .event-title, .inner-hero-title, .section-header h2 {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 12px;
   border: 2.5px solid var(--teal);
   box-shadow: 0 3px 10px rgba(42, 210, 201, 0.22);
@@ -6283,7 +6283,7 @@ h1, h2, h3, .hero-title, .event-title, .inner-hero-title, .section-header h2 {
 .way-3card {
   background: #FFFFFF;
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(30, 34, 170, 0.12);
   box-shadow: 0 6px 18px rgba(30, 34, 170, 0.04);
   display: flex;
@@ -6346,7 +6346,7 @@ h1, h2, h3, .hero-title, .event-title, .inner-hero-title, .section-header h2 {
 .pillar-2card {
   background: #FFFFFF;
   border-radius: 24px;
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(42, 210, 201, 0.25);
   box-shadow: 0 6px 20px rgba(30, 34, 170, 0.04);
   display: flex;
@@ -7309,7 +7309,7 @@ select {
   width: 100%;
   height: 460px;
   border-radius: 16px;
-  overflow: hidden;
+  overflow: visible;
   margin-bottom: 24px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
@@ -7357,7 +7357,7 @@ select {
   margin: 2rem 0;
   width: 100%;
   border-radius: 14px;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 6px 20px rgba(30, 34, 170, 0.08);
   background: #F8FAFC;
 }
@@ -7580,9 +7580,10 @@ button, a, [role="button"] {
 
 .mangrove-pattern-light {
   background-color: #F6F8FC !important;
-  background-image: url('assets/kandelia_mangrove_pattern_light.png') !important;
-  background-repeat: repeat !important;
-  background-size: 520px auto !important;
+  background-image: linear-gradient(rgba(246, 248, 252, 0.62), rgba(246, 248, 252, 0.68)), url('assets/mangrove_leaves_bg.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center !important;
 }
 
 .event-card.event-card-navy {
@@ -7724,9 +7725,10 @@ main section .text-center > .badge,
 /* Selective Mangrove Leaves Background Texture (2 curated sections) */
 .mangrove-leaves-light {
   background-color: #F6F8FC !important;
-  background-image: url('assets/kandelia_mangrove_pattern_light.png') !important;
-  background-repeat: repeat !important;
-  background-size: 520px auto !important;
+  background-image: linear-gradient(rgba(246, 248, 252, 0.62), rgba(246, 248, 252, 0.68)), url('assets/mangrove_leaves_bg.jpg') !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: center !important;
 }
 
 /* Overall Layout Optimization across all pages */
