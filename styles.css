@@ -5333,6 +5333,11 @@ h5, h6, .subhead {
   color: var(--text-body);
   line-height: 1.6;
   margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  white-space: normal !important;
 }
 
 .story-square-body p[style*="italic"] {
@@ -7259,13 +7264,24 @@ select {
 }
 
 .story-full-body strong,
-.story-full-body b {
+.story-full-body b,
+.bio-modal-body strong,
+.bio-modal-body b,
+#modal-body strong,
+#modal-body b {
   font-weight: 400 !important;
 }
 
 .story-full-body .story-pull-quote,
 .story-full-body blockquote {
-  display: none !important;
+  background: none !important;
+  border-left: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.25rem 0 !important;
+  font-style: normal !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
 }
 
 .story-pull-quote {

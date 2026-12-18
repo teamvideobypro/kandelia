@@ -58,13 +58,13 @@ def get_header(active="home"):
           <a href="/about" class="nav-link {'active' if active=='about' else ''}">About Us</a>
         </div>
         <div class="nav-item">
-          <a href="/stories" class="nav-link {'active' if active=='stories' else ''}">Stories and Impact</a>
-        </div>
-        <div class="nav-item">
-          <a href="/get-help" class="nav-link {'active' if active=='get-help' else ''}">Get Help</a>
+          <a href="/stories" class="nav-link {'active' if active=='stories' else ''}">Stories &amp; Impact</a>
         </div>
         <div class="nav-item">
           <a href="/ways-to-give" class="nav-link {'active' if active=='ways-to-give' else ''}">Take Action</a>
+        </div>
+        <div class="nav-item">
+          <a href="/get-help" class="nav-link {'active' if active=='get-help' else ''}">Get Help</a>
         </div>
       </nav>
 
@@ -216,7 +216,7 @@ def get_footer():
 </body>
 </html>'''
 
-def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude", participants_only=False, custom_items=None, badge="Community Perspectives", lead="What students, parents, and community participants say about Kandelia."):
+def get_testimonial_carousel_html(carousel_id="testimonials-carousel", heading="Voices of Trust & Gratitude", participants_only=False, custom_items=None, badge="Community Perspectives", lead=""):
     if custom_items is not None:
         items = custom_items
     else:
@@ -692,7 +692,6 @@ about_html += f'''
         <div class="section-header text-center" style="max-width:760px; margin:0 auto 48px;">
           <span class="badge badge-sage" style="margin-bottom:12px;">Governance & Stewardship</span>
           <h2>Our Board of Directors</h2>
-          <p class="lead">Passionate educators, legal advocates, finance executives, and alumni providing strategic fiduciary governance.</p>
         </div>
 
         <div class="board-grid-enhanced">
@@ -755,7 +754,13 @@ about_html += f'''        </div>
 {get_testimonial_carousel_html(
     "staff-board-carousel",
     heading="",
-    custom_items=[{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"],
+    custom_items=(
+        [{"quote": q["quote"], "author": q["author"], "role": q["title"], "category": "Board of Directors"} for q in site_data.STAFF_BOARD_QUOTES if q["author"] == "Anne Gerry"]
+        + [
+            {"quote": "Board & leadership perspective coming soon.", "author": "Board Member", "role": "Board of Directors", "category": "Board of Directors"},
+            {"quote": "Staff perspective coming soon.", "author": "Kandelia Staff", "role": "Program Team", "category": "Staff"}
+        ]
+    ),
     badge="",
     lead=""
 )}
@@ -996,7 +1001,7 @@ ways_html += f'''
                     <li>Check donations by mail to PO Box 28058, Seattle, WA 98118</li>
                     <li>Employer matching gifts via Fundraising@kandelia.org</li>
                   </ul>
-                  <a href="/giving" class="btn btn-primary btn-sm">Learn more!</a>
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;"><a href="/giving" class="btn btn-primary btn-sm">Learn more!</a><a href="https://kandelia-bloom.kindful.com" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">Give now →</a></div>
                 </div>
               </div>
             </div>
@@ -1150,15 +1155,12 @@ ways_html += f'''
         </div>
         <div style="display:flex; flex-direction:column; gap:28px; max-width:1040px; margin:0 auto;">
           <div style="background:#F8FAFC; border-radius:20px; padding:32px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
-            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:12px;">Tier 1 — Premier Partners</h3>
             <p style="font-size:0.95rem; color:var(--text-muted); margin:0;">Partner logos pending client supply.</p>
           </div>
           <div style="background:#F8FAFC; border-radius:20px; padding:28px; border:1px solid rgba(30,34,170,0.10); text-align:center;">
-            <h3 style="font-size:1.15rem; color:var(--navy); margin-bottom:12px;">Tier 2 — Supporting Partners</h3>
             <p style="font-size:0.95rem; color:var(--text-muted); margin:0;">Partner logos pending client supply.</p>
           </div>
           <div style="background:#F0FAF9; border-radius:20px; padding:28px 32px; border:1px solid rgba(42,210,201,0.28);">
-            <h3 style="font-size:1.2rem; color:var(--navy); margin-bottom:14px; text-align:center;">Tier 3 — Community &amp; Event Sponsors</h3>
             <ul style="list-style:disc; padding-left:20px; font-size:0.96rem; color:var(--text-body); line-height:1.8; margin:0; columns:2; column-gap:24px;">
               <li>Arcora Foundation</li>
               <li>Fred Hutch</li>
@@ -1909,9 +1911,9 @@ careers_html += f'''
     </section>
 
     <!-- 2. HORIZONTAL 4-CATEGORY POSITION GRID -->
-    <section class="mangrove-pattern-light" id="open-positions" style="padding:48px 0;">
-      <div class="w" style="max-width:1080px; margin:0 auto;">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:20px; align-items:stretch;">
+    <section class="mangrove-pattern-light" id="open-positions" style="padding:36px 0;">
+      <div class="w" style="max-width:1240px; margin:0 auto;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; align-items:stretch;">
           <!-- Group 1: Staff -->
           <div class="careers-group" style="background:#FFFFFF; border-radius:20px; padding:26px; border:1px solid rgba(30,34,170,0.12); border-top:4px solid var(--navy); display:flex; flex-direction:column;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
