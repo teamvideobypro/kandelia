@@ -7873,10 +7873,20 @@ main section .text-center > .badge,
   border: none !important;
 }
 
-/* #82: Prevent 4th card overflow on 1280px-1440px laptop screens */
+/* #82: Responsive 4-col Careers grid (prevents laptop cutoff and mobile squish) */
 .careers-4col-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 16px !important;
+}
+@media (max-width: 1024px) {
+  .careers-4col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 640px) {
+  .careers-4col-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 .careers-4col-grid > .careers-group {
   min-width: 0 !important;
