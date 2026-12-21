@@ -8086,10 +8086,22 @@ main > section {
   }
 }
 
-/* Tighten combined white gap between Impact Report card (#metrics) and Stories heading */
+/* Balance spacing above and below "Stories From Our Community" heading */
 #metrics.section-report {
   padding-bottom: 12px !important;
 }
 #stories-grid-container {
-  padding-top: 12px !important;
+  padding-top: 8px !important;
+  padding-bottom: 36px !important;
+}
+#stories-grid-container .section-header {
+  margin: 0 auto 20px !important;
+}
+#stories-grid-container .section-header h2 {
+  margin: 0 !important;
+  line-height: 1.2 !important;
+}
+#stories-grid-container .stories-3col-grid {
+  margin-top: 0 !important;
+  align-items: stretch !important;
 }
